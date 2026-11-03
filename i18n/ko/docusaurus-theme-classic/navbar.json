@@ -11,16 +11,12 @@
     "message": "가이드",
     "description": "Navbar item with label 指南"
   },
+  "item.label.开发平台": {
+    "message": "개발 플랫폼",
+    "description": "Navbar item with label 开发平台"
+  },
   "item.label.博客": {
     "message": "블로그",
     "description": "Navbar item with label 博客"
-  },
-  "item.label.GitHub": {
-    "message": "GitHub",
-    "description": "Navbar item with label GitHub"
-  },
-  "item.label.开放平台": {
-    "message": "오픈 플랫폼",
-    "description": "Navbar item with label 开放平台"
   }
 }

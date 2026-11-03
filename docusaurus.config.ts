@@ -284,7 +284,7 @@ const config: Config = {
     announcementBar: {
       id: "announcement_bar",
       content:
-        '🎉️ <a target="_blank" rel="noopener noreferrer" href="https://github.com/QYG2297248353/AMMDS-Docker/releases">AMMDS v2.0.0</a> 已发布，文档同步重写：指南按功能路由重组，新增开发平台与博客。🥳️',
+        '🎉️ 文档站全面改版：按「你要做的事」重新组织，设置项全部带说明，四种语言同步更新。看看<a target="_blank" rel="noopener noreferrer" href="/blog/docs-revamp-2026">改版说明</a>。🥳️',
       textColor: "#091E42",
       isCloseable: true,
     },

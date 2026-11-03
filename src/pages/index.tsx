@@ -60,7 +60,7 @@ export default function Home(): ReactNode {
               <div className="col col--6">
                 <div className={styles.quickStartCard}>
                   <h3><Translate id="homepage.quickStart.installation" description="Installation step title">1. 安装部署</Translate></h3>
-                  <p><Translate id="homepage.quickStart.installation.description" description="Installation step description">Docker、Windows / Linux 原生运行、NAS 应用包与 GraalVM 原生镜像</Translate></p>
+                  <p><Translate id="homepage.quickStart.installation.description" description="Installation step description">Docker 镜像，或直接运行一个二进制程序，选一种适合你的</Translate></p>
                   <Link to="/docs/getting-started/docker"><Translate id="homepage.quickStart.viewDeployment" description="View Deployment Guide link text">查看部署指南</Translate></Link>
                 </div>
               </div>
@@ -73,9 +73,9 @@ export default function Home(): ReactNode {
               </div>
               <div className="col col--6">
                 <div className={styles.quickStartCard}>
-                  <h3><Translate id="homepage.quickStart.support" description="Support section title">3. 故障排查</Translate></h3>
-                  <p><Translate id="homepage.quickStart.support.description" description="Support step description">从系统检查与网络连通性入手定位问题</Translate></p>
-                  <Link to="/docs/backend/system/system-check"><Translate id="homepage.quickStart.viewSupport" description="View Support Guide link text">查看系统检查</Translate></Link>
+                  <h3><Translate id="homepage.quickStart.support" description="Support section title">3. 出问题了？</Translate></h3>
+                  <p><Translate id="homepage.quickStart.support.description" description="Support step description">从系统检查与网络状态开始定位问题</Translate></p>
+                  <Link to="/docs/backend/system/maintenance"><Translate id="homepage.quickStart.viewSupport" description="View Support Guide link text">查看系统检查</Translate></Link>
                 </div>
               </div>
               <div className="col col--6">

@@ -1,30 +1,42 @@
 ---
-sidebar_position: 4
-title: "快速开始"
-description: "用三条命令验证 AMMDS 开放接口：健康检查、创建密钥后的鉴权调用、以及一次影视检索。"
-keywords: [AMMDS, 快速开始, curl, API 调用示例]
-tags: [api]
+title: 第一次调用
+description: 用浏览器和命令行各做一次最小调用，看清「发请求 → 收到内容 → 字段是什么意思」的全过程。
+sidebar_position: 3
 ---
 
-# 快速开始
+# 第一次调用
 
-本文用最少步骤验证你的实例可以正常调用开放接口，并给出 JavaScript 与 Python 的最小封装。
+这一页带你完整走一遍：发一句话给 AMMDS，收到回答，然后看懂回答里每个字段是什么意思。例子可以直接复制，只改地址和你自己的钥匙。
 
-{/* truncate */}
+开始前请准备好[先拿一把钥匙](./api-key.md)里的那两样东西：开放接口开关已打开、手上有一把 X-API-KEY 类型的钥匙。
+
+## 先说清楚
+
+> **请求**：发给 AMMDS 的一句「我要什么」。
+
+> **响应**：AMMDS 回答回来的一包内容。
+
+> **JSON**：回答内容的排版格式，样子像 `{"code": 200, "data": true}`，一层层由「字段名」和「值」组成。
+
+> **状态码（错误码）**：回答里的 `code` 字段，一个数字，直接告诉你这次是成了还是没成。
 
 ## 准备
 
 | 项目 | 说明 |
 | --- | --- |
-| 实例地址 | 例如 `http://192.168.1.10:8080` |
-| API Key | 在 **系统 → 密钥管理** 创建 X-API-KEY 类型密钥 |
-| 开放 API 开关 | **系统 → 系统配置** 中开启 `GLOBAL_OPEN_API` |
+| 实例地址 | AMMDS 那台机器的地址，例如 `http://192.168.1.10:8080` |
+| 钥匙 | 在「系统 → 密钥管理」里创建，类型选 X-API-KEY |
+| 开放接口开关 | 在「系统 → 系统配置」里打开（配置键 `GLOBAL_OPEN_API`） |
 
-## 第一步：健康检查（无需密钥）
+后面的例子统一用 `http://192.168.1.10:8080`，你换成自己的地址就行。
 
-```bash
-curl -s http://192.168.1.10:8080/api/v1/health/check
-```
+## 第一步：先用浏览器确认服务在不在
+
+健康检查这个地址**不需要钥匙**，所以可以直接用浏览器打开。把下面这行粘到浏览器地址栏里回车：
+
+`http://192.168.1.10:8080/api/v1/health/check`
+
+浏览器里会显示这样一段：
 
 ```json
 {
@@ -35,31 +47,39 @@ curl -s http://192.168.1.10:8080/api/v1/health/check
 }
 ```
 
-返回 `data = true` 说明服务在运行，且该路径不支持匿名以外的鉴权方式。
+`data` 是 `true`，说明服务正在运行、地址也没写错。
 
-## 第二步：带密钥调用
+:::note[这一步不检查别的]
+健康检查只证明程序在跑。数据库、磁盘、外部服务正不正常，它不管，那些要在后台的「系统检查」里看。
+:::
+
+## 第二步：带钥匙问一次影片总数
+
+这一步要带钥匙，浏览器地址栏没法带钥匙，所以要用命令行。下面是一整行，复制后在终端里回车（`<你的密钥>` 换成你自己的）：
 
 ```bash
-curl -s -H "x-api-key: $AMMDS_API_KEY" \
+curl -s -H "x-api-key: <你的密钥>" \
   http://192.168.1.10:8080/api/v1/movie/count
 ```
+
+回答是这样：
 
 ```json
 { "code": 200, "message": "success", "data": 1286, "timestamp": 1753958400000 }
 ```
 
-若返回 `code=401`，请对照[申请与鉴权](/open-api/getting-started/api-key)逐项检查。
+`data` 里的 `1286` 就是库里的影片总数。如果这里的 `code` 是 `401`，回头对照[先拿一把钥匙](./api-key.md)逐条检查。
 
-## 第三步：检索一部影片
+## 第三步：按编号检索一部影片
 
 ```bash
 curl -s -X POST http://192.168.1.10:8080/api/v1/movie/search \
-  -H "x-api-key: $AMMDS_API_KEY" \
+  -H "x-api-key: <你的密钥>" \
   -H "Content-Type: application/json" \
   -d '{"keyword":"ABC-123","waitTime":30}'
 ```
 
-返回统一的影视模型数组，只包含**已开启**数据源的结果：
+回答里的 `data` 是一个列表，每个元素是一条资料：
 
 ```json
 {
@@ -85,73 +105,59 @@ curl -s -X POST http://192.168.1.10:8080/api/v1/movie/search \
 }
 ```
 
-## 把结果导入影视库
+### 这些字段都是什么意思
 
-拿到 `source` 与 `id` 后即可导入：
+| 字段 | 意思 |
+| --- | --- |
+| `code` | 这次调用成没成。`200` 到 `299` 之间算成功 |
+| `message` | 一句话说明，失败时会写清原因，可以直接看 |
+| `data` | 真正的资料本体。失败时一般是 `null` |
+| `timestamp` | 服务端回答的时刻，是一串毫秒数 |
+| `source` / `provider` | 资料来自哪个来源、来源下的哪个分类 |
+| `number` / `title` / `summary` | 编号、标题、简介 |
+| `cover` | 封面图地址 |
+| `actors` / `genres` | 演员、类型，方括号里可以有多项 |
+| `score` / `runtime` / `release` | 评分（10 分制）、时长（分钟）、发行日期 |
+| `extras` | 只有这个来源才有的额外字段 |
+
+:::note[字段可能是空的]
+不同来源能给的资料不一样，给不出就返回空值。这不是出错，别把它当异常处理。
+:::
+
+## 第四步（可选）：把检索到的资料存进库
+
+拿到 `source` 和 `id` 之后，就可以直接存进去：
 
 ```bash
 curl -s -X POST http://192.168.1.10:8080/api/v1/movie/import/from-source \
-  -H "x-api-key: $AMMDS_API_KEY" \
+  -H "x-api-key: <你的密钥>" \
   -H "Content-Type: application/json" \
   -d '{"source":"metatube","id":"12345","provider":"jav"}'
 ```
 
-`data` 为导入后的影片 ID。
+回答的 `data` 就是存好之后的影片 ID。
 
-## JavaScript 封装
+## 设置项说明
 
-```js
-const BASE = 'http://192.168.1.10:8080';
-const KEY = process.env.AMMDS_API_KEY;
+| 设置项 | 要填什么 | 不填 / 填错会怎样 |
+| --- | --- | --- |
+| 实例地址 | `http://<地址>:<端口>`，端口默认 `8080` | 填错就一直连不上，直到超时 |
+| `x-api-key` | 你创建的那把 X-API-KEY 钥匙 | 不对就返回 `code` 为 `401` |
+| `keyword` | 要查的编号或标题关键词 | 是必填的，不填会被判参数错误 |
+| `waitTime` | 最多等各个来源多少秒，不填按默认值走 | 网络慢的时候填得太小，可能还没等到结果就返回了 |
+| `source` / `id` | 上一步检索结果里的来源和编号 | 填错或来源没启用，会导入失败 |
+| `Content-Type` | 发 JSON 正文时写 `application/json` | 不写的话，服务端可能读不懂你发的正文 |
 
-async function call(path, options = {}) {
-  const res = await fetch(`${BASE}${path}`, {
-    ...options,
-    headers: {
-      'x-api-key': KEY,
-      'Content-Type': 'application/json',
-      ...(options.headers || {}),
-    },
-  });
-  const body = await res.json();
-  if (body.code < 200 || body.code >= 300) {
-    throw new Error(`[${body.code}] ${body.message}`);
-  }
-  return body.data;
-}
+## 出问题了怎么办
 
-const count = await call('/api/v1/movie/count');
-const movies = await call('/api/v1/movie/search', {
-  method: 'POST',
-  body: JSON.stringify({ keyword: 'ABC-123', waitTime: 30 }),
-});
-```
+- **浏览器打不开健康检查**：说明地址或端口不对。先确认 AMMDS 在运行；如果访问的是另一台机器，别用 `127.0.0.1`。
+- **`code` 是 `401`**：开放接口开关没开，或者钥匙类型不是 X-API-KEY、钥匙复制不全。
+- **检索回来是空列表**：多半是一个资料来源都没启用。去插件配置里启用一个并测一下连接。
+- **导入失败**：先确认 `source` 这个来源已经启用、参数没写错；编号已经存在的话，重复导入不会产生两条记录。
 
-## Python 封装
+## 接着看
 
-```python
-import os
-import requests
+- [先拿一把钥匙](./api-key.md)
+- [开发平台能做什么](./overview.md)
 
-BASE = "http://192.168.1.10:8080"
-HEADERS = {"x-api-key": os.environ["AMMDS_API_KEY"]}
-
-def call(path, method="GET", **kwargs):
-    resp = requests.request(method, f"{BASE}{path}", headers=HEADERS, timeout=60, **kwargs)
-    body = resp.json()
-    if not 200 <= body.get("code", 0) < 300:
-        raise RuntimeError(f"[{body['code']}] {body.get('message')}")
-    return body.get("data")
-
-print(call("/api/v1/movie/count"))
-print(call("/api/v1/movie/search", method="POST", json={"keyword": "ABC-123", "waitTime": 30}))
-```
-
-## 下一步
-
-| 目标 | 阅读 |
-| --- | --- |
-| 了解全部影视接口 | [影视接口](/open-api/api/movie) |
-| 调用翻译与语言识别 | [翻译接口](/open-api/api/translate) |
-| 接入漫画阅读器 | [Mihon 阅读器接入](/open-api/mihon/overview) |
-| 生成或解析备份包 | [备份包规范](/open-api/backup-restore/overview) |
+想弄清楚分页、时间格式、错误码这些通用规则，去看「请求和返回怎么读」那一页。

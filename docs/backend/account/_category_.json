@@ -1,9 +1,9 @@
 {
-  "label": "商城与账号",
+  "label": "账号与商城",
   "position": 7,
   "link": {
     "type": "generated-index",
-    "slug": "/backend/account",
-    "description": "官方商城、个人资料与站点认证。"
+    "description": "个人资料、官方商城与登录安全。",
+    "slug": "/backend/account"
   }
 }

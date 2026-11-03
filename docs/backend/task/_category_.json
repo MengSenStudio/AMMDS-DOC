@@ -1,9 +1,9 @@
 {
-  "label": "任务管理",
+  "label": "任务",
   "position": 2,
   "link": {
     "type": "generated-index",
-    "slug": "/backend/task",
-    "description": "扫描、刮削、任务配置与定时调度。"
+    "description": "扫描、刮削与定时自动化：让程序自动认识并补齐你的文件。",
+    "slug": "/backend/task"
   }
 }

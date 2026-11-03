@@ -8,11 +8,11 @@
     "description": "AMMDS website title"
   },
   "homepage.subtitle": {
-    "message": "R18 映画メタデータスクレイパー",
+    "message": "私設の映像メディアセンター",
     "description": "AMMDS website subtitle"
   },
   "homepage.description": {
-    "message": "インテリジェントなメタデータスクレイピング、俳優認識、マルチソースデータマッチングなどで独占的なホームシアター体験を作成します",
+    "message": "スキャン・認識から情報取得、購読・ダウンロード、プレイヤー連携まで。私的な映像コレクションを長く保てるライブラリにまとめます。",
     "description": "AMMDS website main description"
   },
   "homepage.button.quickStart": {
@@ -23,10 +23,6 @@
     "message": "詳しく知る",
     "description": "Learn More button text"
   },
-  "AMMDS - R18 影片元数据刮削器": {
-    "message": "AMMDS - R18 映画メタデータスクレイパー",
-    "description": "Website description"
-  },
   "homepage.quickStart.title": {
     "message": "クイックスタート",
     "description": "Quick Start section title"
@@ -36,7 +32,7 @@
     "description": "Installation step title"
   },
   "homepage.quickStart.installation.description": {
-    "message": "Docker、Windows、Linuxなど、最適なデプロイ方法を選択してください",
+    "message": "Docker イメージ、または実行ファイルをそのまま動かす方法から選べます",
     "description": "Installation step description"
   },
   "homepage.quickStart.viewDeployment": {
@@ -56,12 +52,12 @@
     "description": "View Quick Start Guide link text"
   },
   "homepage.quickStart.support": {
-    "message": "3. サポートとヘルプ",
-    "description": "Support & Help step title"
+    "message": "3. 動かないときは？",
+    "description": "Support step title"
   },
   "homepage.quickStart.support.description": {
-    "message": "AMMDSの技術サポートとよくある質問の回答を入手してください",
-    "description": "Support & Help step description"
+    "message": "システム診断とネットワーク状態から原因を絞り込みます",
+    "description": "Support step description"
   },
   "homepage.quickStart.viewSupport": {
     "message": "サポートガイドを表示",
@@ -160,76 +156,36 @@
     "description": "View Changelog button text"
   },
   "homepage.features.library.title": {
-    "message": "映画ライブラリ管理",
+    "message": "映像ライブラリ管理",
     "description": "Movie Library Management feature title"
   },
   "homepage.features.library.description": {
-    "message": "複数の動画形式をサポートし、メタデータを自動的にスクレイピングして、パーソナライズされた映画ライブラリを作成します",
+    "message": "番号でローカルファイルを識別し、タイトル・あらすじ・ポスター・スチル・お気に入りを一括管理",
     "description": "Movie Library Management feature description"
   },
   "homepage.features.actorRecognition.title": {
-    "message": "自動俳優認識",
+    "message": "ドラマと出演者",
     "description": "Automatic Actor Recognition feature title"
   },
   "homepage.features.actorRecognition.description": {
-    "message": "映画の俳優情報を自動的に認識し、詳細な俳優プロフィールとフィルモグラフィを提供します",
+    "message": "シーズン・エピソード構造とファイル照合に対応し、出演者データベースが作品と自動で紐づきます",
     "description": "Automatic Actor Recognition feature description"
   },
   "homepage.features.metadataScraping.title": {
-    "message": "自動メタデータスクレイピング",
+    "message": "自動メタデータ取得",
     "description": "Automatic Metadata Scraping feature title"
   },
   "homepage.features.metadataScraping.description": {
-    "message": "ポスター、概要、評価などを含む映画のメタデータをインターネットから自動的に取得します",
+    "message": "複数の情報源から優先順に不足項目を補い、ライブラリへまとめて書き込みます",
     "description": "Automatic Metadata Scraping feature description"
   },
-  "homepage.features.sharing.title": {
-    "message": "共有機能",
-    "description": "Sharing Functionality feature title"
-  },
-  "homepage.features.sharing.description": {
-    "message": "友達や家族と映画ライブラリを共有し、映画コレクションを簡単に共有しましょう",
-    "description": "Sharing Functionality feature description"
-  },
   "homepage.features.plugin.title": {
-    "message": "プラグイン統合",
+    "message": "プラグイン連携",
     "description": "Plugin Integration feature title"
   },
   "homepage.features.plugin.description": {
-    "message": "豊富なプラグインサポートを提供し、既存のメディアサーバーやプレイヤーと簡単に統合します",
+    "message": "情報源・サイト索引・ダウンローダー・プレイヤー・通知を必要に応じて有効化できます",
     "description": "Plugin Integration feature description"
-  },
-  "homepage.features.multiSource.title": {
-    "message": "マルチソーススクレイピング",
-    "description": "Multi-source Scraping feature title"
-  },
-  "homepage.features.multiSource.description": {
-    "message": "データの包括性と正確性を確保するために、複数のデータソースから映画情報をスクレイピングします",
-    "description": "Multi-source Scraping feature description"
-  },
-  "homepage.features.intelligentMatching.title": {
-    "message": "インテリジェントマッチング",
-    "description": "Intelligent Matching feature title"
-  },
-  "homepage.features.intelligentMatching.description": {
-    "message": "インテリジェントなアルゴリズムを通じてローカルファイルとオンラインメタデータを自動的にマッチングし、手動操作を減らします",
-    "description": "Intelligent Matching feature description"
-  },
-  "homepage.features.batchProcessing.title": {
-    "message": "バッチ処理",
-    "description": "Batch Processing feature title"
-  },
-  "homepage.features.batchProcessing.description": {
-    "message": "複数の動画ファイルのバッチ処理をサポートし、管理効率を向上させます",
-    "description": "Batch Processing feature description"
-  },
-  "homepage.features.customTags.title": {
-    "message": "カスタムタグ",
-    "description": "Custom Tags feature title"
-  },
-  "homepage.features.customTags.description": {
-    "message": "映画リソースのパーソナライズされた分類と管理のためのカスタムタグをサポートします",
-    "description": "Custom Tags feature description"
   },
   "theme.ErrorPageContent.title": {
     "message": "エラーが発生しました",
@@ -792,5 +748,49 @@
   "AMMDS 官方文档": {
     "message": "AMMDS ドキュメント",
     "description": "Website title"
+  },
+  "AMMDS - 私人影视媒体数据中心": {
+    "message": "AMMDS — 私設の映像メディアセンター",
+    "description": "Website description"
+  },
+  "homepage.features.comicNovel.title": {
+    "message": "漫画と小説",
+    "description": "Comic and Novel feature title"
+  },
+  "homepage.features.comicNovel.description": {
+    "message": "アルバムと書籍の管理、章ごとの閲覧進捗、書庫ファイルの取り込みに対応",
+    "description": "Comic and Novel feature description"
+  },
+  "homepage.features.subscribe.title": {
+    "message": "検索と購読",
+    "description": "Subscribe and Download feature title"
+  },
+  "homepage.features.subscribe.description": {
+    "message": "サイト検索・マグネット検索・番号による購読で、見つかればダウンローダーへ自動で依頼します",
+    "description": "Subscribe and Download feature description"
+  },
+  "homepage.features.automation.title": {
+    "message": "タスク自動化",
+    "description": "Task Automation feature title"
+  },
+  "homepage.features.automation.description": {
+    "message": "スキャン・取得・定期実行・再試行まで、すべての履歴が残って確認できます",
+    "description": "Task Automation feature description"
+  },
+  "homepage.features.toolbox.title": {
+    "message": "ツールボックス",
+    "description": "Toolbox feature title"
+  },
+  "homepage.features.toolbox.description": {
+    "message": "動画変換、字幕認識、ポスター切り抜き、再シード、ファイルブラウザ",
+    "description": "Toolbox feature description"
+  },
+  "homepage.features.openPlatform.title": {
+    "message": "オープンな連携",
+    "description": "Open Platform feature title"
+  },
+  "homepage.features.openPlatform.description": {
+    "message": "公開 API、Mihon リーダー対応、インスタンス相互接続で既存システムと接続します",
+    "description": "Open Platform feature description"
   }
 }

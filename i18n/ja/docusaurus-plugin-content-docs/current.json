@@ -3,48 +3,52 @@
     "message": "latest",
     "description": "The label for version current"
   },
-  "sidebar.guideSidebar.category.使用教程": {
-    "message": "チュートリアル",
-    "description": "The label for category '使用教程' in sidebar 'guideSidebar'"
+  "sidebar.guideSidebar.category.快速开始": {
+    "message": "クイックスタート",
+    "description": "The label for category '快速开始' in sidebar 'guideSidebar'"
   },
-  "sidebar.guideSidebar.category.部署": {
-    "message": "デプロイ",
-    "description": "The label for category '部署' in sidebar 'guideSidebar'"
+  "sidebar.guideSidebar.category.后台功能": {
+    "message": "管理機能",
+    "description": "The label for category '后台功能' in sidebar 'guideSidebar'"
   },
-  "sidebar.guideSidebar.category.使用说明": {
-    "message": "使用方法",
-    "description": "The label for category '使用说明' in sidebar 'guideSidebar'"
+  "sidebar.guideSidebar.category.工作台": {
+    "message": "ダッシュボード",
+    "description": "The label for category '工作台' in sidebar 'guideSidebar'"
   },
-  "sidebar.guideSidebar.category.模块": {
-    "message": "モジュール",
-    "description": "The label for category '模块' in sidebar 'guideSidebar'"
+  "sidebar.guideSidebar.category.任务": {
+    "message": "タスク",
+    "description": "The label for category '任务' in sidebar 'guideSidebar'"
   },
-  "sidebar.guideSidebar.category.刮削": {
-    "message": "スクレイピング",
-    "description": "The label for category '刮削' in sidebar 'guideSidebar'"
+  "sidebar.guideSidebar.category.媒体库": {
+    "message": "ライブラリ",
+    "description": "The label for category '媒体库' in sidebar 'guideSidebar'"
   },
-  "sidebar.guideSidebar.category.插件": {
-    "message": "プラグイン",
-    "description": "The label for category '插件' in sidebar 'guideSidebar'"
+  "sidebar.guideSidebar.category.订阅与下载": {
+    "message": "購読とダウンロード",
+    "description": "The label for category '订阅与下载' in sidebar 'guideSidebar'"
   },
-  "sidebar.guideSidebar.category.元数据": {
-    "message": "メタデータ",
-    "description": "The label for category '元数据' in sidebar 'guideSidebar'"
+  "sidebar.guideSidebar.category.信息中心": {
+    "message": "お知らせと情報",
+    "description": "The label for category '信息中心' in sidebar 'guideSidebar'"
   },
-  "sidebar.guideSidebar.category.推送通知": {
-    "message": "プッシュ通知",
-    "description": "The label for category '推送通知' in sidebar 'guideSidebar'"
+  "sidebar.guideSidebar.category.工具箱": {
+    "message": "ツールボックス",
+    "description": "The label for category '工具箱' in sidebar 'guideSidebar'"
   },
-  "sidebar.guideSidebar.category.媒体服务器": {
-    "message": "メディアサーバー",
-    "description": "The label for category '媒体服务器' in sidebar 'guideSidebar'"
+  "sidebar.guideSidebar.category.账号与商城": {
+    "message": "アカウントとストア",
+    "description": "The label for category '账号与商城' in sidebar 'guideSidebar'"
   },
-  "sidebar.guideSidebar.category.辅助功能": {
-    "message": "補助機能",
-    "description": "The label for category '辅助功能' in sidebar 'guideSidebar'"
+  "sidebar.guideSidebar.category.系统管理": {
+    "message": "システム管理",
+    "description": "The label for category '系统管理' in sidebar 'guideSidebar'"
   },
-  "sidebar.guideSidebar.category.站点资源": {
-    "message": "サイトリソース",
-    "description": "The label for category '站点资源' in sidebar 'guideSidebar'"
+  "sidebar.guideSidebar.category.集成应用": {
+    "message": "連携アプリ",
+    "description": "The label for category '集成应用' in sidebar 'guideSidebar'"
+  },
+  "sidebar.guideSidebar.category.前台站点": {
+    "message": "公開サイト",
+    "description": "The label for category '前台站点' in sidebar 'guideSidebar'"
   }
 }

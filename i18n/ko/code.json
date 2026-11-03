@@ -8,11 +8,11 @@
     "description": "AMMDS website title"
   },
   "homepage.subtitle": {
-    "message": "R18 영화 메타데이터 스크래퍼",
+    "message": "개인 영상 미디어 센터",
     "description": "AMMDS website subtitle"
   },
   "homepage.description": {
-    "message": "지능형 메타데이터 스크래핑, 배우 인식, 다중 소스 데이터 매칭 등을 통해 독점적인 홈씨어터 경험을 만드세요",
+    "message": "스캔과 인식부터 정보 보충, 구독과 다운로드, 플레이어 연동까지. 개인 영상 컬렉션을 오래 유지할 수 있는 라이브러리로 정리합니다.",
     "description": "AMMDS website main description"
   },
   "homepage.button.quickStart": {
@@ -23,10 +23,6 @@
     "message": "자세히 알아보기",
     "description": "Learn More button text"
   },
-  "AMMDS - R18 影片元数据刮削器": {
-    "message": "AMMDS - R18 영화 메타데이터 스크래퍼",
-    "description": "Website description"
-  },
   "homepage.quickStart.title": {
     "message": "빠른 시작",
     "description": "Quick Start section title"
@@ -36,7 +32,7 @@
     "description": "Installation step title"
   },
   "homepage.quickStart.installation.description": {
-    "message": "Docker, Windows, Linux 등을 포함하여 가장 적합한 배포 방법을 선택하세요",
+    "message": "Docker 이미지 또는 실행 파일을 바로 실행하는 방법 중에서 고르세요",
     "description": "Installation step description"
   },
   "homepage.quickStart.viewDeployment": {
@@ -56,12 +52,12 @@
     "description": "View Quick Start Guide link text"
   },
   "homepage.quickStart.support": {
-    "message": "3. 지원 및 도움",
-    "description": "Support & Help step title"
+    "message": "3. 안 될 때는?",
+    "description": "Support step title"
   },
   "homepage.quickStart.support.description": {
-    "message": "AMMDS에 대한 기술 지원과 자주 묻는 질문에 대한 답을 얻으세요",
-    "description": "Support & Help step description"
+    "message": "시스템 점검과 네트워크 상태부터 확인해 원인을 좁혀 갑니다",
+    "description": "Support step description"
   },
   "homepage.quickStart.viewSupport": {
     "message": "지원 가이드 보기",
@@ -160,76 +156,36 @@
     "description": "View Changelog button text"
   },
   "homepage.features.library.title": {
-    "message": "영화 라이브러리 관리",
+    "message": "영상 라이브러리 관리",
     "description": "Movie Library Management feature title"
   },
   "homepage.features.library.description": {
-    "message": "다양한 비디오 형식을 지원하고, 메타데이터를 자동으로 스크래핑하여 개인화된 영화 라이브러리를 만듭니다",
+    "message": "번호로 로컬 파일을 알아보고 제목·줄거리·포스터·스틸·즐겨찾기를 한곳에서 관리합니다",
     "description": "Movie Library Management feature description"
   },
   "homepage.features.actorRecognition.title": {
-    "message": "자동 배우 인식",
+    "message": "드라마와 배우",
     "description": "Automatic Actor Recognition feature title"
   },
   "homepage.features.actorRecognition.description": {
-    "message": "영화에서 배우 정보를 자동으로 인식하고 상세한 배우 프로필과 필모그래피를 제공합니다",
+    "message": "시즌·에피소드 구조와 파일 대응을 지원하고 배우 자료가 작품과 자동으로 연결됩니다",
     "description": "Automatic Actor Recognition feature description"
   },
   "homepage.features.metadataScraping.title": {
-    "message": "자동 메타데이터 스크래핑",
+    "message": "자동 정보 보충",
     "description": "Automatic Metadata Scraping feature title"
   },
   "homepage.features.metadataScraping.description": {
-    "message": "포스터, 요약, 평점 등을 포함하여 인터넷에서 영화 메타데이터를 자동으로 검색합니다",
+    "message": "여러 자료 출처에서 우선순위대로 빠진 항목을 채워 라이브러리에 기록합니다",
     "description": "Automatic Metadata Scraping feature description"
   },
-  "homepage.features.sharing.title": {
-    "message": "공유 기능",
-    "description": "Sharing Functionality feature title"
-  },
-  "homepage.features.sharing.description": {
-    "message": "친구나 가족과 영화 라이브러리를 공유하고, 영화 컬렉션을 쉽게 공유하세요",
-    "description": "Sharing Functionality feature description"
-  },
   "homepage.features.plugin.title": {
-    "message": "플러그인 통합",
+    "message": "플러그인 연동",
     "description": "Plugin Integration feature title"
   },
   "homepage.features.plugin.description": {
-    "message": "풍부한 플러그인 지원을 제공하여 기존 미디어 서버 또는 플레이어와 쉽게 통합합니다",
+    "message": "자료 출처, 사이트 색인, 다운로더, 플레이어, 알림 채널을 필요할 때 켤 수 있습니다",
     "description": "Plugin Integration feature description"
-  },
-  "homepage.features.multiSource.title": {
-    "message": "다중 소스 스크래핑",
-    "description": "Multi-source Scraping feature title"
-  },
-  "homepage.features.multiSource.description": {
-    "message": "데이터의 완전성과 정확성을 보장하기 위해 여러 데이터 소스에서 영화 정보를 스크래핑합니다",
-    "description": "Multi-source Scraping feature description"
-  },
-  "homepage.features.intelligentMatching.title": {
-    "message": "지능형 매칭",
-    "description": "Intelligent Matching feature title"
-  },
-  "homepage.features.intelligentMatching.description": {
-    "message": "지능형 알고리즘을 통해 로컬 파일과 온라인 메타데이터를 자동으로 매칭하여 수동 작업을 줄입니다",
-    "description": "Intelligent Matching feature description"
-  },
-  "homepage.features.batchProcessing.title": {
-    "message": "일괄 처리",
-    "description": "Batch Processing feature title"
-  },
-  "homepage.features.batchProcessing.description": {
-    "message": "여러 비디오 파일을 일괄 처리하여 관리 효율성을 향상시킵니다",
-    "description": "Batch Processing feature description"
-  },
-  "homepage.features.customTags.title": {
-    "message": "사용자 정의 태그",
-    "description": "Custom Tags feature title"
-  },
-  "homepage.features.customTags.description": {
-    "message": "영화 자원을 개인화된 분류와 관리하기 위한 사용자 정의 태그를 지원합니다",
-    "description": "Custom Tags feature description"
   },
   "theme.ErrorPageContent.title": {
     "message": "페이지에 오류가 발생하였습니다.",
@@ -792,5 +748,49 @@
   "AMMDS 官方文档": {
     "message": "AMMDS 문서",
     "description": "Website title"
+  },
+  "AMMDS - 私人影视媒体数据中心": {
+    "message": "AMMDS — 개인 영상 미디어 센터",
+    "description": "Website description"
+  },
+  "homepage.features.comicNovel.title": {
+    "message": "만화와 소설",
+    "description": "Comic and Novel feature title"
+  },
+  "homepage.features.comicNovel.description": {
+    "message": "앨범과 책 관리, 장별 읽기 위치, 압축 파일 가져오기를 지원합니다",
+    "description": "Comic and Novel feature description"
+  },
+  "homepage.features.subscribe.title": {
+    "message": "검색과 구독",
+    "description": "Subscribe and Download feature title"
+  },
+  "homepage.features.subscribe.description": {
+    "message": "사이트·마그넷 검색과 번호 구독으로, 찾으면 다운로더에 자동으로 요청합니다",
+    "description": "Subscribe and Download feature description"
+  },
+  "homepage.features.automation.title": {
+    "message": "작업 자동화",
+    "description": "Task Automation feature title"
+  },
+  "homepage.features.automation.description": {
+    "message": "스캔·보충·정기 실행·재시도까지 모든 기록이 남아 확인할 수 있습니다",
+    "description": "Task Automation feature description"
+  },
+  "homepage.features.toolbox.title": {
+    "message": "도구 상자",
+    "description": "Toolbox feature title"
+  },
+  "homepage.features.toolbox.description": {
+    "message": "영상 변환, 자막 인식, 포스터 자르기, 리시드, 파일 탐색기",
+    "description": "Toolbox feature description"
+  },
+  "homepage.features.openPlatform.title": {
+    "message": "열린 연동",
+    "description": "Open Platform feature title"
+  },
+  "homepage.features.openPlatform.description": {
+    "message": "공개 API, Mihon 리더 지원, 인스턴스 상호 연결로 기존 시스템과 연결합니다",
+    "description": "Open Platform feature description"
   }
 }

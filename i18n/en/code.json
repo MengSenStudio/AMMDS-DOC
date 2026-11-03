@@ -8,11 +8,11 @@
     "description": "AMMDS website title"
   },
   "homepage.subtitle": {
-    "message": "R18 MetaData Scraper",
+    "message": "Your private film library, organized",
     "description": "AMMDS website subtitle"
   },
   "homepage.description": {
-    "message": "Create an exclusive home theater experience with intelligent scraping metadata, actor recognition, multi-source data matching and more",
+    "message": "From scanning and recognition to metadata scraping, subscriptions and media-server sync — turn your collection into a library that lasts.",
     "description": "AMMDS website main description"
   },
   "homepage.button.quickStart": {
@@ -23,10 +23,6 @@
     "message": "Learn More",
     "description": "Learn More button text"
   },
-  "AMMDS - R18 影片元数据刮削器": {
-    "message": "AMMDS - R18 MetaData Scraper",
-    "description": "Website description"
-  },
   "homepage.quickStart.title": {
     "message": "Quick Start",
     "description": "Quick Start section title"
@@ -36,7 +32,7 @@
     "description": "Installation step title"
   },
   "homepage.quickStart.installation.description": {
-    "message": "Choose the deployment method that suits you best, including Docker, Windows, Linux, etc.",
+    "message": "A Docker image, or a single executable you run directly — pick what suits you",
     "description": "Installation step description"
   },
   "homepage.quickStart.viewDeployment": {
@@ -56,12 +52,12 @@
     "description": "View Quick Start Guide link text"
   },
   "homepage.quickStart.support": {
-    "message": "3. Support & Help",
-    "description": "Support & Help step title"
+    "message": "3. Something went wrong?",
+    "description": "Support step title"
   },
   "homepage.quickStart.support.description": {
-    "message": "Get technical support and answers to common questions about AMMDS",
-    "description": "Support & Help step description"
+    "message": "Start from the system check and network status to locate the problem",
+    "description": "Support step description"
   },
   "homepage.quickStart.viewSupport": {
     "message": "View Support Guide",
@@ -160,76 +156,36 @@
     "description": "View Changelog button text"
   },
   "homepage.features.library.title": {
-    "message": "Movie Library Management",
+    "message": "Film Library",
     "description": "Movie Library Management feature title"
   },
   "homepage.features.library.description": {
-    "message": "Supports multiple video formats, automatically scrapes metadata, and creates a personalized movie library",
+    "message": "Recognises local files by ID and manages titles, descriptions, posters, stills and favourites",
     "description": "Movie Library Management feature description"
   },
   "homepage.features.actorRecognition.title": {
-    "message": "Automatic Actor Recognition",
+    "message": "TV Shows & Actors",
     "description": "Automatic Actor Recognition feature title"
   },
   "homepage.features.actorRecognition.description": {
-    "message": "Automatically recognizes actor information in films and provides detailed actor profiles and filmography",
+    "message": "Season and episode structure with file matching, plus an actor library linked to their works",
     "description": "Automatic Actor Recognition feature description"
   },
   "homepage.features.metadataScraping.title": {
-    "message": "Automatic Metadata Scraping",
+    "message": "Automatic Metadata",
     "description": "Automatic Metadata Scraping feature title"
   },
   "homepage.features.metadataScraping.description": {
-    "message": "Automatically retrieves metadata for films from the internet, including posters, summaries, ratings, etc.",
+    "message": "Fills missing fields from multiple sources by priority and writes everything into your library",
     "description": "Automatic Metadata Scraping feature description"
   },
-  "homepage.features.sharing.title": {
-    "message": "Sharing Functionality",
-    "description": "Sharing Functionality feature title"
-  },
-  "homepage.features.sharing.description": {
-    "message": "Share your movie library with friends or family, easily share your film collection",
-    "description": "Sharing Functionality feature description"
-  },
   "homepage.features.plugin.title": {
-    "message": "Plugin Integration",
+    "message": "Integrations",
     "description": "Plugin Integration feature title"
   },
   "homepage.features.plugin.description": {
-    "message": "Offers rich plugin support, easily integrates with existing media servers or players",
+    "message": "Metadata sources, site indexes, downloaders, media servers and notification channels, on demand",
     "description": "Plugin Integration feature description"
-  },
-  "homepage.features.multiSource.title": {
-    "message": "Multi-source Scraping",
-    "description": "Multi-source Scraping feature title"
-  },
-  "homepage.features.multiSource.description": {
-    "message": "Supports scraping film information from multiple data sources, ensuring comprehensive and accurate data",
-    "description": "Multi-source Scraping feature description"
-  },
-  "homepage.features.intelligentMatching.title": {
-    "message": "Intelligent Matching",
-    "description": "Intelligent Matching feature title"
-  },
-  "homepage.features.intelligentMatching.description": {
-    "message": "Automatically matches local files with online metadata through intelligent algorithms, reducing manual operations",
-    "description": "Intelligent Matching feature description"
-  },
-  "homepage.features.batchProcessing.title": {
-    "message": "Batch Processing",
-    "description": "Batch Processing feature title"
-  },
-  "homepage.features.batchProcessing.description": {
-    "message": "Supports batch processing of multiple video files, improving management efficiency",
-    "description": "Batch Processing feature description"
-  },
-  "homepage.features.customTags.title": {
-    "message": "Custom Tags",
-    "description": "Custom Tags feature title"
-  },
-  "homepage.features.customTags.description": {
-    "message": "Supports custom tags for personalized classification and management of film resources",
-    "description": "Custom Tags feature description"
   },
   "theme.ErrorPageContent.title": {
     "message": "This page crashed.",
@@ -792,5 +748,49 @@
   "AMMDS 官方文档": {
     "message": "AMMDS Official Documentation",
     "description": "Website title"
+  },
+  "AMMDS - 私人影视媒体数据中心": {
+    "message": "AMMDS — Your private film media hub",
+    "description": "Website description"
+  },
+  "homepage.features.comicNovel.title": {
+    "message": "Comics & Novels",
+    "description": "Comic and Novel feature title"
+  },
+  "homepage.features.comicNovel.description": {
+    "message": "Album and book management with chapter progress and archive import",
+    "description": "Comic and Novel feature description"
+  },
+  "homepage.features.subscribe.title": {
+    "message": "Search & Subscribe",
+    "description": "Subscribe and Download feature title"
+  },
+  "homepage.features.subscribe.description": {
+    "message": "Site and magnet search, subscriptions by ID, automatic push to your downloader",
+    "description": "Subscribe and Download feature description"
+  },
+  "homepage.features.automation.title": {
+    "message": "Task Automation",
+    "description": "Task Automation feature title"
+  },
+  "homepage.features.automation.description": {
+    "message": "Scanning, scraping, schedules and retries — with a full task history to review",
+    "description": "Task Automation feature description"
+  },
+  "homepage.features.toolbox.title": {
+    "message": "Toolbox",
+    "description": "Toolbox feature title"
+  },
+  "homepage.features.toolbox.description": {
+    "message": "Video conversion, subtitle recognition, poster cropping, reseeding and a file browser",
+    "description": "Toolbox feature description"
+  },
+  "homepage.features.openPlatform.title": {
+    "message": "Open Interfaces",
+    "description": "Open Platform feature title"
+  },
+  "homepage.features.openPlatform.description": {
+    "message": "Open API, Mihon reader protocol and instance linking for existing systems",
+    "description": "Open Platform feature description"
   }
 }
