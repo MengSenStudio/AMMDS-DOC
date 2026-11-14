@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>用户协议 - AMMDS</title>
+    <style>
+      :root {
+        --primary: #5b6ef5;
+        --primary-dark: #4451d6;
+        --primary-soft: #eef1ff;
+        --accent: #ff7a9c;
+        --accent-soft: #fff0f4;
+        --text: #1f2740;
+        --text-muted: #6b7488;
+        --bg: #f4f6fc;
+        --surface: #ffffff;
+        --border: #e7ebf5;
+        --shadow-sm: 0 2px 8px rgba(60, 70, 110, 0.06);
+        --shadow-md: 0 8px 28px rgba(60, 70, 110, 0.1);
+        --radius: 14px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "PingFang SC", "Microsoft YaHei", sans-serif;
+        line-height: 1.85;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(180deg, #eef1ff 0%, #f4f6fc 280px);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* 阅读进度条 */
+      .progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0;
+        background: linear-gradient(90deg, var(--primary), var(--accent));
+        z-index: 1000;
+        transition: width 0.1s ease-out;
+      }
+
+      .container {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 48px 24px 80px;
+      }
+
+      /* 顶部头部 */
+      .hero {
+        text-align: center;
+        margin-bottom: 36px;
+      }
+
+      .hero .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--primary-soft);
+        color: var(--primary-dark);
+        font-size: 0.82rem;
+        font-weight: 600;
+        padding: 6px 14px;
+        border-radius: 999px;
+        margin-bottom: 18px;
+      }
+
+      .hero h1 {
+        font-size: clamp(1.8rem, 5vw, 2.4rem);
+        color: var(--text);
+        margin: 0 0 14px;
+        letter-spacing: 0.5px;
+      }
+
+      .hero .subtitle {
+        color: var(--text-muted);
+        font-size: 1.02rem;
+        margin: 0 auto 16px;
+        max-width: 620px;
+      }
+
+      .date-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .effective-date {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        background: var(--surface);
+        padding: 7px 16px;
+        border-radius: 999px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .effective-date.updated {
+        color: var(--primary-dark);
+        background: var(--primary-soft);
+        box-shadow: none;
+      }
+
+      /* 一分钟速览卡片 */
+      .summary {
+        background: linear-gradient(135deg, var(--primary) 0%, #7a5cf0 100%);
+        color: #fff;
+        border-radius: var(--radius);
+        padding: 28px 30px;
+        margin-bottom: 36px;
+        box-shadow: 0 12px 32px rgba(91, 110, 245, 0.28);
+      }
+
+      .summary h2 {
+        margin: 0 0 16px;
+        font-size: 1.15rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .summary ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .summary li {
+        background: rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(4px);
+        padding: 16px 18px;
+        border-radius: 10px;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        line-height: 1.6;
+      }
+
+      .summary li svg {
+        flex-shrink: 0;
+        margin-top: 2px;
+        color: #fff;
+        opacity: 0.95;
+      }
+
+      .summary li .text {
+        font-size: 0.92rem;
+      }
+
+      @media (max-width: 480px) {
+        .summary ul {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* 问候区域 */
+      .greeting {
+        background: var(--surface);
+        border-radius: var(--radius);
+        padding: 28px 30px;
+        margin-bottom: 28px;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border);
+      }
+
+      .greeting p {
+        margin: 0 0 12px;
+      }
+
+      .greeting p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* 章节卡片 */
+      .section {
+        background: var(--surface);
+        border-radius: var(--radius);
+        padding: 28px 30px;
+        margin-bottom: 22px;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border);
+        transition: box-shadow 0.25s ease, transform 0.25s ease;
+      }
+
+      .section:hover {
+        box-shadow: var(--shadow-md);
+      }
+
+      .section-head {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+
+      .section-icon {
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--primary-soft);
+        color: var(--primary);
+      }
+
+      .section-icon.accent {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .section-head h2 {
+        margin: 0;
+        font-size: 1.25rem;
+        color: var(--text);
+      }
+
+      .section p {
+        margin: 0 0 14px;
+        color: var(--text);
+      }
+
+      .section p:last-child {
+        margin-bottom: 0;
+      }
+
+      .section ul {
+        margin: 0 0 14px;
+        padding-left: 6px;
+        list-style: none;
+      }
+
+      .section ul:last-child {
+        margin-bottom: 0;
+      }
+
+      .section li {
+        position: relative;
+        padding: 6px 0 6px 28px;
+        line-height: 1.7;
+      }
+
+      .section li::before {
+        content: "";
+        position: absolute;
+        left: 4px;
+        top: 15px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--primary);
+        box-shadow: 0 0 0 4px var(--primary-soft);
+      }
+
+      .tag {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 2px 10px;
+        border-radius: 999px;
+        background: var(--primary-soft);
+        color: var(--primary-dark);
+        margin-left: 6px;
+        vertical-align: middle;
+      }
+
+      .tag.accent {
+        background: var(--accent-soft);
+        color: #d63d6b;
+      }
+
+      /* 联系方式 */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        margin-top: 8px;
+      }
+
+      .contact-card {
+        background: linear-gradient(135deg, var(--primary-soft) 0%, #f7f9ff 100%);
+        padding: 18px 20px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+      }
+
+      .contact-card .label {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin-bottom: 4px;
+      }
+
+      .contact-card .value {
+        font-weight: 600;
+        color: var(--text);
+        word-break: break-all;
+      }
+
+      .contact-card a {
+        color: var(--primary-dark);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+
+      .contact-card a:hover {
+        color: var(--accent);
+      }
+
+      /* 目录 */
+      .toc {
+        background: var(--surface);
+        border-radius: var(--radius);
+        padding: 20px 26px;
+        margin-bottom: 28px;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border);
+      }
+
+      .toc-title {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin: 0 0 12px;
+      }
+
+      .toc ol {
+        margin: 0;
+        padding-left: 22px;
+        columns: 2;
+        column-gap: 24px;
+      }
+
+      .toc li {
+        margin-bottom: 4px;
+      }
+
+      .toc a {
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.94rem;
+        transition: color 0.2s;
+      }
+
+      .toc a:hover {
+        color: var(--primary);
+      }
+
+      /* 页脚 */
+      footer {
+        text-align: center;
+        margin-top: 40px;
+        padding: 28px 20px;
+        color: var(--text-muted);
+        font-size: 0.86rem;
+        border-top: 1px solid var(--border);
+      }
+
+      footer p {
+        margin: 4px 0;
+      }
+
+      /* 返回顶部按钮 */
+      .back-to-top {
+        position: fixed;
+        right: 28px;
+        bottom: 28px;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: none;
+        background: var(--primary);
+        color: #fff;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 20px rgba(91, 110, 245, 0.4);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(12px);
+        transition: all 0.3s ease;
+        z-index: 999;
+      }
+
+      .back-to-top.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .back-to-top:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+      }
+
+      @media (max-width: 640px) {
+        .container {
+          padding: 28px 16px 64px;
+        }
+
+        .section,
+        .greeting,
+        .summary {
+          padding: 22px 20px;
+        }
+
+        .toc ol {
+          columns: 1;
+        }
+
+        .back-to-top {
+          right: 18px;
+          bottom: 18px;
+          width: 44px;
+          height: 44px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div class="container">
+      <header class="hero">
+        <span class="badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          使用规则
+        </span>
+        <h1>AMMDS 用户协议</h1>
+        <p class="subtitle">本协议约定你与站点运营者之间关于 AMMDS 媒体库服务的使用规则。</p>
+        <div class="date-row">
+          <div class="effective-date">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            生效日期：2026年01月01日
+          </div>
+          <div class="effective-date updated">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1.06 6.7 2.82L21 8"/><path d="M21 3v5h-5"/></svg>
+            更新日期：2026年11月14日
+          </div>
+        </div>
+      </header>
+
+      <!-- 核心要点 -->
+      <div class="summary">
+        <h2>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          核心要点
+        </h2>
+        <ul>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <span class="text"><strong>自托管软件</strong><br />AMMDS 是软件，本站由部署者自行搭建和运营。</span>
+          </li>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span class="text"><strong>账号安全</strong><br />请妥善保管账号密码，因保管不当造成的损失由你承担。</span>
+          </li>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span class="text"><strong>内容须合法授权</strong><br />你需对导入、刮削与分享的内容拥有合法权利。</span>
+          </li>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span class="text"><strong>风险自担</strong><br />第三方服务与网络环境由你自行评估和承担风险。</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 说明 -->
+      <div class="greeting">
+        <p>欢迎使用 AMMDS。本软件是一套可自托管的媒体库管理与播放系统，本协议中的“本站”指由部署者自行搭建并运营的 AMMDS 实例，“我们”指该实例的部署者或运营者。</p>
+        <p>在你注册、登录或使用本站前，请仔细阅读本协议。你实际使用本站服务，即表示你已阅读、理解并同意本协议全部内容；如不同意，请停止使用。</p>
+      </div>
+
+      <!-- 目录 -->
+      <nav class="toc">
+        <p class="toc-title">目录</p>
+        <ol>
+          <li><a href="#sec1">协议范围与接受</a></li>
+          <li><a href="#sec2">服务说明</a></li>
+          <li><a href="#sec3">账号与权限</a></li>
+          <li><a href="#sec4">用户内容与版权</a></li>
+          <li><a href="#sec5">刮削与第三方数据源</a></li>
+          <li><a href="#sec6">第三方服务</a></li>
+          <li><a href="#sec7">使用规范</a></li>
+          <li><a href="#sec8">知识产权</a></li>
+          <li><a href="#sec9">免责与责任限制</a></li>
+          <li><a href="#sec10">协议的变更与终止</a></li>
+          <li><a href="#sec11">联系我们</a></li>
+        </ol>
+      </nav>
+
+      <!-- 一、协议范围 -->
+      <section class="section" id="sec1">
+        <div class="section-head">
+          <div class="section-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <h2>一、协议范围与接受</h2>
+        </div>
+        <p>本协议是你与站点运营者之间关于使用 AMMDS 媒体库服务的约定，内容涵盖账号、媒体库、刮削、第三方集成与内容规范等事项。</p>
+        <ul>
+          <li>本协议适用于本站的全部页面、接口与功能，包括前台影视、个人主页、后台管理与开放接口。</li>
+          <li>你点击“同意”或实际使用本站服务，即视为接受本协议及《隐私政策》。</li>
+          <li>如你代表组织使用本站，你应确保已获得该组织的合法授权。</li>
+        </ul>
+      </section>
+
+      <!-- 二、服务说明 -->
+      <section class="section" id="sec2">
+        <div class="section-head">
+          <div class="section-icon accent">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h2>二、服务说明</h2>
+        </div>
+        <p>AMMDS 提供媒体库管理、元数据刮削、播放记录、个人主页与相关扩展能力。本站的具体功能、可用范围与数据来源由站点运营者配置决定。</p>
+        <ul>
+          <li>本站是部署者自行搭建的实例，软件本身不运营本站，也不对站点内容负责。</li>
+          <li>站点运营者可以随时调整功能、限制访问、暂停或终止服务。</li>
+          <li>因服务器维护、网络故障、第三方服务中断等导致的服务不可用，站点运营者将尽力恢复，但不承诺零中断。</li>
+        </ul>
+      </section>
+
+      <!-- 三、账号与权限 -->
+      <section class="section" id="sec3">
+        <div class="section-head">
+          <div class="section-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <h2>三、账号与权限</h2>
+        </div>
+        <ul>
+          <li>你需要提供真实、有效的邮箱与必要的账号信息，并妥善保管账号与密码。</li>
+          <li>账号仅限本人使用，不得转让、出借或出售；因账号共享造成的风险由你承担。</li>
+          <li>管理员拥有系统最高权限，其操作可能影响全站数据与配置，请谨慎授权。</li>
+          <li>如发现账号被盗用或存在安全漏洞，请立即通知站点运营者。</li>
+        </ul>
+      </section>
+
+      <!-- 四、用户内容与版权 -->
+      <section class="section" id="sec4">
+        <div class="section-head">
+          <div class="section-icon accent">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <h2>四、用户内容与版权</h2>
+        </div>
+        <ul>
+          <li>你导入、上传、刮削或分享的媒体文件、封面、简介、评论与链接，其版权与合法性由你自行负责。</li>
+          <li>你应确保拥有相应的复制、传播或展示权利，不得侵害他人的著作权、商标权、肖像权或其他合法权益。</li>
+          <li>站点运营者在收到有效权利通知后，有权删除或下架涉嫌侵权的内容，并视情况限制或终止相关账号。</li>
+          <li>你授予站点运营者在提供服务所必需的范围内存储、转码、展示与备份上述内容的非独占许可。</li>
+        </ul>
+      </section>
+
+      <!-- 五、刮削与第三方数据源 -->
+      <section class="section" id="sec5">
+        <div class="section-head">
+          <div class="section-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <h2>五、刮削与第三方数据源</h2>
+        </div>
+        <ul>
+          <li>刮削功能会把影片或剧集名称、年份、外部 ID、文件名等必要字段发送给 TMDB、TVDB、豆瓣、Bangumi 等数据源，具体取决于站点配置。</li>
+          <li>刮削结果的准确性、完整性与可用性由数据源决定，本站不做保证。</li>
+          <li>你应遵守各数据源的使用条款与速率限制，不得利用本站对数据源进行批量抓取、绕过限制或其他滥用行为。</li>
+          <li>如你不希望相关字段外发，请关闭对应的刮削源或停止使用该功能。</li>
+        </ul>
+      </section>
+
+      <!-- 六、第三方服务 -->
+      <section class="section" id="sec6">
+        <div class="section-head">
+          <div class="section-icon accent">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </div>
+          <h2>六、第三方服务</h2>
+        </div>
+        <ul>
+          <li><strong>Gravatar</strong>：用于获取头像与公开资料。启用后，邮箱的 SHA-256 哈希会发送至 gravatar.com。</li>
+          <li><strong>115 及网盘/下载器</strong>：用于离线下载、转存、STRM 生成等。启用后，必要的账号凭据与文件标识会发送给对应服务商。</li>
+          <li><strong>通知服务</strong>：如邮件、Webhook、即时通讯机器人，用于发送系统通知。</li>
+          <li>第三方服务由其运营方独立提供并承担相应责任，本站不对其可用性、安全性或数据处理行为作出保证。启用前请阅读对应服务商的条款与隐私政策。</li>
+        </ul>
+      </section>
+
+      <!-- 七、使用规范 -->
+      <section class="section" id="sec7">
+        <div class="section-head">
+          <div class="section-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <h2>七、使用规范</h2>
+        </div>
+        <p>使用本站时，你不得从事以下行为：</p>
+        <ul>
+          <li>上传、传播或分享违反法律法规、公序良俗或侵害他人合法权益的内容。</li>
+          <li>未经授权访问他人账号、后台接口、服务器或数据。</li>
+          <li>利用本站进行赌博、诈骗、洗钱、传播恶意软件或其他违法活动。</li>
+          <li>对本站进行攻击、扫描、压力测试、爬虫抓取或绕过访问限制。</li>
+          <li>反向工程、破解授权、去除版权标识，或将本站用于未经许可的商业分发。</li>
+          <li>以任何方式干扰本站或其他用户的正常使用。</li>
+        </ul>
+      </section>
+
+      <!-- 八、知识产权 -->
+      <section class="section" id="sec8">
+        <div class="section-head">
+          <div class="section-icon accent">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M14.31 8l5.74 9.94"/><path d="M9.69 8h11.48"/><path d="M7.38 12l5.74-9.94"/><path d="M9.69 16L3.95 6.06"/><path d="M14.31 16H2.83"/><path d="M16.62 12l-5.74 9.94"/></svg>
+          </div>
+          <h2>八、知识产权</h2>
+        </div>
+        <ul>
+          <li>AMMDS 软件、界面、图标与文档的知识产权归其权利人所有，受相关法律法规保护。</li>
+          <li>媒体文件、封面与简介等内容的权利归原权利人所有；本站仅在提供服务所必需的范围内进行存储与展示。</li>
+          <li>未经权利人许可，你不得复制、传播、改编或用于商业用途。</li>
+        </ul>
+      </section>
+
+      <!-- 九、免责与责任限制 -->
+      <section class="section" id="sec9">
+        <div class="section-head">
+          <div class="section-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <h2>九、免责与责任限制</h2>
+        </div>
+        <ul>
+          <li>本站按“现状”提供，不对内容的准确性、完整性、可用性或适销性作出明示或默示保证。</li>
+          <li>因你违反本协议、侵害他人权利或违法使用本站造成的损失，由你自行承担。</li>
+          <li>因第三方服务、网络故障、不可抗力、服务器被攻击等非站点运营者可控原因造成的损失，站点运营者在法律允许范围内不承担责任。</li>
+          <li>在法律允许的最大范围内，站点运营者对间接损失、利润损失、数据丢失等不承担赔偿责任。</li>
+          <li>本条款不排除或限制依法不能排除或限制的责任。</li>
+        </ul>
+      </section>
+
+      <!-- 十、协议的变更与终止 -->
+      <section class="section" id="sec10">
+        <div class="section-head">
+          <div class="section-icon accent">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </div>
+          <h2>十、协议的变更与终止</h2>
+        </div>
+        <ul>
+          <li>站点运营者可根据功能调整或法律法规变化更新本协议，更新后的文本将在本页面发布并标注更新日期。</li>
+          <li>重大变更将通过应用内提示或公告等方式提醒；你继续使用即视为接受更新后的协议。</li>
+          <li>如你违反本协议，站点运营者有权限制、暂停或终止你的账号与访问权限，并删除相关违规内容。</li>
+          <li>你可以随时停止使用本站，并联系站点运营者删除账号与相关数据。</li>
+        </ul>
+      </section>
+
+      <!-- 十一、联系我们 -->
+      <section class="section" id="sec11">
+        <div class="section-head">
+          <div class="section-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <h2>十一、联系我们</h2>
+        </div>
+        <p>如果你对本协议有任何疑问、意见或建议，欢迎通过以下方式联系：</p>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="label">📧 电子邮箱</div>
+            <div class="value"><a href="mailto:support@lifebus.top">support@lifebus.top</a></div>
+          </div>
+          <div class="contact-card">
+            <div class="label">⏰ 服务时间</div>
+            <div class="value">工作日 10:00-18:00</div>
+          </div>
+          <div class="contact-card">
+            <div class="label">🏢 服务主体</div>
+            <div class="value">新疆萌森软件开发工作室</div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>版权所有 © 2023-2026 新疆萌森软件开发工作室</p>
+        <p>统一社会信用代码：91652301MACHE3T54</p>
+        <p>成立日期：2023年4月28日</p>
+      </footer>
+    </div>
+
+    <button class="back-to-top" id="backToTop" aria-label="返回顶部">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
+    <script>
+      (function () {
+        var bar = document.getElementById("progressBar");
+        var btn = document.getElementById("backToTop");
+
+        function onScroll() {
+          var scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+          var scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+          var progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+          bar.style.width = progress + "%";
+
+          if (scrollTop > 300) {
+            btn.classList.add("show");
+          } else {
+            btn.classList.remove("show");
+          }
+        }
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        btn.addEventListener("click", function () {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      })();
+    </script>
+  </body>
+</html>
