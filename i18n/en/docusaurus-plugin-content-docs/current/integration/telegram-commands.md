@@ -139,6 +139,37 @@ If the matching plugin is not enabled, the command tells you to enable it first.
 | `/dl del <index>` | Delete a task, with confirmation | ADMIN |
 | `/rss [keyword]` | Popular RSS subscription list, filterable by keyword | GUEST |
 
+### Licence and trial
+
+| Command | What it does | Permission |
+| --- | --- | --- |
+| `/license` | Show licence status: state, activation mode and plan, expiry and grace deadline, whether this instance is bound, whether the trial was used, plus next steps when unlicensed | GUEST |
+| `/license <key>` | Activate a licence | ADMIN, confirmed |
+| `/license <key> replace` | Replace an existing licence, releasing the seat held by the old instance | ADMIN, confirmed |
+
+Without arguments `/license` is read-only and changes nothing. The reply includes:
+
+- The state, along with activation mode, plan and a masked key
+- Expiry time and days remaining; a perpetual licence shows as permanent
+- Whether this instance is bound, and the seats it holds
+- Whether the trial has been used and when it expires
+- A diagnostic code while unlicensed
+
+A few displays worth knowing:
+
+- **Expired but inside the grace period**: an expiry warning and the grace deadline appear; it keeps working during grace, but renew soon
+- **0–15 days left**: only within this window does it say the licence is about to expire
+- **Unlicensed**: admins see "send `/license <key>` to activate, or use 系统设置 → 许可证（System settings → Licence）"; if the trial was never used it also mentions starting the 7-day trial there. Guests see a note to contact an administrator
+
+Activation is limited to ADMIN and OWNER. After you send `/license <key>` nothing happens immediately — the bot replies with a confirmation card:
+
+> About to activate licence: ABC123…7890
+> Confirming takes 1 activation seat; the validity period comes from the licence service.
+
+The key on the card keeps **the first 6 and last 4 characters**; keys shorter than 10 characters show only the tail, and the full key is never written to the log. Activation happens only after you tap the confirm button.
+
+Failures explain themselves: invalid key format, licence expired or suspended/revoked, no activation seat left, licence service temporarily unavailable, or a previous activation still in progress. When a licence already exists it tells you to use `/license <key> replace` instead.
+
 ## How risky actions are confirmed
 
 The following actions do not run immediately. The bot sends a message with a confirm button and a cancel button first:
@@ -148,6 +179,7 @@ The following actions do not run immediately. The bot sends a message with a con
 - `/115_del <index>`
 - `/unsubscribe <ID>`
 - `/dl pause`, `/dl del`
+- `/license <key>`
 
 Tap confirm to run it, cancel to drop it. The buttons are valid for **120 seconds**; after that, or if the confirmation was already used in another chat, send the command again. Your role is checked again when you tap, so insufficient permission means nothing runs.
 
@@ -160,6 +192,16 @@ An account that is neither whitelisted nor matching the configured Chat ID recei
 Otherwise it can only use `/start` and `/whoami`; every other command is refused. To avoid spam from strangers, the same person sees this reminder at most once every 10 minutes.
 
 Bound accounts without enough permission get a separate "permission denied" message and no internal data is exposed.
+
+## Help and unknown commands follow your role
+
+`/help` only lists the commands your role can use, grouped by category — admin commands are not laid out alongside them.
+
+- Guests see commands such as `/jellyfin`, `/emby`, `/check`, `/system` and `/tasks`, but not admin ones like `/115_del` or `/dl pause`
+- Asking for an admin command with `/help <command>` is refused outright
+- An unknown command answers with "未识别该指令" (command not recognised) plus a short list of what your role can use, ending with a hint to send `/help` for the full list
+
+So the same `/help` shows a different number of entries to an administrator and to a guest — that is expected.
 
 ## Keeping the command menu current
 
@@ -180,6 +222,9 @@ Click it again after adding or changing commands.
 | Tapping confirm does nothing | The 120 seconds elapsed or the confirmation was already used; send the command again |
 | `/deepseek` asks for a plugin | Enable DeepSeek in Integrations first |
 | `/library` shows no media server | Jellyfin / Emby is not enabled or not configured |
+| `/license <key>` says no permission | Activation is limited to ADMIN and OWNER — ask an administrator |
+| `/license` says a licence already exists | Replacing needs `replace`: `/license <key> replace`, which frees the old seat |
+| `/license` shows a grace deadline | The licence has expired but is still in grace; renew soon, features are limited once grace ends |
 | The command menu is stale | Click 注册指令（Register commands）on the Telegram settings page |
 
 ## Next
