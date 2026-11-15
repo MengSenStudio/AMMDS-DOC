@@ -54,7 +54,7 @@ Behind a proxy, a VPN or a NAT, network location may land on the data centre. En
 
 ## Cloud Storage
 
-Cloud Storage is two independent plugins, WebDAV and S3, sharing the same "encrypted backup + restore by module" model.
+Cloud Storage is really two separate plugins, WebDAV and S3, that share the same idea: encrypted backup, then restore one module at a time.
 
 | Ability | WebDAV | S3-compatible object storage |
 | --- | --- | --- |
@@ -139,7 +139,7 @@ The password only derives the key locally; the server never stores it. Keep it s
 
 ## DeepSeek
 
-DeepSeek brings a large language model into AMMDS for AI translation, recognition help and Telegram conversations.
+DeepSeek brings an AI text model into AMMDS for translation, recognition help and Telegram conversations.
 
 ### Settings
 
@@ -147,10 +147,10 @@ DeepSeek brings a large language model into AMMDS for AI translation, recognitio
 | --- | --- | --- |
 | Enabled | Turn on | Off hides the balance and model cards and every call counts as disabled |
 | Service address | Default `https://api.deepseek.com`; point elsewhere for a relay or proxy | Empty prompts "please configure the connection address" and sends nothing |
-| API key | The calling credential | Missing means balance, models and chat are all unavailable |
+| API key | The key from your DeepSeek account | Missing means balance, models and chat are all unavailable |
 | Model | Default `deepseek-v4-pro`; type a name or click "Use" in the model list | Old names are mapped: `deepseek-chat` → `deepseek-v4-pro`, `deepseek-reasoner` → `deepseek-v4-flash` |
 | Temperature | Default `0.7`; higher is more random, lower steadier | Rarely changed |
-| Context length / output length | Defaults `1M` / `384K` — **display only, not sent in requests** | Changing them changes nothing |
+| Context length / output length | Defaults `1M` / `384K` — **shown for information only, never sent to the service** | Changing them changes nothing |
 
 ### What the page shows
 
@@ -163,7 +163,7 @@ DeepSeek brings a large language model into AMMDS for AI translation, recognitio
 | Connection test | Health check against the current address |
 
 :::note[Concurrency and failures]
-Limits are per model: `deepseek-v4-pro` up to 500, `deepseek-v4-flash` up to 2500. If no slot is available it waits up to 30 seconds, then returns "concurrent requests full". A 429 is treated as failure and the plugin doesn't retry.
+Each model has its own limit: `deepseek-v4-pro` up to 500 at once, `deepseek-v4-flash` up to 2500. If no slot is free, a request waits up to 30 seconds, then answers "concurrent requests full". A 429 (too many requests) counts as a failure, and the plugin doesn't retry.
 :::
 
 ---
@@ -192,7 +192,7 @@ FFmpeg is the foundation for audio and video work: transcoding, screenshots, cov
 ### Components
 
 - Installed under `data/ffmpeg`, chosen per operating system and CPU.
-- Checked after startup; **downloaded asynchronously if missing, retrying every minute**; 32-bit systems aren't supported.
+- Checked after startup; **if missing, it's downloaded in the background, retrying every minute**; 32-bit systems aren't supported.
 - The download card shows file name, status, progress and path, and offers **download missing**, **refresh status** and **delete**.
 
 :::note[If a download breaks]
@@ -237,7 +237,7 @@ AMMDS doesn't download, host or start it. Run it yourself as a container or exec
 
 ## MeiliSearch
 
-MeiliSearch is a full-text search engine. Once configured, films, actors, comics, novels and news are written into an index that both the public site and the top search box query.
+MeiliSearch is a search engine. Once it's set up, films, actors, comics, novels and news are written into a search list (an index) that both the public site and the top search box read from.
 
 ### Settings
 

@@ -6,24 +6,24 @@ sidebar_position: 3
 
 # Where to Find Resources
 
-For AMMDS to find films for you, you have to tell it *which sites to look on*. This page puts every site resource connection together: what each site is, whether you need an account, and how to fill in its settings.
+For AMMDS to find films for you, you have to tell it *which sites to look on*. This page covers every site AMMDS can search: what the site is, whether you need an account, and how to fill in its settings.
 
-> **Site resource**: a place AMMDS searches. Most are invite-only sharing sites; some are search services you host yourself.
+> **Site resource**: a site AMMDS is allowed to search. Most are private sharing sites you need an invitation for; a few are search services you run yourself.
 
 > **Private tracker (PT site)**: a sharing site that runs on upload volume. While you download you also upload to others, and the site records that; accounts left unused for a long time may be closed.
 
-> **Torrent**: a small file — or a link — recording where the pieces are and who has them. A downloader uses it to start downloading.
+> **Torrent**: a small file — or a link — that records where the pieces of a download are and who has them. A downloader uses it to start downloading.
 
 > **Magnet**: a line of text you can hand straight to a downloader. It does the same job as a torrent file without depending on any site to host it.
 
 > **RSS**: a list a site publishes of its newest items in a fixed format, so other programs can read it on a schedule.
 
-> **Authentication**: proving to the other side that you are the account holder, usually with a secret string only you and the site know.
+> **Authentication**: proving to the site that you own the account, usually with a secret string only you and the site know.
 
 ## Two things before you start
 
-1. **You need your own site accounts.** AMMDS provides no accounts, invites or registration for any site; it only searches using credentials you supply.
-2. **The search order has a default.** Subscriptions default to `M-Team,NexusPHP,Rousi,Prowlarr`: the earlier a platform appears, the higher its results rank; platforms not listed come after the ones that matched. **Prowlarr is the one exception — it always sorts last.**
+1. **You need your own site accounts.** AMMDS provides no accounts, invites or registration for any site; it only searches using the login details you supply.
+2. **The search order has a default.** Subscriptions look at `M-Team,NexusPHP,Rousi,Prowlarr` in that order: the earlier a platform appears, the higher its results rank, and platforms not on the list come after the ones that did match. **Prowlarr is the one exception — it always sorts last.**
 
 | Site / service | What it is | Account? | Main use |
 | --- | --- | --- | --- |
@@ -45,7 +45,7 @@ M-Team does two jobs at once: it takes part in subscription search and produces 
 | --- | --- |
 | Where | Integrations → Site resources → M-Team |
 | Network | The site's web domain and its API domain differ; check both are reachable before switching it on |
-| Credentials | Passkey: console → settings → main page, "key" section, send to your email. Access token: console → settings → lab, create and copy (shown once) |
+| Credentials | Passkey: console → settings → main page, "key" section, send it to your email. Access token: console → settings → lab, create and copy it (shown once) |
 
 ### Settings
 
@@ -54,8 +54,8 @@ M-Team does two jobs at once: it takes part in subscription search and produces 
 | Enabled | Turn on | Off means no search, no data search, no account protection check |
 | Service address | Default `https://api.m-team.io/api`; alternatives `https://api.m-team.cc/api` or `https://api2.m-team.cc/api` | Wrong means no connection |
 | Passkey | Used to build torrent download links | Missing: **search works, downloads fail** |
-| Access token | The credential for calling the site API; both search and data search depend on it | Missing means nothing is found |
-| Temporary authorisation code | Sent as the `Authorization` header for some endpoints | Only if needed |
+| Access token | The key used to call the site; both search and film-data search depend on it | Missing means nothing is found |
+| Temporary authorisation code | An extra code some site features ask for | Only if needed |
 | Account protection notice | Off by default; periodically checks login state and notifies you | The site bans accounts that stay logged out too long |
 | Metadata search | Off by default; on lets the DMM interface join online search and scraping | Off means the test tells you to enable it first |
 
@@ -85,7 +85,7 @@ NexusPHP is a widely used site platform. This plugin is **one plugin for many si
 
 | Setting | What to enter | If empty or wrong |
 | --- | --- | --- |
-| Enabled | Turn on | Off means every endpoint except listing sites is rejected |
+| Enabled | Turn on | Off means the only thing still working is the site list |
 | Search | Off by default; on lets sites join subscription search | Off means these sites are never searched |
 | Sync user info | Off by default | Off means both single and full sync are rejected |
 | Alert notification | Off by default; notifies on site errors and account risk | Off means no alerts |
@@ -105,13 +105,13 @@ NexusPHP is a widely used site platform. This plugin is **one plugin for many si
 | `token` | Site token | Yes | Leave empty when editing to keep the existing token; insufficient permission logs "insufficient permission" |
 | `enable` | Enabled | Yes | Disabled sites skip cross-seeding and user info sync |
 
-The site card has three buttons: **Refresh** (re-fetch the list), **Sync user info** (syncs every enabled site in turn) and **Add site**. Syncing runs in the background and the endpoint replies "task submitted" immediately.
+The site card has three buttons: **Refresh** (load the list again), **Sync user info** (goes through every enabled site) and **Add site**. Syncing runs in the background, and the page says "task submitted" straight away.
 
 :::warning[Presets still need a token]
 Presets only fill in name, address and logo. You must generate the token at the site — it isn't in the preset and can't be filled in for you.
 :::
 
-The health check calls `/api/v1/sections` and `/api/v1/profile` to verify it can read categories and torrents, and read account info. Insufficient permission is clearly logged.
+The health check asks the site for its categories, its torrents and your account info. If the token lacks permission, the page says so clearly.
 
 ---
 
@@ -143,14 +143,14 @@ Authentication is a separate path from the plugin config:
 4. Features that depend on the result only work once it passes; **you must repeat it after every service restart**.
 
 :::note[How results are labelled]
-KamePT results are labelled `NexusPHP`, which is already in the default subscription order, so there's nothing to add. Searching queries the site's main endpoint first, then each configured category; one failing category doesn't affect the others.
+KamePT results are labelled `NexusPHP`, which is already in the default subscription order, so there's nothing to add. Searching asks the site's main search first, then each category you configured; one failing category doesn't affect the others.
 :::
 
 ---
 
 ## Rousi
 
-Rousi configures its **RSS service** and **API service** as two separate addresses, because they may point at different domains.
+Rousi has two addresses to fill in — one for its **RSS service**, one for its **search service** — because the two may sit on different domains.
 
 | Item | Detail |
 | --- | --- |
@@ -169,8 +169,8 @@ Two Rousi entries are registered: `rousi.pro` and `rousi.zip` (announced as clos
 | Enabled | Turn on | Off means no search, no download, no account protection check |
 | RSS service address | Default `https://rousi.pro`; used for the RSS path and to complete relative cover URLs | Wrong means broken cover images |
 | API service address | Default `https://rousi.pro/api`; the search endpoint is this plus `/v1/search` | Wrong means nothing is found |
-| Passkey | Sent as a `Bearer` token when searching, and used to build download links | Missing: search works, downloads fail |
-| Temporary authorisation code | Sent as the `Authorization` header | Main search only needs the passkey; leave empty if unused |
+| Passkey | The key the site gives you; used for searching and for building download links | Missing: search works, downloads fail |
+| Temporary authorisation code | An extra code the site may ask for; leave empty if you weren't given one | Main search only needs the passkey; leave empty if unused |
 | Account protection notice | Off by default; periodically checks login state and notifies you | The site bans accounts that stay logged out too long |
 
 Two test buttons: **Test RSS connection** (checks the RSS address) and **Test API connection** (checks the API address that subscription search depends on). Both only probe reachability and don't validate the passkey.
@@ -179,7 +179,7 @@ Two test buttons: **Test RSS connection** (checks the RSS address) and **Test AP
 
 ## FSM
 
-FSM runs its own framework, is **not NexusPHP**, and does not take part in site authentication — only the plugin config. Its API and RSS live on different domains: search uses an API token, download links use a passkey.
+FSM is not a NexusPHP site, so it's set up only here, never under site authentication. Its search and RSS services sit on different domains: searching uses an API token, download links use a passkey.
 
 | Item | Detail |
 | --- | --- |
@@ -194,7 +194,7 @@ FSM runs its own framework, is **not NexusPHP**, and does not take part in site 
 | API service address | Default `https://fsm.name/api`; the search path is this plus `/Torrents/listTorrents` | Using the site home page won't connect |
 | RSS service address | Default `https://api.fsm.name`, a different domain from the API | Filling only one disables the matching feature |
 | Passkey | Used to obtain torrent download links | Missing: can search, download fails |
-| API token | Credential for searching, sent as the `APITOKEN` header | Invalid means empty results |
+| API token | The key used for searching | Invalid means empty results |
 
 :::warning[Each credential covers one half]
 The API token decides whether you can search; the passkey decides whether you can download. Both must be right for the chain to work.
@@ -210,7 +210,7 @@ FSM isn't in the default order `M-Team,NexusPHP,Rousi,Prowlarr`. Unlisted platfo
 
 ## Prowlarr
 
-Prowlarr is an indexer aggregator you host: it combines many sites' search into one interface, so AMMDS asks only Prowlarr and Prowlarr fans the request out.
+Prowlarr is a search hub you install yourself: it gathers many sites' searches behind one address, so AMMDS asks Prowlarr once and Prowlarr passes the question on to everything behind it.
 
 | Item | Detail |
 | --- | --- |
@@ -225,7 +225,7 @@ Prowlarr is an indexer aggregator you host: it combines many sites' search into 
 | --- | --- | --- |
 | Enabled | Turn on | Off means no search |
 | Service address | Prowlarr's address including protocol, e.g. `http://127.0.0.1:9696` | Empty means search returns nothing and the log says "indexer configuration incomplete" |
-| API key | Prowlarr's API key, sent as the `X-Api-Key` header | Wrong means it connects but search is always empty |
+| API key | Prowlarr's API key (a long password Prowlarr shows you) | Wrong means it connects but search is always empty |
 
 :::warning[Both are required]
 Address and key are both mandatory. Neither being empty raises an error — search simply stays empty.

@@ -6,17 +6,17 @@ sidebar_position: 1
 
 # Messages, feeds, sharing and interop
 
-**Information Centre** handles four things: messages the system leaves you, outside feeds, sharing entries with other people, and talking to another AMMDS site. The four parts are independent — jump to the one you need.
+**Information Centre** handles four things: messages the system leaves you, outside feeds, sharing entries with other people, and linking to another AMMDS site. The four parts are independent, so jump to the one you need.
 
 ## 1. Reading system messages
 
-The messages page collects notifications produced while AMMDS runs: background task results, site authentication status, share requests and import progress, plus official announcements.
+The messages page collects notifications produced while AMMDS runs. They cover background task results, site authentication status, share requests and import progress, plus official announcements.
 
-> **Notification types**: three kinds. System notifications come from the app itself (subscription results, site authentication, organising progress and so on); official notifications are announcements; share notifications cover share requests and import results.
+> **Notification types**: there are three kinds. System notifications come from the app itself: subscription results, site authentication, organising progress and so on. Official notifications are announcements. Share notifications cover share requests and import results.
 
 ### Filtering and reading
 
-Two filters at the top: notification type (All / System / Official / Share) and read state (All / Read / Unread). Press **Search** after changing them. The list shows 10 per page and you can change the page size.
+There are two filters at the top: notification type (All / System / Official / Share) and read state (All / Read / Unread). Press **Search** after changing them. The list shows 10 per page, and you can change the page size.
 
 Each message shows type, level, title, a summary, time and actions. There are four levels:
 
@@ -37,7 +37,7 @@ This page only manages in-app messages. To get notifications on your phone, conf
 
 ## 2. Subscribing to outside feeds
 
-> **RSS**: a machine-readable update list that many sites publish. Give AMMDS the address and it fetches new articles regularly so you can read them in-app.
+> **RSS**: an update list that many sites publish in a format programs can read. Give AMMDS the address and it fetches new articles regularly, so you can read them in the app.
 
 The feeds module has six tabs:
 
@@ -77,15 +77,15 @@ If you're not sure an address works, try **Link preview** first: paste the addre
 
 > **Offline cache**: downloading article bodies, images and other media to your own disk. Useful when the source site is unstable or deletes old articles.
 
-The cache page shows, per subscription, "total / cached / pending", total cache size and each subscription's completion ratio. **Refresh cache** submits a background task; **Clear cache** deletes every cached file, after which you need to cache again. Archived subscriptions are neither fetched nor cached.
+For each subscription, the cache page shows "total / cached / pending", the total cache size and that subscription's completion ratio. **Refresh cache** starts a background task. **Clear cache** deletes every cached file, so you have to cache again afterwards. Archived subscriptions are neither fetched nor cached.
 
 ### Popular feeds
 
-The popular list comes from an online catalogue and shows name, description, category, type and source domain. Sources carry one of three marks: synced online (just fetched), local cache (online unavailable, using the stored copy) and built-in fallback (first deployment with online unavailable). You can **Sync now**, or subscribe straight from the list; unsubscribing also deletes the entries already fetched. The system also checks periodically whether those sources still respond and marks the dead ones.
+The popular list comes from an online catalogue. It shows name, description, category, type and source domain. Each source carries one of three marks: synced online (just fetched), local cache (online unavailable, so the stored copy is used) and built-in fallback (first deployment with online unavailable). You can **Sync now**, or subscribe straight from the list. Unsubscribing also deletes the entries already fetched. The system also checks now and then whether those sources still respond, and marks the dead ones.
 
 ### Feed-wide settings
 
-These are **defaults for new subscriptions** — changing them doesn't touch existing ones. Switches on an individual subscription win over these.
+These are **defaults for new subscriptions**; changing them doesn't touch existing ones. A switch on an individual subscription wins over these.
 
 | Setting | What it controls / how to fill it | If you leave or mis-set it |
 | --- | --- | --- |
@@ -99,7 +99,7 @@ These are **defaults for new subscriptions** — changing them doesn't touch exi
 | Cache request timeout (seconds) | A number, default 30 | Slow resources fail and need another run |
 | Popular list cache duration (minutes) | A number, default 360 | Shorter means fresher but more frequent online fetches |
 | Popular source availability check | Whether to check periodically that listed sources respond | On by default; turning it off may recommend dead addresses |
-| Link preview timeout (seconds) | A number, default 20 | Slow sites fail to resolve |
+| Link preview timeout (seconds) | A number, default 20 | Slow sites fail to load |
 
 :::warning[Deleting a subscription deletes its entries]
 Deleting a subscription also deletes every entry fetched under it. This can't be undone.
@@ -107,7 +107,7 @@ Deleting a subscription also deletes every entry fetched under it. This can't be
 
 ## 3. Sharing entries with others
 
-A share link turns a film, actor, series, comic, novel or TV show into a public address. The other person can open it without logging in; they see the entry details and never get the media files.
+A share link turns a film, actor, series, comic, novel or TV show into a public address. The other person can open it without logging in. They see the entry details, and they never get the media files.
 
 ### Creating a share
 
@@ -120,7 +120,7 @@ A share link turns a film, actor, series, comic, novel or TV show into a public 
 
 > **Access password**: the usual "extraction code". Give the link and the password together — the password never appears in the link.
 
-The list can be filtered by type and searched by short code or title. Each row shows type, title, short code, full link, whether there's a password, validity, state, whether importing is allowed and creation time.
+You can filter the list by type, or search by short code or title. Each row shows the type, title, short code and full link. It also shows whether there is a password, the validity period, the state, whether importing is allowed, and when it was created.
 
 | State | When it happens | What they see |
 | --- | --- | --- |
@@ -128,13 +128,13 @@ The list can be filtered by type and searched by short code or title. Each row s
 | Paused | You paused it | Told the share is paused |
 | Expired | Past the expiry time | Told the share has expired |
 
-You can resume a paused share any time. Deleting a share can't be undone and the link stops working immediately.
+You can resume a paused share any time. Deleting a share can't be undone, and the link stops working immediately.
 
 ### Handling import requests
 
-When someone wants to import your share, the request lands in your **Inbox**: it shows which share, the applicant (nickname and account ID), email, reason, state and time. Only **Pending** requests can be approved or rejected.
+When someone wants to import your share, the request lands in your **Inbox**. It shows which share, the applicant (nickname and account ID), email, reason, state and time. Only **Pending** requests can be approved or rejected.
 
-The outcome becomes a share notification. Note that **approving only changes that request** — whether the share can be imported at all is still decided by what you chose when creating it.
+The outcome becomes a share notification. **Approving only changes that one request.** Whether the share can be imported at all is still decided by what you chose when creating it.
 
 ## 4. Importing someone else's share
 
@@ -145,20 +145,20 @@ The import entry is at **System Management → Backup and Restore → Share Impo
 3. Click **Preview** to check the content, then **Import**.
 4. Pick a strategy: skip existing (default), overwrite, or merge. None of them deletes any of your other local data.
 
-If the owner hasn't allowed importing, you'll see "this share doesn't allow importing" and can submit a reason and wait for approval (your user ID, nickname and email must be filled in first).
+If the owner hasn't allowed importing, you'll see "this share doesn't allow importing". You can submit a reason and wait for approval, but first fill in your user ID, nickname and email.
 
 Below on the same page you can switch to **Link records** (filterable by keyword, type and result) and **Request records** (target share, reason and state; pending requests can be cancelled). Deleting a record doesn't affect data already imported.
 
 ## 5. Linking two AMMDS sites
 
-> **Interop**: making two AMMDS deployments friends. Once linked you can message each other, search the other library, and import their comic or novel data locally. It uses a site token, so no passwords are exchanged.
+> **Interop**: making two AMMDS deployments friends. Once linked, you can message each other, search the other library and import their comic or novel data locally. It uses a site token, so no passwords are exchanged.
 
 > **Token**: a time-limited credential, like a temporary pass. When it expires, get a new one.
 
 ### Prerequisites
 
 1. Both sides turn on **Interop** in System Config (it's off by default).
-2. Each side can reach the other over the network; with a domain, encrypted access is recommended.
+2. Each side can reach the other over the network. If you use a domain, encrypted (HTTPS) access is recommended.
 3. You know the other site's address (with protocol, or `IP:port`).
 
 With the switch off, friend requests and searches both fail.
@@ -179,16 +179,16 @@ The friend list shows name, state (Online / Connecting / Long offline / Offline)
 
 ### Friend search and messages
 
-**Friend search** queries all friends at the same time and merges the results. Types: films, actors, comics, novels; the keyword is required. Only comics and novels get an **Import** button — films and actors are view-only. Import fails with a message if names clash or the other side's details are missing.
+**Friend search** queries all friends at the same time and merges the results. The types are films, actors, comics and novels, and the keyword is required. Only comics and novels get an **Import** button; films and actors are view-only. Import fails with a message if names clash or the other side's details are missing.
 
-Click **Message** on a friend row to open the chat: messages are ordered by time, yours on the right, theirs on the left. Messages live only in each side's own database and aren't relayed through a central server.
+Click **Message** on a friend row to open the chat. Messages are ordered by time, yours on the right and theirs on the left. Messages live only in each side's own database; no central server relays them.
 
 Interop never copies the other side's media files; text and posters stay with their own site.
 
 ## If something goes wrong
 
 - **A message is missing**: make sure the filter isn't stuck on "Unread" or a single type; clear filters and search again.
-- **A feed fetches nothing**: use **Link preview** to check the address still resolves. If it's dead, replace it or pick a similar one from Popular.
+- **A feed fetches nothing**: use **Link preview** to check that the address still works. If it's dead, replace it or pick a similar one from Popular.
 - **A share won't open**: it's probably expired or paused. Ask the owner to extend it or create a new one; if it asks for a password, ask them for it.
 - **The import button does nothing**: the owner set it to view-only. Submit a request and wait.
 - **Resolving their site fails**: check the address, confirm they enabled interop, and try opening their site in a browser.

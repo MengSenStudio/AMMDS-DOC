@@ -6,9 +6,9 @@ sidebar_position: 4
 
 # Install on a NAS
 
-A NAS is where many people run AMMDS. Besides Docker, FnOS and QNAP also offer an **app package**, installed, stopped, started and updated by the NAS's own app centre — no container to maintain.
+Many people run AMMDS on a NAS. Besides Docker, FnOS and QNAP also offer an **app package**. The NAS's own app centre installs, stops, starts and updates it, so there is no container to maintain.
 
-This page covers how to choose between the two routes, the install steps and how to plan your directories. The general Docker part is on [Install with Docker](./docker.md). The app package is just an entry point the NAS uses to install and manage the program for you; what's inside is still the same program packaged with GraalVM Native Image, not a different version.
+This page covers how to choose between the two routes, the install steps and how to plan your folders. The general Docker part is on [Install with Docker](./docker.md). The app package is just an entry point: the NAS uses it to install and manage the program for you. What's inside is the same program, built with GraalVM Native Image. It is not a different version.
 
 > **NAS**: a network device built for storing files, such as FnOS or QNAP.
 
@@ -21,10 +21,10 @@ This page covers how to choose between the two routes, the install steps and how
 | App package | Installed by the app centre, with password and port set in the wizard; start, stop and upgrade all happen there | You want minimal fuss and the NAS is your main device |
 | Docker container | Full control over ports, directories and environment variables; upgrading means swapping the image | The NAS supports Docker and you're comfortable with containers |
 
-Both use the same directories: `data/` holds images, cache, logs and dependencies, `db/` holds the database, and media files live separately in your storage.
+Both use the same folders: `data/` holds images, cache, logs and dependencies, `db/` holds the database, and media files live separately in your storage.
 
 :::warning[Only download from official sources]
-Get install packages only from the official release pages. Third-party repackages may include extra scripts or use a directory layout that doesn't match the current version, which loses data on upgrade.
+Get install packages only from the official release pages. Third-party repackages may include extra scripts, or use a folder layout that doesn't match the current version. That loses data on upgrade.
 :::
 
 ## FnOS
@@ -64,7 +64,7 @@ Download the package matching your device architecture (x86 or ARM): https://git
 3. Follow the wizard: pick the install volume and set the access port.
 4. Start AMMDS from the app list afterwards.
 
-If Container Station is installed, you can use Docker instead; directories and ports follow the general Docker setup.
+If Container Station is installed, you can use Docker instead. Folders and ports follow the general Docker setup.
 
 ### Afterwards
 
@@ -76,7 +76,7 @@ If Container Station is installed, you can use Docker instead; directories and p
 
 | Location | Advice |
 | --- | --- |
-| Program and data directories | Put them in a dedicated folder on the main volume — not the system disk, not a temp folder that gets cleaned |
+| Program and data folders | Put them in a dedicated folder on the main volume. Not the system disk, and not a temp folder that gets cleaned |
 | Media directory | A separate shared folder, with read (or read/write) permission granted to the account AMMDS runs as |
 | Download directory | Share one directory with the downloader so both sides see the same path |
 | Backups | Copy `db/` and `data/` to another disk or remote storage regularly |
@@ -110,9 +110,9 @@ Startup settings you can still change after signing in are on [Change the port o
 ## If something goes wrong
 
 - **Install fails**: check the free space and whether you picked the right architecture (x86 or ARM).
-- **Page won't open**: make sure the NAS firewall allows that port and you're using the right IP and port.
-- **Nothing is scanned**: the most common NAS problem — it's almost always shared folder permission. Grant it on the NAS and try again.
-- **Trouble after an upgrade**: restore your `db/` and `data/` backup and check whether the install path changed; if nothing matches, look up your symptom in [Common questions](../faq.md).
+- **Page won't open**: make sure the NAS firewall allows that port, and that you're using the right IP and port.
+- **Nothing is scanned**: this is the most common NAS problem, and it is almost always shared folder permission. Grant it on the NAS and try again.
+- **Trouble after an upgrade**: restore your `db/` and `data/` backup and check whether the install path changed. If nothing matches, look up your symptom in [Common questions](../faq.md).
 
 ## Next
 

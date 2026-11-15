@@ -58,17 +58,17 @@ Some entries carry tags: **needs configuration** sends you to the right settings
 
 ### Sign-in log
 
-Fields: username, source address, location, time, device info (OS / device / browser), state and reason. Filterable by keyword and state, 10 per page, newest first. Failure reasons come from the checks, e.g. "user doesn't exist", "account disabled", "wrong password"; successes read "signed in successfully".
+Fields: username, source address, location, time, device info (OS / device / browser), state and reason. You can filter by keyword and state. It shows 10 per page, newest first. Failure reasons come from the checks, for example "user doesn't exist", "account disabled" or "wrong password". Successes read "signed in successfully".
 
 ### Runtime log
 
-Fields: time, thread, level, source, message. Four levels: error (red), warning (orange), info (blue), debug or normal. The page reads the most recent entries (300 by default) and refreshes every 8 seconds.
+Fields: time, thread (the worker that wrote the entry), level, source, message. Four levels: error (red), warning (orange), info (blue), debug or normal. The page reads the most recent entries (300 by default) and refreshes every 8 seconds.
 
-Top right you can export the last 1 / 7 / 30 days: the server joins the main log with the daily rolled files into one text file, trimming the oldest content if the total exceeds 100MB. Logs live in the data directory; the main file rolls by day and errors are kept separately.
+Top right you can export the last 1 / 7 / 30 days. The server joins the main log with the daily rolled files into one text file, trimming the oldest content if the total exceeds 100MB. Logs live in the data directory. The main file rolls by day, and errors are kept separately.
 
 ### Task log
 
-The toolbar shows how many tasks are running, and you can filter by task name, type and state, or turn on auto refresh. Columns: task, type, state, progress, done / total, elapsed. Click **Details** for the failure reason, start and end times, and the **execution detail** — time-stamped lines with level and message, the most direct material for finding out why something failed.
+The toolbar shows how many tasks are running. You can filter by task name, type and state, or turn on auto refresh. Columns: task, type, state, progress, done / total, elapsed. Click **Details** for the failure reason, start and end times, and the **execution detail**. That detail is a set of time-stamped lines with level and message, and it is the most direct material for finding out why something failed.
 
 Available actions: details (any time), cancel (only while running, and only where supported), delete (anything not running), and clear finished (wipes all ended tasks; running ones stay).
 
@@ -83,7 +83,7 @@ Available actions: details (any time), cancel (only while running, and only wher
 
 Open **System Management → Storage** for four numbers: total disk, used disk, free disk, and data directory usage. The gap between the last two is usually your film files, the OS and other programs.
 
-Statistics are collected in the background (once at startup, then every 5 minutes) and the page refreshes every 30 seconds. The data directory is broken down by first-level folder with size and file count, and images get a second-level breakdown too. Typical categories: images, cache, video processing program, subtitles, metadata service, keys, logs, temp; unregistered folders fall under "other data".
+Statistics are collected in the background, once at startup and then every 5 minutes. The page refreshes every 30 seconds. The data directory is broken down by first-level folder, with size and file count, and images get a second-level breakdown too. Typical categories: images, cache, video processing program, subtitles, metadata service, keys, logs, temp. Unregistered folders fall under "other data".
 
 :::warning[Don't delete folders by hand]
 The keys folder and the database folder hold credentials and all your data. Moving or deleting files while AMMDS is running can corrupt things — use the entries listed below to clean up.
@@ -99,7 +99,7 @@ This page is read-only; cleanup lives elsewhere:
 | Unwanted files and temp files | Toolbox → File browser → Delete |
 | Resources downloaded by a service | The resource card on that service's page |
 
-What happens when space runs out: the disk item in System Check warns below 1GB free or above 90% used; with disk monitoring on (System Config → Basic) you get a push when it's low; scraping, downloading and transcoding all need temporary space, so they fail and write to the task log when the disk is full.
+What happens when space runs out? The disk item in System Check warns below 1GB free or above 90% used. With disk monitoring on (System Config → Basic) you get a push when space is low. Scraping, downloading and transcoding all need temporary space, so they fail and write to the task log when the disk is full.
 
 ## 4. Licence and the watermark
 
@@ -130,7 +130,7 @@ The page shows authorisation state (valid / invalid), activation method, plan, v
 | Offline | When the server can't reach the licence service: click **Offline activation** for the product ID, instance ID and a copyable command; run it on an internet-connected device and upload the returned JSON (up to 64 KiB) |
 | 7-day trial | No key needed; click and the countdown starts, running even while stopped |
 
-An activated instance hides the activation area until you click **Change licence** top right; changing replaces the current authorisation, and if a trial is running it ends as soon as activation succeeds.
+An activated instance hides the activation area until you click **Change licence** at the top right. Changing it replaces the current authorisation, and if a trial is running it ends as soon as activation succeeds.
 
 ### A few rules
 
@@ -141,7 +141,7 @@ An activated instance hides the activation area until you click **Change licence
 | Deactivate online licence | Local data is cleared only after the remote confirms the slot is released |
 | Clear local licence only | Clears just this machine's key and token; the remote slot isn't released and the trial record stays |
 
-Deactivating and clearing both ask for confirmation and can't be undone. Membership is an account-level badge while the licence covers the whole deployment; plan names, prices and entitlements are whatever the purchase page and licence page show.
+Deactivating and clearing both ask for confirmation and cannot be undone. Membership is an account-level badge, while the licence covers the whole deployment. Plan names, prices and entitlements are whatever the purchase page and licence page show.
 
 ## 5. Users and sign-in security
 
@@ -153,11 +153,11 @@ AMMDS is a self-hosted, single-admin app: one deployment has one admin account, 
 | User | Can sign in and use features, but not change instance-level authorisation |
 | Guest | Visits public pages without signing in, subject to public endpoint rate limits |
 
-The initial admin is created at first startup: if `ADMIN_USER` / `ADMIN_PASS` are provided, the account is seeded from those variables; otherwise the setup wizard creates it. **Change the initial password as soon as you've deployed.**
+The initial admin is created at first startup. If `ADMIN_USER` / `ADMIN_PASS` are provided, the account is seeded from those variables. Otherwise the setup wizard creates it. **Change the initial password as soon as you have deployed.**
 
 ### How signing in is checked
 
-The password is encrypted before it's sent, so the plain text never leaves the browser; username, password and account state are checked, plus the dynamic code if two-step verification is on. Access tokens last 120 minutes and refresh tokens 30 days. Every attempt is written to the sign-in log, success or failure.
+The password is encrypted before it is sent, so the plain text never leaves the browser. The username, password and account state are checked, plus the dynamic code if two-step verification is on. A sign-in stays valid for 120 minutes, and a refresh token lasts 30 days. Every attempt is written to the sign-in log, whether it succeeds or fails.
 
 Password rules (same for signing in, changing and resetting): **6–22 characters, with both upper and lower case, and at least one digit or symbol**.
 
@@ -179,7 +179,7 @@ Go to **System Config → Security → Two-step verification**.
 3. On completion you're given **8 one-time recovery codes**, which you can copy or download; each works once.
 4. Turning it off also needs verification: the current 6-digit code, or any unused recovery code.
 
-When the recovery codes run out, turn it off and on again to get 8 new ones. If the codes never validate, set your device clock — they depend on time being in sync.
+When the recovery codes run out, turn it off and on again to get 8 new ones. If the codes never validate, set your device clock; they depend on time being in sync.
 
 ### Passwordless sign-in
 
@@ -191,7 +191,7 @@ Go to **System Config → Security → Passwordless**. Sign in with a fingerprin
 | Reached over an encrypted connection (address starts with the secure protocol) | You're told the browser won't offer an authenticator |
 | Browser supports this kind of authentication | You're told to use a newer browser |
 
-Once they hold, click **Create**; the system calls up your device's authenticator (system biometrics, a phone and so on) and the credential appears in the list with its name (renameable), creation time and last used, plus rename and delete. Deleting means that device can't sign in that way any more. Passwordless and third-party sign-in **don't** ask for the extra code.
+Once they hold, click **Create**. The system calls up your device's authenticator (system biometrics, a phone and so on). The credential then appears in the list with its name (which you can rename), creation time and last used, plus rename and delete actions. Deleting means that device cannot sign in that way any more. Passwordless and third-party sign-in **do not** ask for the extra code.
 
 ### Single sign-on
 
@@ -210,7 +210,7 @@ The client secret is stored only in the local database and never shown back; del
 | --- | --- | --- |
 | Passwordless master switch | Whether fingerprint, face and similar can be used | Off by default |
 | Two-step master switch | Whether sign-in needs the extra code | Off by default, password only |
-| Guest rate limit | Anonymous calls to public endpoints per minute (100 by default) | Read directly by the system; no edit box on the page |
+| Guest rate limit | Anonymous visits to public pages per minute (100 by default) | Read directly by the system; no edit box on the page |
 
 ## 6. Keys and recovering your password
 
@@ -232,7 +232,7 @@ When creating, fill in: name (required), type (required), expiry (leave empty fo
 Each type works only for its own purpose: the API key is valid for the open API only and won't unlock admin endpoints; the comic reader key only serves that interface. Using the wrong one returns "unauthorised". The open API also needs the "open API" switch on in [Every system setting explained](./config.md).
 :::
 
-**Recovering the admin password** is a different road, using a one-time recovery key: a file in the data directory that exists only on disk, is never shown on a page and never printed to the log. On the sign-in page click **Forgot password**, enter the recovery key and the new password; on success the file is destroyed, making it a one-time credential. If the file isn't there, restarting the service generates a new one.
+**Recovering the admin password** is a different road. It uses a one-time recovery key: a file in the data directory that exists only on disk, is never shown on a page and is never printed to the log. On the sign-in page, click **Forgot password**, then enter the recovery key and the new password. On success the file is destroyed, which makes it a one-time credential. If the file is not there, restarting the service generates a new one.
 
 The new password follows the same strength rules. Common messages: "recovery key doesn't exist" means it was used or not generated yet; "wrong recovery key" means the content doesn't match; "password too simple" means it fails the rules; "admin account abnormal" means there isn't exactly one admin account.
 
@@ -242,14 +242,14 @@ For day-to-day changes use User Centre (which needs your current password) — t
 
 Open **System Management → Scheduled Jobs** to see every scheduled job built into the system: how often each runs, whether the last run succeeded, whether it's running now, and a button to run it once by hand.
 
-The list shows the job name (with the module it belongs to underneath), the schedule in plain words (hover for the raw expression), run state, last run time, and a **Run** action. Clicking returns immediately and the job starts in the background; you can't trigger the same job twice while it's running.
+The list shows the job name, with the module it belongs to underneath, and the schedule in plain words (hover for the raw expression). It also shows the run state, the last run time and a **Run** action. Clicking returns immediately and the job starts in the background. You cannot trigger the same job twice while it is running.
 
 > **Cron**: one line saying when to run, such as "every day at 04:45" or "every 5 minutes". The page translates it into plain words, or shows the raw line when it can't.
 
 This page keeps only each job's **most recent** run time and result — no history list. For the full story, filter the **task log** by type or state and click **Details** for the line-by-line detail.
 
 :::warning[Turning the master switch off doesn't stop everything]
-With the master switch off (an install-time environment variable, on by default): the page says scheduled jobs are off and manual runs are refused; jobs registered from settings (automatic cross-seeding, for example) aren't registered any more; but jobs hard-coded in the application still run. To stop a class of automatic behaviour completely, switch off the corresponding feature as well.
+With the master switch off (an install-time environment variable, on by default), three things happen. The page says scheduled jobs are off and manual runs are refused. Jobs registered from settings, such as automatic cross-seeding, are no longer registered. But jobs hard-coded in the application still run. To stop a class of automatic behaviour completely, switch off the corresponding feature as well.
 :::
 
 ## If something goes wrong

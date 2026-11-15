@@ -6,11 +6,11 @@ sidebar_position: 3
 
 # Run it directly on Windows or Linux
 
-No Docker, or you'd rather manage one process yourself: this is the way — run the executable from the release package, and it serves both pages and API on port `8080` by default.
+No Docker, or you'd rather manage one process yourself? Use this method. Run the executable from the release package, and it serves both pages and API on port `8080` by default.
 
-There's only one thing to do first: **download the release package for your system**. No Java install, no other runtime to prepare. If you haven't chosen a method yet, read [Choose an install method](./overview.md) first.
+First **download the release package for your system**. No Java install, no other runtime to prepare. If you haven't chosen a method yet, read [Choose an install method](./overview.md) first.
 
-> **Binary program**: also called an executable — a file ending in `.exe` on Windows, a file with no extension on Linux. AMMDS uses GraalVM Native Image to compile the program into one such file ahead of time, so at runtime there's no Java to install and no JAR / WAR files to manage.
+> **Binary program**: also called an executable. It ends in `.exe` on Windows and has no extension on Linux. GraalVM Native Image builds the program into one such file ahead of time. So there is no Java to install and no JAR or WAR files to manage.
 
 ## Requirements
 
@@ -23,7 +23,7 @@ There's only one thing to do first: **download the release package for your syst
 
 ## Getting the program file
 
-Download the release package for your system from the official releases page. Once extracted it contains a single executable: usually called `ammds` on Linux and `ammds.exe` on Windows. The version number in the filename matches the release; the exact name follows whatever you downloaded.
+Download the release package for your system from the official releases page. Unpack it and you get a single executable. It is usually called `ammds` on Linux and `ammds.exe` on Windows. The version number in the filename matches the release. The exact name follows whatever you downloaded.
 
 :::note[There's also an installer for Windows]
 An offline Windows installer is published too. If you'd like an install wizard and autostart, have a look at the releases page: https://github.com/QYG2297248353/AMMDS-Launcher/releases
@@ -31,8 +31,8 @@ An offline Windows installer is published too. If you'd like an install wizard a
 
 ## On Windows
 
-1. Put the executable in a fixed directory, e.g. `C:\AMMDS\`.
-2. Open PowerShell or Command Prompt and **go into that directory**.
+1. Put the executable in a fixed folder, e.g. `C:\AMMDS\`.
+2. Open PowerShell or Command Prompt and **go into that folder**.
 3. Start it:
 
 ```powershell
@@ -42,7 +42,7 @@ cd C:\AMMDS
 
 4. Open `http://127.0.0.1:8080` in a browser.
 
-Closing the window stops the service. To keep it running, put the command in a batch script and run it at sign-in with Task Scheduler, or hand it to any process supervisor.
+Closing the window stops the service. To keep it running, put the command in a batch script and run it at sign-in with Task Scheduler. You can also hand it to any process supervisor.
 
 ## On Linux
 
@@ -86,7 +86,7 @@ journalctl -u ammds -f
 
 ## Working directory and data
 
-AMMDS resolves relative paths like `data/` and `db/` from **the directory it was started in**. Always enter the program directory before starting; with a system service, set the working directory.
+AMMDS reads relative paths like `data/` and `db/` from **the folder it was started in**. Always enter the program folder before starting. With a system service, set the working directory.
 
 | Path | What's inside |
 | --- | --- |
@@ -95,13 +95,13 @@ AMMDS resolves relative paths like `data/` and `db/` from **the directory it was
 | `db/` | The database file holding films, tasks and settings — all your business data |
 | `download/` | Optional download folder; keep it identical to the downloader's if they share one |
 
-:::warning[Don't start from a temporary directory]
-If you drop the executable into a temp or downloads folder and double-click it, the working directory ends up somewhere unexpected and your data gets scattered. Make a dedicated directory and start there.
+:::warning[Don't start from a temporary folder]
+If you drop the executable into a temp folder or your downloads folder and double-click it, the working directory ends up somewhere unexpected and your data gets scattered. Make a dedicated folder and start there.
 :::
 
 ## The first start downloads dependencies
 
-On startup it downloads FFmpeg and other dependencies as needed into the matching subfolders of `data/`. The first-start log shows progress; on a slow network, be patient. Confirm each one is ready in **System check** in the avatar menu.
+On startup it downloads FFmpeg and other dependencies as needed into the matching subfolders of `data/`. The log shows progress on the first start; on a slow network, be patient. Confirm each one is ready in **System check** in the avatar menu.
 
 ## Settings
 
@@ -131,7 +131,7 @@ $env:AMMDS_SERVER_PORT = "9090"
 ```
 
 :::tip[Memory usage looks high?]
-The binary program reserves a ceiling based on machine memory by default, so usage can stay high after a scan or scrape finishes. Set an explicit ceiling, e.g. `./ammds -Xmx2g`, and on Linux combine it with the environment variable `MALLOC_ARENA_MAX=2` — it makes a clear difference. The resources page shows the value currently in effect.
+By default the program reserves a ceiling based on machine memory. So usage can stay high after a scan or scrape finishes. Set an explicit ceiling, e.g. `./ammds -Xmx2g`. On Linux, also set `MALLOC_ARENA_MAX=2`; it makes a clear difference. The resources page shows the value currently in effect.
 :::
 
 The full startup table is on [Change the port or upload limit](./settings.md).
@@ -143,15 +143,15 @@ The full startup table is on [Change the port or upload limit](./settings.md).
 3. Replace the old executable with the new one.
 4. Start again and confirm the version on the page and the system check results.
 
-The database schema updates automatically, so a normal upgrade needs no manual work — but keep a copy of the database before a major version jump.
+The database structure updates automatically, so a normal upgrade needs no manual work. Keep a copy of the database before a major version jump.
 
 ## If something goes wrong
 
 - **Double-clicking does nothing, or says it isn't an executable program**: you probably downloaded the release package for another system (Windows and Linux aren't interchangeable). Download the one matching your system again; on Linux also make sure you ran `chmod +x ./ammds`.
-- **It says the CPU instruction set is unsupported right at startup**: check that the package matches your machine; on older hardware use a release built for older CPUs, or switch to the Docker image with the `ol8` tag.
+- **It says the CPU instruction set is unsupported right at startup**: check that the package matches your machine. On older hardware, use a release built for older CPUs, or switch to the Docker image with the `ol8` tag.
 - **Page won't open**: confirm the process is running, the port isn't taken by something else, and the firewall allows it. First start also waits for dependencies.
 - **Starts but behaves oddly**: read the run log under `data/logs/` and run system check once.
-- **Data "disappeared"**: you started from a different directory, so fresh data directories were created elsewhere. Start again from the original one.
+- **Data "disappeared"**: you started from a different folder, so fresh data folders were created elsewhere. Start again from the original one.
 - **Still stuck**: look up your symptom in [Common questions](../faq.md).
 
 ## Next

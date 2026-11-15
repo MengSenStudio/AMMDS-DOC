@@ -6,10 +6,10 @@ sidebar_position: 4
 
 # Setup wizard: first-time configuration
 
-The first time you open a freshly installed AMMDS with no admin account yet, it takes you to the setup wizard (at `/setup`). Complete the four steps and you can sign in with the account you just created.
+The first time you open a freshly installed AMMDS, and no admin account exists yet, it takes you to the setup wizard at `/setup`. Complete the four steps, then sign in with the account you just created.
 
 :::note[When the wizard appears]
-Only while setup is incomplete. Once initialized, visiting `/setup` sends you back to the home page; to run it again you need an empty database.
+The wizard appears only while setup is incomplete. Once setup is done, visiting `/setup` sends you back to the home page. Running it again needs an empty database.
 :::
 
 ## Before you start
@@ -20,7 +20,7 @@ Only while setup is incomplete. Once initialized, visiting `/setup` sends you ba
 
 ## Step 1: Accept the terms
 
-The page has three tabs — Summary, Terms of Service and Privacy Policy. The summary explains in plain language what the program does, what setup writes, and where data lives; the full texts open from links on the page.
+The page has three tabs: Summary, Terms of Service and Privacy Policy. The summary explains in plain language what the program does, what setup writes and where data lives. Links on the page open the full texts.
 
 Tick "I have read and agree" to enable "Next".
 
@@ -53,29 +53,29 @@ This step decides how you appear on the public site.
 
 | Field | Notes |
 | --- | --- |
-| Avatar | Fetched from Gravatar by email, falling back to a letter avatar; you can upload your own — PNG / JPEG / GIF / WebP / BMP, up to 2 MB |
-| User ID | 4–32 letters, digits, underscore or hyphen; reserved words such as `admin`, `root` and `ammds` and all-digit IDs are rejected |
+| Avatar | Fetched from Gravatar by email, with a letter avatar as the fallback. You can also upload your own: PNG, JPEG, GIF, WebP or BMP, up to 2 MB |
+| User ID | 4–32 letters, digits, underscore or hyphen. Reserved words such as `admin`, `root` and `ammds` are rejected, and so are all-digit IDs |
 | Nickname | Shown on the public site, up to 32 characters |
 | Phone | Optional |
 | Social links | Optional, up to 20; each URL must start with `https://` |
 
-"Sync profile" fetches the avatar and nickname again by email; anything you edited manually is kept.
+"Sync profile" fetches the avatar and nickname again by email. Anything you edited by hand is kept.
 
 ## After submitting
 
 Click "Finish setup" — you are redirected to the sign-in page. Use the account from step 2.
 
 :::tip[Keep the credentials safe]
-The username cannot be changed from the UI afterwards; the password can be changed in your profile at any time. The recovery key is a separate mechanism, generated automatically on first startup and unrelated to this password.
+The username cannot be changed from the app's pages afterwards. The password can be changed in your profile at any time. The recovery key is a separate mechanism: it is generated automatically on first startup and is unrelated to this password.
 :::
 
 ## Troubleshooting
 
 | Symptom | Cause and fix |
 | --- | --- |
-| Every URL redirects to `/setup` | Setup is incomplete — finish the wizard |
-| `/setup` redirects home | Already initialized — just sign in |
-| "User ID already taken" | Pick another; reserved words and all-digit IDs are rejected too |
+| Every URL redirects to `/setup` | Setup is incomplete. Finish the wizard |
+| `/setup` redirects home | Setup is already done. Just sign in |
+| "User ID already taken" | Pick another. Reserved words and all-digit IDs are rejected too |
 | Social link rejected | Make sure it starts with `https://` |
 | Avatar upload fails | Check the file is under 2 MB and in a supported format |
 | Cannot sign in after setup | Use the username and password from step 2; if forgotten, reset with the recovery key |

@@ -10,18 +10,18 @@ AMMDS is not a player; it only organises data. To see a tidy poster wall on the 
 
 > **Media server / player**: playback software that runs on your TV, box or computer, like Jellyfin or Emby. It plays the films and shows the poster wall.
 
-> **API key**: a string the player generates, like a dedicated key. Anyone holding it can read and write data with that software's permissions.
+> **API key**: a long password the player generates for AMMDS. Anyone holding it can read and write data in that player.
 
 > **Binding**: creating the link between a film here and the same film in the player. Only bound items can sync between the two.
 
 ## Pick one first
 
-Jellyfin and Emby share an origin, so their settings and abilities are very similar. **Both can run at once** — play statistics are fetched per bound user and then merged. One is plenty, though.
+Jellyfin and Emby come from the same codebase, so their settings and abilities are very similar. **Both can run at once** — play statistics are fetched per bound user and then merged. One is plenty, though.
 
 | | Jellyfin | Emby |
 | --- | --- | --- |
 | Where | Integrations → Media servers → Jellyfin | Integrations → Media servers → Emby |
-| Transport | Player API plus an API key | Player API plus an API key |
+| Connection | The player's own interface, plus an API key | The player's own interface, plus an API key |
 | Default address | `http://127.0.0.1:8096` | `http://127.0.0.1:8096` |
 | Where to get the key | Console → API keys (under "Advanced" on some versions) | Settings → Advanced → API keys |
 | Management | Toolbox → Media servers → Library / Films / Actors | Same |
@@ -44,13 +44,13 @@ Don't reuse the key your admin account uses day to day. A separate one can be re
 
 | Setting | What to enter | If empty or wrong |
 | --- | --- | --- |
-| Enabled | Turn on | Off means every media server endpoint replies "please enable the Jellyfin plugin first" |
+| Enabled | Turn on | Off means every action answers "please enable the Jellyfin plugin first" |
 | Service address | Default `http://127.0.0.1:8096`; in a container use the host address or service name | `127.0.0.1` inside a container connects AMMDS to itself |
 | API key | Created in the Jellyfin console; required once enabled | Empty or invalid gives "please enter the correct plugin configuration" |
 | Username | Login name, **optional** | Usually doesn't affect syncing |
 | Password | Login password, **optional** | Same |
 | Bound user | Which Jellyfin user play records belong to; separate several with commas | Unbound: play record sync still runs but nothing is counted for that account |
-| Auto-complete | Off by default; on lets a scheduled task fill in actor data asynchronously | Depends on your local actor library; actors you don't have locally can't be filled in |
+| Auto-complete | Off by default; on lets a scheduled task fill in actor data in the background | Depends on your local actor library; actors you don't have locally can't be filled in |
 
 ### Binding order
 
@@ -79,13 +79,13 @@ The matching actions are under **Toolbox → Media servers → Library managemen
 
 | Setting | What to enter | If empty or wrong |
 | --- | --- | --- |
-| Enabled | Turn on | Off means every media server endpoint replies "please enable the Emby plugin first" |
+| Enabled | Turn on | Off means every action answers "please enable the Emby plugin first" |
 | Service address | Default `http://127.0.0.1:8096`; in a container use the host address or service name | `127.0.0.1` connects AMMDS to itself |
 | API key | Created in the Emby console; required once enabled | Empty or under-privileged means fetching the user list fails |
 | Username | Login name, **optional** | Usually doesn't affect syncing |
 | Password | Login password, **optional** | Same |
 | Bound user | Which Emby user play records belong to; separate several with commas | Unbound: syncing still runs but nothing is counted for that account |
-| Auto-complete | Off by default; on lets a scheduled task fill in actor data asynchronously | Actors missing from your local library can't be filled in |
+| Auto-complete | Off by default; on lets a scheduled task fill in actor data in the background | Actors missing from your local library can't be filled in |
 
 :::warning[The key needs library management rights]
 The account that generates the key must have permission to manage the library, otherwise fetching the user list fails.
@@ -110,7 +110,7 @@ The account that generates the key must have permission to manage the library, o
 
 ## Limits worth knowing
 
-- **Everything is asynchronous**: syncing and completion run in the background, and the endpoint replies "syncing… check the log later" immediately; progress is only visible in the run log.
+- **Everything runs in the background**: syncing and completion do their work behind the scenes, and the page says "syncing… check the log later" straight away; progress is only visible in the run log.
 - **Binding writes**: binding a film or actor writes your local data and images back to the player on a best-effort basis; a failed write-back doesn't undo the binding.
 - **No files are deleted**: syncing only writes metadata and images, never deleting media files on the player.
 - **Unbinding only removes the link**: it deletes the local binding record and leaves the player's data alone.

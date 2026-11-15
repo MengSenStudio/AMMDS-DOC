@@ -6,7 +6,7 @@ sidebar_position: 1
 
 # Finding resources and subscriptions
 
-This page covers two things: **finding a resource once**, and **tracking an ID so new resources are downloaded automatically**. Use Site Search or Magnet Search for a one-off search, and Subscription Management for long-term tracking. All three live under **Subscription Search**.
+This page covers two things. The first is **finding a resource once**. The second is **tracking an ID so new resources are downloaded automatically**. Use Site Search or Magnet Search for a one-off search. Use Subscription Management for long-term tracking. All three live under **Subscription Search**.
 
 ## First, the words
 
@@ -24,7 +24,7 @@ This page covers two things: **finding a resource once**, and **tracking an ID s
 
 1. Open **Subscription Search → Site Search** (or **Magnet Search**).
 2. Type an ID number, a title or an actor name and press Enter.
-3. Wait for results. Site Search waits up to 60 seconds; a site that doesn't answer in time simply contributes nothing, the rest still show.
+3. Wait for results. Site Search waits up to 60 seconds. A site that does not answer in time simply contributes nothing; the rest still show.
 4. Narrow things down with the toolbar above the results: sort field (publish time, file size, seeders, leechers), sort direction, medium, video codec, audio codec, resolution, promotion.
 5. To start over, click **Reset**: it clears every filter and returns sorting to "publish time / descending".
 
@@ -44,7 +44,7 @@ Magnet Search adds two more buttons: copy the magnet link, and open the title wi
 ## Tracking an ID over time
 
 1. Click **Subscribe** in a film's online search results, on a dashboard chart, or in the film editor.
-2. AMMDS matches the film data by ID, then goes through the sites in order; the first hit is submitted automatically.
+2. AMMDS matches the film data by ID, then goes through the sites in order. The first hit is submitted automatically.
 3. Watch the state in **Subscription Search → Subscription Management**. The list refreshes every 10 seconds.
 4. To retry straight away, click **Search now** on the card in the **Subscribed** or **All** tab.
 5. To stop tracking, click **Cancel subscription**; you can restore it later from the **Cancelled** tab.
@@ -62,7 +62,7 @@ One ID number (case-insensitive) only ever has one subscription, so clicking twi
 | Download form | Torrent file or direct link | Magnet link |
 | Prerequisite | At least one site index service enabled | Magnet index service enabled and reachable |
 
-The two searches are independent: if one site times out or errors, only that site comes back empty. In Magnet Search the source filter applies to the current page only and doesn't change the total.
+The two searches are independent. If one site times out or errors, only that site comes back empty. In Magnet Search the source filter applies to the current page only and does not change the total.
 
 ## The six subscription states
 
@@ -75,7 +75,7 @@ The two searches are independent: if one site times out or errors, only that sit
 | Downloading | Handed to the downloader | Delete |
 | Finished | The downloader reports completion | Delete |
 
-**Delete** really removes the record and can't be undone; **Cancel** only pauses it and can be restored any time.
+**Delete** really removes the record and cannot be undone. **Cancel** only pauses it, and it can be restored at any time.
 
 A card shows the ID number, title (shown as "Identifying" until it matches), release date, subscription time and poster. Records without an ID number aren't drawn as cards.
 

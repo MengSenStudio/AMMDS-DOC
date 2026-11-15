@@ -6,7 +6,7 @@ sidebar_position: 3
 
 # Series, studios and tags
 
-None of these three pages store the films themselves — they classify them. A series groups several works into one browsable whole, a studio gathers films by their publisher, and the tag library is the shared source of words used across the site. This page follows what you want to do: how to create one, how to put films in, and which changes do (or don't) affect films already in the library.
+None of these three pages store the films themselves; they classify them. A series groups several works into one browsable whole. A studio gathers films by their publisher. The tag library is the shared source of words used across the site. This page follows what you want to do: how to create one, how to put films in, and which changes do or do not affect films already in the library.
 
 ## Before you start
 
@@ -40,7 +40,7 @@ Go to 媒体管理 → 系列库（Media management → Series library）:
 | Quick actions | 新建系列（New series）; ticking rows reveals 删除（Delete） |
 | Table | Series, Actions |
 
-The 系列（Series）column is the main info: cover on the left, series name (clickable into details), description and a 「N 部作品（N works）」 label on the right. The 操作（Actions）column offers **详情（Details）, 分享（Share）, 编辑（Edit）, 删除（Delete）**. The 作品识别码（work ID number）field in the search box looks up series in reverse: enter an ID number to find the series containing that work.
+The 系列（Series）column is the main info. A cover sits on the left, then the series name (click it to open details) and the description. A 「N 部作品（N works）」 label sits on the right. The 操作（Actions）column offers **详情（Details）, 分享（Share）, 编辑（Edit）, 删除（Delete）**. The 作品识别码（work ID number）field in the search box looks up series in reverse: enter an ID number to find the series containing that work.
 
 New and edit share one dialog with only three fields:
 
@@ -56,7 +56,7 @@ Covers accept images only, up to 10 MB; after upload they show as a portrait thu
 
 ### Put works into a series
 
-Click 详情（Details）on a list row, or the series name, to open the detail page: the top shows the series name and 「N 部作品（N works）」, with **编辑（Edit）** and **分享（Share）** on the right; the left has the cover and description; the right has the works toolbar and table — **添加作品（Add works）**, **批量导入（Bulk import）**, **移出系列（Remove from series）** (appears after ticking), and a 「按作品名称筛选（Filter by work name）」 search box. Each row shows an index, the work (cover + title + ID number + release date) and actions (view, remove). 查看（View）jumps to that film's advanced edit page.
+Click 详情（Details）on a list row, or the series name, to open the detail page. The top shows the series name and 「N 部作品（N works）」, with **编辑（Edit）** and **分享（Share）** on the right. The left has the cover and description. The right has the works toolbar and table: **添加作品（Add works）**, **批量导入（Bulk import）**, **移出系列（Remove from series）** (appears after ticking) and a 「按作品名称筛选（Filter by work name）」 search box. Each row shows an index, the work (cover + title + ID number + release date) and actions (view, remove). 查看（View）jumps to that film's advanced edit page.
 
 **Add works** (pick from the existing film library):
 
@@ -83,18 +83,18 @@ Click 详情（Details）on a list row, or the series name, to open the detail p
 The "not in the library → search online" step in bulk import depends on enabled data sources. If a data source isn't set up or is unreachable, those ID numbers come back with a failure reason — set up the data source in Integrations first.
 :::
 
-**Remove from series**: a single row uses its inline delete button, bulk uses 移出系列（Remove from series）after ticking; both ask for confirmation. Removing only breaks the link between work and series — it does not delete the film entry.
+**Remove from series**: for one row, use its inline delete button. For several, tick them and use 移出系列（Remove from series）. Both ask for confirmation. Removing only breaks the link between work and series; it does not delete the film entry.
 
 ### Don't confuse it with the film's "Series" field
 
-The film advanced edit page also has a 「系列信息（Series info）」 group, recording which series that work belongs to and its description within it. That belongs to **film metadata** and is separate data from the series in the series library:
+The film advanced edit page also has a 「系列信息（Series info）」 group. It records which series that work belongs to and its description within it. That belongs to **film metadata**, and it is separate from the series in the series library:
 
 | Data | Where it's kept | Purpose |
 | --- | --- | --- |
 | Film's series field | Film library → Advanced edit → Series info | Written into that one film's metadata and NFO |
 | Series entity | Series library → Series details | Groups works, builds series pages and series shares |
 
-So putting a work into the series library needs an explicit 添加作品（Add works）or 批量导入（Bulk import）; filling a series name into film metadata does not make it a member automatically.
+So putting a work into the series library needs an explicit 添加作品（Add works）or 批量导入（Bulk import）. Filling a series name into film metadata does not make it a member automatically.
 
 ## Studios: letting films be gathered by publisher
 
@@ -107,7 +107,7 @@ Go to 媒体管理 → 厂牌库（Media management → Studio library）:
 | Toolbar | Left: 创建厂牌（Create studio）, 识别码归属测试（ID ownership test）; right: 搜索厂牌名称或别名（Search studio name or alias） |
 | Cards | One card per studio; click a card to open details |
 
-Typing in the search box filters immediately; clearing it restores the full list. The list is sorted by total work count descending, so studios with more works come first.
+Typing in the search box filters immediately; clearing it restores the full list. The list is sorted by total work count, highest first, so studios with more works come first.
 
 Card info:
 
@@ -171,13 +171,13 @@ How ownership and gathering work, in order:
 Deleting an ID rule only affects later decisions; studio names already written into film metadata are not rolled back.
 :::
 
-The top 识别码归属测试（ID ownership test）does the same as the test box on the rules tab: enter an ID number (e.g. `SSIS-001`) and it returns the matching studio and expression; with no match it says 「未命中任何厂牌规则（No studio rule matched）」. Use it to verify a rule before saving — faster than saving and checking the result.
+The top 识别码归属测试（ID ownership test）does the same as the test box on the rules tab. Enter an ID number (e.g. `SSIS-001`) and it returns the matching studio and expression. With no match it says 「未命中任何厂牌规则（No studio rule matched）」. Use it to check a rule before saving; that is faster than saving and looking at the result.
 
 ### What else you can change on the studio detail page
 
-Clicking a card opens a detail drawer. The header holds the image, name, type, priority star, country, founding year, website, description, tags and aliases, plus three stats: **film count, series count, ID rule count**. Below are three tabs:
+Clicking a card opens a detail drawer. The header holds the image, name, type, priority star, country, founding year, website, description, tags and aliases. It also shows three stats: **film count, series count, ID rule count**. Below are three tabs:
 
-- **作品（Works）**: a 全部 / 影视 / 剧集（All / Films / Series）radio at the top switches media type; search by 「标题或识别码（title or ID number）」 on the right; the 添加作品（Add works）dialog searches films by title or ID, and entries already in the studio are marked 已在厂牌（Already in studio）and can't be added; work cards show a type badge, title, ID number, year, hit source and hit rule, with actions 查看（View）(jumps to that film or series edit page) and 移出（Remove）; paging at the bottom.
+- **作品（Works）**: a 全部 / 影视 / 剧集（All / Films / Series）radio at the top switches media type. Search by 「标题或识别码（title or ID number）」 on the right. The 添加作品（Add works）dialog searches films by title or ID, and entries already in the studio are marked 已在厂牌（Already in studio）and cannot be added. Work cards show a type badge, title, ID number, year, hit source and hit rule, with actions 查看（View）, which jumps to that film or series edit page, and 移出（Remove）. Paging is at the bottom.
 - **识别码规则（ID rules）**: a table listing expression and note, an enabled switch, edit and delete; above it 添加规则（Add rule）and 立即收纳（Gather now）, and an ID ownership test at the top right.
 - **资料（Profile）**: edit studio type, founding year, country / region, website, aliases, tags, description and the 重点关注（Priority）switch; saving updates the card and stats.
 
@@ -220,7 +220,7 @@ Go to 媒体管理 → 标签库（Media management → Tag library）:
 
 The top type filter keeps only cards of that media type; the search box filters by tag name or alias.
 
-A card's title is the category name; system categories are named 「media type + 标签（tags）」 (e.g. 影视标签（Film tags）); a badge beside the title says 系统（System）or 用户（User）. The top right shows 「共 N 个（N in total）」, the number of tags in the category. User-created categories can be deleted; after deletion their tags **fall back to the system default category**, so no tags are lost. Inside the card is a tag table: tag name (coloured as set), a 「引用（References）」 value, and edit / delete actions.
+A card's title is the category name. System categories are named 「media type + 标签（tags）」 (e.g. 影视标签（Film tags）). A badge beside the title says 系统（System）or 用户（User）. The top right shows 「共 N 个（N in total）」, the number of tags in the category. User-created categories can be deleted; after deletion their tags **fall back to the system default category**, so no tags are lost. Inside the card is a tag table: tag name (coloured as set), a 「引用（References）」 value, and edit / delete actions.
 
 ### Create categories, add and edit tags
 

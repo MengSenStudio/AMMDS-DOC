@@ -6,13 +6,13 @@ sidebar_position: 7
 
 # Change the port or upload limit
 
-AMMDS has a set of **startup settings** for things you can't change on a page, like the port and upload limits. This page lists them one by one, with what happens if you leave them out and whether you need to restart.
+AMMDS has a set of **startup settings** for things you can't change on a page, like the port and upload limits. This page lists them one by one. For each one it says what happens if you leave it out, and whether you need to restart.
 
 The defaults work, so most people **never change a single one**. Come back here when you actually hit a port clash, a failed large upload, or logs that aren't detailed enough.
 
-> **Environment variable**: a set of settings given to the program before it starts. In Docker it goes in the `environment` block of the config file; when running directly, in front of the executable's start command. A misspelt name is simply ignored and the default applies.
+> **Environment variable**: settings handed to the program before it starts. In Docker it goes in the `environment` block of the config file. When running directly, it goes in front of the executable's start command. A misspelt name is ignored and the default applies.
 
-> **Port**: the number that separates services on one machine — the `8080` in `http://host:8080`.
+> **Port**: the number that tells services apart on one machine: the `8080` in `http://host:8080`.
 
 ## How to change them
 
@@ -25,7 +25,7 @@ Three scenarios, written as follows:
 | Managed by a system service | Add the variable to the service configuration, then restart the service |
 
 :::warning[Always restart afterwards]
-Startup settings are read **at startup** — nothing takes effect until you restart. Settings you change on the system config pages usually apply immediately and aren't covered here.
+Startup settings are read **at startup**, so nothing takes effect until you restart. Settings you change on the system config pages usually apply immediately. They aren't covered here.
 :::
 
 ## Service and network
@@ -42,7 +42,7 @@ Startup settings are read **at startup** — nothing takes effect until you rest
 | Log detail (`AMMDS_DEBUG`) | How verbose the logs are | Default level; turn it up to `DEBUG` while troubleshooting, then set it back | Yes |
 
 :::note[The upload-size gotcha]
-The Docker image's built-in web server has its own body limit (about 10G). Push the two settings above higher and the request may be rejected before it reaches the app, so raise that too; the same applies to any other reverse proxy in front.
+The Docker image's built-in web server has its own body limit (about 10G). If you push the two settings above higher, the request may be rejected before it reaches the app. Raise that limit too. The same applies to any reverse proxy (a server that forwards outside requests to your box) in front.
 :::
 
 ## Feature switches
@@ -78,12 +78,12 @@ The web server in the container only forwards TCP. For auto-discovery you must m
 
 | Setting | What it controls | If you leave it out | Restart needed |
 | --- | --- | --- | --- |
-| Admin username (`ADMIN_USER`) | Username used to pre-create the admin at startup; must be set together with `ADMIN_PASS` | If empty, the setup wizard creates the admin; setting only one of the two creates nothing and the wizard stays pending | Yes |
-| Initial admin password (`ADMIN_PASS`) | Password used to pre-create the admin at startup; must be set together with `ADMIN_USER` | If empty, the setup wizard creates the admin; changing it after an admin already exists **has no effect** — change it in your profile | Yes (and only for the first database creation) |
+| Admin username (`ADMIN_USER`) | Username used to create the admin at startup. It must be set together with `ADMIN_PASS` | If empty, the setup wizard creates the admin. Setting only one of the two creates nothing, and the wizard stays pending | Yes |
+| Initial admin password (`ADMIN_PASS`) | Password used to create the admin at startup. It must be set together with `ADMIN_USER` | If empty, the setup wizard creates the admin. Changing it after an admin already exists **has no effect**; change it in your profile | Yes (and only for the first database creation) |
 
 ## External services
 
-If you fill these in, the program writes them into the matching service configuration and switches that service on at every startup. Handy for bulk deployments; for one or two services it's clearer to fill them in on the page and run the connectivity test.
+If you fill these in, the program writes them into the matching service configuration and switches that service on at every startup. Useful for bulk deployments. For one or two services, it is clearer to fill them in on the page and run the connectivity test.
 
 | Setting | What it controls | If you leave it out | Restart needed |
 | --- | --- | --- | --- |
@@ -131,7 +131,7 @@ Only relevant for Docker deployments.
 - **Changed the port but the page won't open**: browse to the new port; make sure it isn't taken by another program and that the firewall allows it.
 - **Raised the upload limits but uploads still fail**: raise both, keeping the request limit at or above the file limit; on Docker also check the built-in web server's limit.
 - **The setting seems to do nothing**: check the name is spelled right (a typo is silently ignored), then check you restarted the process or recreated the container.
-- **It won't start after a change**: remove that setting to return to the default, then add them back one at a time; never touch the username one.
+- **It won't start after a change**: remove that setting to return to the default, then add them back one at a time. Never touch the username one.
 - **Still wrong**: look up your symptom in [Common questions](../faq.md), or bring the version and log lines to GitHub: https://github.com/QYG2297248353/AMMDS-Docker/issues/new
 
 ## Next

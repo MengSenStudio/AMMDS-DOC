@@ -6,32 +6,32 @@ sidebar_position: 0
 
 # What is AMMDS?
 
-AMMDS is a **film library you keep on your own device**. It takes a hard drive full of messily named videos, works out which film each one is, adds the cover, description, cast and tags, and turns the whole thing into a library you can browse and search.
+AMMDS is a **film library you keep on your own device**. Point it at a drive full of messily named videos, and it works out which film each one is. Then it adds the cover, description, cast and tags. The result is one library you can browse and search.
 
-Everything is stored on your own machine. No cloud account is needed.
+Everything stays on your own machine. You don't need a cloud account.
 
 :::warning[Before you use it]
-AMMDS is an offline product. You add and maintain the data yourself. Please follow the laws of your region, do not promote this product within mainland China, and use the abbreviation `AMMDS` when discussing it.
+AMMDS is an offline product. You add and maintain the data yourself. Please follow the laws of your region. Do not promote this product within mainland China, and use the abbreviation `AMMDS` when you discuss it.
 :::
 
 :::note[About internet access]
-The app itself opens offline, but looking up film information, searching for resources and sending notifications all need internet access. Turning on an external service means you agree to let the app contact that website as configured.
+The app opens fine without internet. Three things do need it: looking up film information, searching for resources and sending notifications. When you switch on an external service, you agree to let the app contact that website in the way you configured.
 :::
 
 ## What it does for you
 
 | The problem | What AMMDS does |
 | --- | --- |
-| Messy filenames, one film written several ways | Recognises the ID number and merges them into one record |
-| Finding covers and writing descriptions by hand | Fills in covers, descriptions, cast and tags automatically |
+| Messy filenames, one film written several ways | Reads the ID number and merges them into one record |
+| Finding covers and writing descriptions by hand | Fills in covers, descriptions, cast and tags for you |
 | Want a tidy poster wall on the TV | Sends the finished data to players like Jellyfin and Emby |
-| Searching, downloading and filing happen in different apps | One flow: search → subscribe → send to downloader → file it |
-| Comics and novels to manage too | Built-in reader with reading progress |
-| Something breaks after weeks of running | Task history, logs, system check and network check are all visible |
+| Searching, downloading and filing live in different apps | One flow: search, subscribe, send to the downloader, put it in the library |
+| Comics and novels to manage too | Built-in reader that remembers your place |
+| Something breaks after weeks of running | Task history, logs and both checks are all in one place |
 
 ## What it doesn't do
 
-Knowing the limits is more useful than a sales pitch:
+These limits matter more than any sales pitch:
 
 - **It doesn't supply your video files.** You put the files on the disk; it recognises and organises them.
 - **It isn't a player.** For playback on a TV you still need Jellyfin, Emby or similar.
@@ -40,9 +40,9 @@ Knowing the limits is more useful than a sales pitch:
 
 ## Who it's for
 
-**Good fit**: you already have a pile of film or comic files, want to keep them organised long-term, and don't mind ten minutes of first-time setup.
+**A good fit**: you already have a pile of film or comic files and want them organised long term. You don't mind ten minutes of setup.
 
-**Probably not**: you just want to click a file and watch it, or you don't want to configure anything at all. Choosing an install method, signing in and telling the app where your files live are unavoidable first steps.
+**Probably not**: you just want to click a file and watch it, or you don't want to configure anything. Even so, three first steps are unavoidable: choose an install method, sign in, and tell the app where your files live.
 
 ## Start in three steps
 
@@ -50,7 +50,7 @@ Knowing the limits is more useful than a sales pitch:
 2. **Open it for the first time**: follow [First launch: sign in and basic setup](./getting-started/first-login.md).
 3. **Organise your first batch**: walk through [Organise your first films in ten minutes](./getting-started/first-library.md).
 
-Any unfamiliar word is explained in [Words you might not know](./glossary.md). If something goes wrong, start with [Common questions](./faq.md).
+Any unfamiliar word is explained in [Words you might not know](./glossary.md). If something goes wrong, start with [Common questions](./faq.md). To ask other users for help, the community links are at the bottom of this page.
 
 ## How the docs are arranged
 
@@ -63,11 +63,11 @@ Any unfamiliar word is explained in [Words you might not know](./glossary.md). I
 | Let another program read your data | Developer Platform |
 | Something looks wrong | Common questions |
 
-Admin Features and Integrations follow the app's menus, so the names you see on screen are almost always the chapter names in the docs.
+Admin Features and Integrations follow the app's menus. That means the names on screen are almost always the chapter names in the docs.
 
 ## Words you'll see a lot
 
-> **Scraping**: the app looks up a film's cover, description and cast on a data site and fills them in for you.
+> **Scraping**: a scraper looks up a film's cover, description and cast on a data site, then fills them in for you.
 
 > **ID number**: the film's identification code, usually in the filename. The app uses it to recognise the film.
 
@@ -75,7 +75,7 @@ Admin Features and Integrations follow the app's menus, so the names you see on 
 
 > **Setting**: something you fill in or switch on. Every one comes with an explanation.
 
-The full list is in [Words you might not know](./glossary.md). Every page that asks you to fill something in also includes a settings table.
+The full list is in [Words you might not know](./glossary.md). Every page that asks you to fill something in also has a settings table.
 
 ## Community and feedback
 

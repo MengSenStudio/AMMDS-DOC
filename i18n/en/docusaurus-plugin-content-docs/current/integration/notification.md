@@ -56,7 +56,7 @@ Bark is a lightweight push tool for iOS — one device key and you're done.
 | Test connection | Reachability only; doesn't validate the device key |
 | Push test | Sends a real push using the test template, verifying key and server |
 
-The channel also offers a status query returning the server version, build info and the **number of registered devices**, useful for checking the server is healthy.
+There is also a status check: it shows the server version, build info and how many devices are registered — handy for confirming your server is healthy.
 
 :::tip[Self-hosted?]
 With your own server, set "Service address" to it and use the key that server shows. Mismatched pairs are rejected.
@@ -79,11 +79,11 @@ Telegram is the main channel and the only one with two-way control: besides rece
 
 | Setting | What to enter | If empty or wrong |
 | --- | --- | --- |
-| Enabled | Turn on | Off means every Telegram endpoint replies "please enable the Telegram plugin" |
+| Enabled | Turn on | Off means every Telegram action answers "please enable the Telegram plugin" |
 | Service address | Default `https://api.telegram.org`; can point at your own reverse proxy | Wrong means no connection |
 | Bot token | The token issued by `@BotFather` | Empty means no chat ID and no messages |
 | Chat ID | The ID of the chat, group or channel; private chats are positive numbers, groups and channels usually negative | Wrong shows up as "push test succeeds but nothing arrives"; in a group, add the bot first |
-| Webhook URL | Callback address; leave empty to register none | You must complete domain binding in the system config first or the request is rejected |
+| Webhook URL | Where Telegram should send your commands; leave empty to register none | You must finish domain binding in the system config first, or the request is refused |
 | Spoiler mode | Off by default; blurs images in messages | Off shows images directly |
 
 ### Buttons
@@ -96,7 +96,7 @@ Telegram is the main channel and the only one with two-way control: besides rece
 | Push test | Sends a message using the test template | Bot token and chat ID entered |
 | Test connection | Probes reachability | None |
 
-Registering commands is idempotent: if the required ones (`ammds`, `movie`, `actor`, `resource`, `deepseek`, `system`) already exist, nothing is re-submitted, so commands you added yourself aren't overwritten.
+Registering commands is safe to repeat: if the required ones (`ammds`, `movie`, `actor`, `resource`, `deepseek`, `system`) already exist, they aren't submitted again, so commands you added yourself aren't overwritten.
 
 Available commands: `/start`, `/stop`, `/help`, `/version`, `/movie`, `/actor`, `/resource`, `/magnet`, `/search`, `/deepseek`, `/system`, `/subscribe`, `/unsubscribe`, `/favorite`, `/unfavorite`, `/scan`, `/scrape`, `/media_sync`, `/restart`.
 
@@ -108,7 +108,7 @@ Domain binding must be complete in the system config before registering a webhoo
 
 ## Webhook
 
-Webhook is the most general exit: not tied to any app — anything that can receive network messages can catch AMMDS's notifications.
+Webhook is the most general channel: it isn't tied to any app — anything that can receive network messages can catch AMMDS's notifications.
 
 | Item | Detail |
 | --- | --- |
@@ -144,7 +144,7 @@ The list lets you enable, disable, edit and delete each callback, and run a push
 
 ### Variables you can use
 
-These placeholders work in both headers and body and are replaced when sending:
+These placeholders work in both headers and body, and are replaced with real values when the message is sent:
 
 | Variable | Meaning |
 | --- | --- |

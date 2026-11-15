@@ -6,7 +6,7 @@ sidebar_position: 5
 
 # First launch: sign in and basic setup
 
-Once setup is complete, sign in with your admin account, then do a few necessary things in order: change the initial password, put the recovery key somewhere safe, and bind a domain and fill in site details if you need them. Allow about ten minutes.
+Once setup is complete, sign in with your admin account. Then do a few essential things in order: change the initial password, put the recovery key somewhere safe, and, if you need them, bind a domain and fill in site details. Allow about ten minutes.
 
 Doing these in order before you scan and scrape saves a lot of troubleshooting later.
 
@@ -26,10 +26,10 @@ Doing these in order before you scan and scrape saves a lot of troubleshooting l
 
 1. Open `http://host:port` in a browser. The port depends on how you installed: the host port you mapped for Docker, the one you set at install on a NAS, or `8080` when running directly.
 2. Sign in with the username and password you set during setup.
-3. You land on the dashboard by default. If the landing page was previously set to the public site, you'll arrive at the public home page — switch back to the admin area from the menu.
+3. You land on the dashboard by default. If the landing page was previously set to the public site, you'll arrive at the public home page. Switch back to the admin area from the menu.
 
 :::note[Sign in once using the address you'll keep using]
-On a successful sign-in the system records the address you came from as the service address, used for docs, discovery and similar. So **sign in once with the address you'll use long term** before binding a domain.
+On a successful sign-in the system records the address you came from as the service address. The app uses it for docs, discovery and similar. So **sign in once with the address you'll use long term** before binding a domain.
 :::
 
 ## Step 1: change the default password
@@ -62,9 +62,9 @@ To use a domain, point it at this host at your DNS provider first, then go to **
 
 1. Click **change** and enter the domain.
 2. After saving, the label changes from unbound to bound.
-3. Open **System check** and confirm the domain binding item passes. It really verifies that the domain points here; failures usually mean DNS hasn't propagated, the port isn't open, or an intermediate reverse proxy isn't forwarding properly.
+3. Open **System check** and confirm the domain binding item passes. It really checks that the domain points here. If it fails, DNS may not have propagated yet, the port may be closed, or a reverse proxy (a server that forwards outside requests to your box) in between may not be forwarding properly.
 
-Skip this if you only use it internally — keep using the IP address. Binding a domain isn't a prerequisite for anything else.
+Skip this if you only use the app internally. Keep using the IP address. Binding a domain isn't required for anything else.
 
 ## Step 4: fill in site details
 
@@ -78,7 +78,7 @@ If the server can't reach overseas sites reliably, go to **System config → Net
 
 1. Turn on **enable proxy**.
 2. Pick a protocol (HTTP / SOCKS4 / SOCKS5) and fill in host, port and credentials.
-3. Maintain the bypass list as needed to exclude internal addresses.
+3. Keep the bypass list up to date, so internal addresses skip the proxy.
 4. Save, then retest connectivity.
 
 ## Step 6: connect services and add directories
@@ -106,7 +106,7 @@ Yellow and red items after a first install can almost always be fixed on the mat
 
 | Setting | What to enter | If you skip or mistype it |
 | --- | --- | --- |
-| Username | Fixed as `ammds`, nothing to enter | Any other value stops startup |
+| Username | Fixed as `ammds`, so there is nothing to enter | Any other value stops startup |
 | Current password / new password / confirm | The old password, then a compliant new one (6–22 characters, upper and lower case, digit or special character) | Mismatched or non-compliant passwords are rejected; if you forgot the old one, reset with the recovery key |
 | Domain binding | A domain already pointing at this host | Without it you can only use the IP; if DNS hasn't propagated, the system check item fails |
 | Site name / subtitle / description / company | Text shown in the public title, share summaries and footer | Defaults are used; nothing breaks |
@@ -122,7 +122,7 @@ These generally **don't need a restart** — saving is enough.
 - **Can't sign in**: check the username is `ammds`; after repeated failures or a forgotten password, reset it with the recovery key on the sign-in page.
 - **Password changes keep failing**: check it against the rules above — length, both cases, and a digit or special character.
 - **Can't find the recovery key**: look for `recovery.key` under `data/secret/` in the program directory. If the file is genuinely gone with no backup, you'll have to reinstall and organise again.
-- **The domain is bound but not working**: check DNS has propagated, the port is open, and any reverse proxy forwards properly; the domain binding item in system check tells you the result.
+- **The domain is bound but not working**: check that DNS has propagated, the port is open, and any reverse proxy forwards properly. The domain binding item in system check gives you the result.
 - **The page looks broken after signing in**: hard-refresh once (`Ctrl` + `F5`), especially after an upgrade.
 
 ## Next

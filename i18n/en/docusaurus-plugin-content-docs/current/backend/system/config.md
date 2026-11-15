@@ -6,11 +6,11 @@ sidebar_position: 1
 
 # Every system setting explained
 
-System Config holds the site-wide settings: which domain you're reached on, what the site is called, whether traffic goes through a proxy, whether notifications are pushed, how the interface looks, how strict signing in is, and how long background requests wait. This page goes through all seven sections item by item.
+System Config holds the site-wide settings. These cover the domain you are reached on, the site's name, whether traffic goes through a proxy, whether notifications are pushed, how the interface looks, how strict signing in is, and how long background requests wait. This page goes through all seven sections item by item.
 
 ## Before you start
 
-Open **System Management → System Config**. Seven tabs across the top, one section visible at a time; each section remembers what you typed, and refreshing returns you to the section you were on.
+Open **System Management → System Config**. Seven tabs sit across the top, and one section is visible at a time. Each section remembers what you typed, and refreshing the page returns you to the section you were on.
 
 | Tab | What it controls |
 | --- | --- |
@@ -22,7 +22,7 @@ Open **System Management → System Config**. Seven tabs across the top, one sec
 | Security | Passkey, two-step verification, single sign-on |
 | Site | Site info, registration numbers, footer links, search and sharing display |
 
-Changes are written straight into the settings table — no files to edit. Except for system mode, which needs a restart, everything takes effect as soon as you save.
+Changes are saved straight away; there are no files to edit. Except for system mode, which needs a restart, everything takes effect as soon as you save.
 
 ## 1. Basic
 
@@ -92,7 +92,7 @@ This section has two sub-tabs: **Basic** and **Search and sharing**.
 | Crawler rules | Four presets, or write your own | No | Crawlers aren't restricted |
 | Canonical address | Tells search engines which address is the real one, avoiding duplicates | No | The current address is used |
 
-Saving takes effect on public endpoints immediately; page titles update the next time you open or refresh the page.
+Saving takes effect on public pages immediately. Page titles update the next time you open or refresh the page.
 
 ## 3. Network
 
@@ -113,7 +113,7 @@ Saving takes effect on public endpoints immediately; page titles update the next
 Host and port are only editable once the switch is on. Don't remove the time-checking domains from the bypass list — the clock check may fail without them.
 
 :::tip[Proxy changes are hot-applied]
-Saving proxy settings immediately rebuilds the networking component and restarts the built-in metadata service; you don't restart the whole app. To check reachability, use the network check in the Dashboard section, which probes each domain.
+Saving proxy settings immediately rebuilds the networking component and restarts the built-in metadata service. You do not restart the whole app. To check reachability, use the network check in the Dashboard section, which probes each domain.
 :::
 
 ## 4. Notifications
@@ -149,7 +149,7 @@ This section changes colours and backgrounds only — never the page layout.
 | Two-step verification | A four-step wizard once enabled: read the notes → scan the QR code (or type the setup code) → enter the 6-digit code → finish, and 8 one-time recovery codes are issued | No | Off by default, password only |
 | Single sign-on | Third-party sign-in: copy the callback URL into the provider's allow-list, then create an app (name, icon, button text, client ID and secret, user mapping field) | No | No third-party buttons by default |
 
-Two notes: passwordless and third-party sign-in **don't** ask for the extra code — only password sign-in does. Deleting a third-party app disables that entry immediately.
+Two notes. Passwordless and third-party sign-in **do not** ask for the extra code; only password sign-in does. Deleting a third-party app disables that entry immediately.
 
 ## 7. Admin
 
@@ -157,11 +157,11 @@ Two notes: passwordless and third-party sign-in **don't** ask for the extra code
 | --- | --- | --- | --- |
 | Resource search timeout | How many seconds to wait at most when searching; minimum 12 | No; affects the current browser only | The default is used; too small a value gives up before the search finishes |
 
-It's stored in your browser, not on the server, so it doesn't follow you to another device.
+It is stored in your browser, not on the server, so it does not follow you to another device.
 
 ## Settings you can't change on this page
 
-These come from environment variables or startup options, have no edit box here, and need a restart after changing: server port, listen address, maximum single upload size, maximum request size, database connection, log level, the scheduled-job master switch, directory monitoring, disk warning thresholds, and the rate limit for anonymous access to public endpoints (100 per minute by default).
+These come from environment variables or startup options. They have no edit box on this page, and changing them needs a restart. They are: server port, listen address, maximum single upload size, maximum request size, database connection, log level, the scheduled-job master switch, directory monitoring, disk warning thresholds, and the rate limit for anonymous access to public pages (100 per minute by default).
 
 | Change | How it takes effect |
 | --- | --- |

@@ -6,7 +6,7 @@ sidebar_position: 4
 
 # Download Resources Automatically
 
-Once a resource is found, something still has to download it. This page covers three things: qBittorrent handling the downloads, Transmission registering a downloader, and IYUU cross-seeding torrents you already have.
+Once a resource is found, something still has to download it. This page covers three things: qBittorrent doing the downloading, Transmission being registered as a downloader, and IYUU copying torrents you already have to other sites.
 
 > **Downloader**: the program that actually downloads. AMMDS only finds the resource and hands the job over; the download itself belongs to the downloader.
 
@@ -79,10 +79,10 @@ If AMMDS and qBittorrent are in different containers, use the path as qBittorren
 
 ### One full download chain
 
-1. **Subscription search** matches a resource at the site.
-2. **Push to download**: the torrent address is passed to qBittorrent with the save path and subscription tag.
-3. **Check back**: the system looks the task up by tag; a finished task completes the subscription and sends a notification, a vanished task counts as failed.
-4. **Cross-seeding**: torrents added by IYUU also go to qBittorrent; automatic cross-seeding currently supports qBittorrent only.
+1. **Subscription search** finds a matching resource at the site.
+2. **Hand it over**: AMMDS passes the torrent to qBittorrent together with the save path and a subscription tag.
+3. **Watch it finish**: AMMDS looks the task up again by that tag. Finished completes the subscription and sends a notification; gone from the list counts as failed.
+4. **Cross-seeding**: torrents added by IYUU also land in qBittorrent. Automatic cross-seeding currently works with qBittorrent only.
 
 Day-to-day pause, start, delete and batch actions live under **Toolbox → Downloader → Task management**.
 
@@ -90,7 +90,7 @@ Day-to-day pause, start, delete and batch actions live under **Toolbox → Downl
 
 ## Transmission
 
-Transmission is a lightweight download client. AMMDS registers it through its interface and checks reachability, and includes it in the plugin health check.
+Transmission is a small, light download client. AMMDS can register it, check that it answers, and include it in the system check — but subscription downloads will not run through it.
 
 | Item | Detail |
 | --- | --- |
@@ -112,7 +112,7 @@ Transmission is a lightweight download client. AMMDS registers it through its in
 Transmission usually runs on `9091`, but the default here is `8080` (the same as qBittorrent's). With both downloaders deployed, set Transmission's real port.
 :::
 
-The connection test probes the address and treats any response as success. Note that Transmission returns 409 when no session id is supplied, and **409 counts as a response** — so a passing test means the address and port are right, not that the username and password are.
+The connection test only asks whether something answers at that address, and any answer counts as success. So a passing test means the address and port are right — it says nothing about the username and password.
 
 :::note[How the system check uses it]
 The system check reads this plugin's "Enabled" and "Service address": if enabled but the address is empty or unreachable, the plugin is flagged in the health check and the affected feature is listed as "torrent download push".
@@ -134,10 +134,10 @@ IYUU matches your existing torrents against other sites and, when it finds the s
 
 | Setting | What to enter | If empty or wrong |
 | --- | --- | --- |
-| Enabled | Turn on | Off means cross-seeding endpoints and the push test all fail |
+| Enabled | Turn on | Off means cross-seeding and the push test both fail |
 | API service address | Default `https://2025.iyuu.cn` | Wrong means no connection |
 | Service address | Default `https://iyuu.cn`, used for page jumps and the console entry | Wrong only affects links |
-| Key | Your IYUU account token, the identity in the request path | Empty means cross-seeding and pushing both fail; switching accounts means switching tokens |
+| Key | Your IYUU account token | Empty means cross-seeding and pushing both fail; switching accounts means switching tokens |
 | Hide image | **On** by default; on means the generated message has no image | Off adds images to push messages |
 
 ### Buttons

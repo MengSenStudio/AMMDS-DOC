@@ -6,11 +6,11 @@ sidebar_position: 1
 
 # Profile, store and sign-in security
 
-This page covers three areas: **your own account** (avatar, details, public page, password), the **official store**, and **site authentication** (handing your site credentials to AMMDS). They're independent — read the one you need.
+This page covers three separate areas. The first is **your own account**: avatar, details, public page and password. The second is the **official store**. The third is **site authentication**, where you give AMMDS your login details for another site. Each part stands alone, so read only what you need.
 
 ## 1. Your profile
 
-Click your avatar, top right → **User Centre**. The page runs top to bottom: header image area, page settings, user info, licence. Every change takes effect immediately, no restart.
+Click your avatar in the top right, then open **User Centre**. The page reads top to bottom: header area, page settings, user info and licence. Every change takes effect immediately, with no restart.
 
 ### Header area
 
@@ -36,15 +36,15 @@ This decides **what visitors see on your public page**:
 | Page banner | Upload or delete; separate from the header banner |
 | Public page theme | Several theme cards — click to switch and save; each theme has its own page design and widget layout |
 
-Background and banner apply to every theme on the public page; each theme decides how to use and crop them.
+Background and banner apply to every theme on the public page. Each theme decides how to use and crop them.
 
 ### User info
 
-The card shows user ID, nickname, email, phone, role, state, registration time and last sign-in. Two entries at the top right: **Edit info** opens the dialog, **Public page** opens your page in a new tab.
+The card shows your user ID, nickname, email, phone, role, state, registration time and last sign-in. Two buttons sit at the top right. **Edit info** opens the dialog. **Public page** opens your page in a new tab.
 
-> **User ID**: the handle you chose. It's also your public page address, in the form `/u/your-id`. If you change it, old links stop working — update anything you've already shared.
+> **User ID**: the handle you chose. It is also your public page address, in the form `/u/your-id`. If you change it, old links stop working. Update anything you have already shared.
 
-> **Masked**: only part of the value is shown, the middle replaced with asterisks, e.g. a phone number showing just the first and last digits.
+> **Masked**: only part of the value is shown. The middle is replaced with asterisks, so a phone number may show just the first and last digits.
 
 ### Settings: what you can edit
 
@@ -62,9 +62,9 @@ Click **Change password** in the header and fill in three things: current passwo
 
 Password rules (same for signing in, changing and resetting): **6–22 characters, with both upper and lower case, and at least one digit or symbol**. Both entries must match.
 
-The password is encrypted before it's sent. After success the page says you're about to be signed out; about 5 seconds later you're logged out and can sign in with the new password. Changing your password needs the old one — if you can't sign in at all, use the recovery key under System Management instead.
+The password is encrypted before it is sent. When the change succeeds, the page tells you that you are about to be signed out. About 5 seconds later you are logged out and can sign in with the new password. Changing your password needs the old one. If you cannot sign in at all, use the recovery key under System Management instead.
 
-Avatars, banners and backgrounds all take up space in the data directory. Nickname, email and phone are also prerequisites for interop.
+Avatars, banners and backgrounds all take up space in the data directory. Your nickname, email and phone are also needed before interop (data sharing with other AMMDS sites) can be turned on.
 
 ## 2. Official store
 
@@ -76,7 +76,7 @@ Avatars, banners and backgrounds all take up space in the data directory. Nickna
 2. **Add to cart**: pick the variant and quantity on the detail page and click **Add to cart** (this requires signing in). In the cart you can change quantities or remove items.
 3. **Checkout**: click **Checkout**, fill in the blocks below, pick a payment method and submit.
 
-The cart is checked out as a whole; there are no per-row ticks. Currency is fixed by the chosen region when you first add an item; to change it you must abandon the cart and start again (with a confirmation — no order is created and nothing is charged). After submitting you land on an order result page whose link is safe to keep.
+The cart is checked out as a whole; there are no per-row ticks. Currency is fixed by the region you choose when you first add an item. To change it, abandon the cart and start again. You are asked to confirm, no order is created and nothing is charged. After submitting, you land on an order result page. Keep that link; it is safe to save.
 
 ### What checkout asks for
 
@@ -85,7 +85,7 @@ The cart is checked out as a whole; there are no per-row ticks. Currency is fixe
 | Contact | Email required; phone, first and last name optional | Empty email blocks submission |
 | Saved addresses | After signing in, pick a saved address and it fills the form | You type it every time |
 | Shipping address | Address, city and country required; postcode and state optional | Missing required fields block submission |
-| Shipping method | Click **Get shipping methods** for what's available in your region and the cost | You can submit directly and it's fetched automatically |
+| Shipping method | Click **Get shipping methods** to see what is available in your region and what it costs | You can submit without it; the list is fetched for you |
 | Payment method | Pick one from the methods the store offers | You can't place the order |
 
 ### Orders
@@ -99,7 +99,7 @@ Orders and order details are viewed on the public site. In the admin area, the *
 | Carts | Each account's cart; remove items or clear |
 | Saved addresses | Maintain your own shipping addresses and set a default |
 
-Sync comes in several flavours: products (incremental), info, orders, and a full reconciliation. All run in the background; the page shows progress, success/failure counts and an error summary. You can't start a second full reconciliation while one is running.
+Sync comes in four kinds: products (incremental), info, orders and a full reconciliation. All of them run in the background. The page shows progress, success and failure counts, and an error summary. You cannot start a second full reconciliation while one is running.
 
 ### Address fields
 
@@ -120,9 +120,9 @@ Avatar menu → **Site Authentication**. Sites appear as cards, three per row; w
 3. Make sure the switch on the card is enabled.
 4. Click **Authenticate now**.
 
-Different sites ask for different things: most want a user ID plus personal key, some only the key. Three more things are required: the site is enabled, the site supports authentication, and the credentials are saved. If any is missing the page tells you and sends nothing.
+Different sites ask for different things. Most want a user ID plus a personal key; some want only the key. Three more conditions must hold: the site is enabled, the site supports authentication, and the credentials are saved. If anything is missing, the page tells you and sends nothing.
 
-The request runs in the background, so you don't have to stay on the page: the list refreshes every 10 seconds and pauses when you switch tabs.
+The request runs in the background, so you do not have to stay on the page. The list refreshes every 10 seconds and pauses when you switch tabs.
 
 ### Authentication states
 
@@ -131,7 +131,7 @@ The request runs in the background, so you don't have to stay on the page: the l
 | Authenticated | The last attempt succeeded and is still within its validity window |
 | Not authenticated | Never authenticated, failed, or the validity window has passed |
 
-A successful authentication is valid for **6 hours**; after that it flips back to not authenticated, but the last attempt time and failure reason are kept for diagnosis. A built-in scheduled job re-authenticates periodically, so normally you don't need to renew by hand. On success the system records the username and email the site returned and sends a "site authentication succeeded" notification.
+A successful authentication is valid for **6 hours**. After that it flips back to not authenticated, but the last attempt time and failure reason are kept to help diagnose problems. A built-in scheduled job re-authenticates from time to time, so normally you do not need to renew by hand. On success, the system records the username and email the site returned and sends a "site authentication succeeded" notification.
 
 ## If something goes wrong
 

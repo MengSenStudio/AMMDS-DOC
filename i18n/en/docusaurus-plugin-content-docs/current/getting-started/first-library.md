@@ -6,7 +6,7 @@ sidebar_position: 6
 
 # Organise your first films in ten minutes
 
-This is one continuous walkthrough: from "just installed, nothing in it" to "the first batch of films has covers and descriptions". Follow steps 1-2-3; after each one it says **what you should see**, plus checkpoints for when it stalls.
+This is one continuous walkthrough. It starts at "just installed, nothing in it" and ends with your first batch of films showing covers and descriptions. Follow the steps in order. After each one you get **what you should see**, plus checkpoints for when it stalls.
 
 Finish [First launch: sign in and basic setup](./first-login.md) first, and run a system check once.
 
@@ -18,34 +18,34 @@ You only need three things:
 | --- | --- |
 | One folder with film files in it | Start small — ten or so — rather than throwing tens of thousands of files at it |
 | An ID number visible in each filename | The ID is how the app recognises a film. If it's in the filename, recognition is accurate |
-| A working data source | Filling in information means querying a data site, so configure one under Integrations and test the connection. Offline, this step isn't possible |
+| A working data source | Filling in information means querying a data site. Configure one under Integrations and test the connection. Offline, this step isn't possible |
 
 > **Scan**: letting AMMDS walk through a folder you choose and work out which films are in it.
 
-> **Scraping**: the app looks up a film's cover, description, cast and tags on a data site and fills them in.
+> **Scraping**: a scraper looks up a film's cover, description, cast and tags on a data site, then fills them in.
 
 > **ID number**: the film's identification code, usually part of the filename. If it can't be read, nothing gets filled in.
 
 ## Step 1: tell it where the files are
 
-1. Open the scan task page and find where media directories are added.
-2. Enter the path to your film folder. Docker users: enter the **path as seen inside the container** — which is why mounting the host path at the same container path is recommended.
+1. Open the scan task page and find where media folders are added.
+2. Enter the path to your film folder. Docker users: enter the **path as seen inside the container**. That is why mounting the host path at the same container path is recommended.
 3. Save.
 
 ### What you should see
 
-The folder appears in the list and the app can read it — no "path does not exist" or "permission denied" when saving.
+The folder appears in the list and the app can read it. You should not see "path does not exist" or "permission denied" when saving.
 
 ### Checkpoints if it stalls
 
-- Wrong path: one level too many or too few and nothing is readable; copy the path out and compare it carefully.
+- Wrong path: one level too many or too few and nothing is readable. Copy the path out and compare it carefully.
 - No permission: most common on a NAS. Grant it to AMMDS in the NAS shared folder permissions (see [Install on a NAS](./nas.md)).
 - Path missing in Docker: check the folder is actually mounted into the container.
 
 ## Step 2: scan once so it knows your files
 
 1. Create a new task on the scan task page and select the folder you just added.
-2. Choose an organise mode. For the first run use a mode that **only recognises and doesn't move files** so you can see the result; if the folder is already tidy and you only want missing images and data files filled, use the gap-filling mode.
+2. Choose an organise mode. For the first run, use a mode that **only recognises and does not move files**, so you can see the result. If the folder is already tidy and you only want missing images and data files filled, use the gap-filling mode.
 3. Run it and wait.
 
 ### What you should see
@@ -56,7 +56,7 @@ The task finishes, and entries appear with ID numbers that look correct.
 
 - Task reports failure: open that task in the task log — the failure reason and the last successful step are both there.
 - The list is empty: the folder may hold no recognisable files, or formats outside the recognised set. Try one file you're sure about.
-- It stalls halfway: huge libraries are simply slow — check the task is still running, then check the log for errors.
+- It stalls halfway: huge libraries are simply slow. Check the task is still running, then check the log for errors.
 
 ## Step 3: check the IDs are right
 
@@ -85,8 +85,8 @@ Entries start showing a cover, description, cast and tags; previously blank fiel
 ### Checkpoints if it stalls
 
 - Task succeeds but data is empty: the ID wasn't recognised, or that source has no entry for it. Go back to step 3, or retry with another source.
-- Always fails with a connection error: wrong source address or token, or the site blocked you. Run the connectivity test on the plugin page, then use system check to see whether it's failing or incomplete.
-- Partial failure: normal — rerun the failures individually.
+- Always fails with a connection error: wrong source address or token, or the site blocked you. Run the connectivity test on the plugin page, then use system check to see whether the source is failing or incomplete.
+- Partial failure is normal. Rerun the failures one by one.
 
 ## Step 5: look at the result
 

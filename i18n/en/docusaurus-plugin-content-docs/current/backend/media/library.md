@@ -6,11 +6,11 @@ sidebar_position: 1
 
 # Films, series and actors
 
-Once scanning and scraping have put entries in the library, day-to-day upkeep happens on these three pages: the film library for individual films, the series library for a show's seasons and episodes, and the actor library for people and their film links. This page is organised by what you want to do — find, add, edit, delete — and flags which actions can't be undone.
+Once scanning and scraping have put entries in the library, day-to-day upkeep happens on three pages. The film library holds individual films. The series library holds a show's seasons and episodes. The actor library holds people and their film links. This page is organised by what you want to do: find, add, edit, delete. It also flags which actions cannot be undone.
 
 ## Before you start
 
-> **ID number（番号 / 识别码）**: a film's identification code, usually in the filename. Search boxes call it 番号, detail and edit pages call it 识别码; they're the same thing, and one film can have several.
+> **ID number（番号 / 识别码）**: a film's identification code, usually in the filename. Search boxes call it 番号. Detail and edit pages call it 识别码. They are the same thing, and one film can have several.
 
 > **Metadata**: a film's cover, description, cast, tags and similar descriptive info.
 
@@ -45,10 +45,10 @@ Go to 媒体管理 → 影视库（Media management → Film library）:
 | Tag | Multi-value, any hit counts |
 | Series | Match by series name |
 
-The 信息（Info）column shows the ID and Chinese title (falling back to the original title), then labels for **release date, runtime, rating certificate, score**, plus a line for the tagline when present. The 标签（Tags）and 演员（Actors）columns show that record's tags and actor names directly.
+The 信息（Info）column shows the ID and Chinese title, falling back to the original title. Then come labels for **release date, runtime, rating certificate, score**, plus a line for the tagline when present. The 标签（Tags）and 演员（Actors）columns show that record's tags and actor names directly.
 
 :::tip[Two different query entries]
-Changing the 来源（Source）dropdown at the top right re-queries immediately; changes in the filter area need a click on 搜索（Search）to submit, and 重置（Reset）only clears the form without re-querying.
+Changing the 来源（Source）dropdown at the top right re-queries immediately. Changes in the filter area need a click on 搜索（Search）. 重置（Reset）only clears the form; it does not re-query.
 :::
 
 ### Series library
@@ -71,10 +71,10 @@ Go to 媒体管理 → 剧集库（Media management → Series library）:
 | Status | Ongoing / Finished |
 | Source | Data source; choosing 全部（All）means no filter |
 
-The 季 / 集（Season / Episode）column shows "N seasons" and "N episodes" on two lines. Each row offers **分享（Share）, 详情（Details）, 编辑（Edit）, 删除（Delete）** on the right. The filter's "类型" is actually the partition, and the 来源（Source）options are delivered by the app rather than hard-coded.
+The 季 / 集（Season / Episode）column shows "N seasons" and "N episodes" on two lines. Each row offers **分享（Share）, 详情（Details）, 编辑（Edit）, 删除（Delete）** on the right. The filter's "类型" is actually the partition. The 来源（Source）options come from the app, not from a fixed list.
 
 :::note[Playback isn't in the admin area]
-Series file binding, availability checks and season mapping are only visible and editable in the admin area. The public series detail page shows metadata and season/episode structure only — no file list and no player; use an external player or media server to watch.
+Series file binding, availability checks and season mapping are only visible and editable in the admin area. The public series detail page shows metadata and the season/episode structure only. It has no file list and no player; use an external player or media server to watch.
 :::
 
 ### Actor library
@@ -96,7 +96,7 @@ Go to 媒体管理 → 演员库（Media management → Actor library）:
 | Tags / Style / Features | Three independent tag dimensions, each multi-value |
 | Age | Slider buckets: All, 20, 20–30, 30–40, 40 |
 
-The 姓名（Name）column is the main one: a portrait on the left, then name and labels (gender, age, features, measurements, retired / deceased state) on the right. Other columns show agency, debut date and nationality; the last has **分享（Share）, 详情（Details）, 删除（Delete）**. As with the film library, changing 来源（Source）re-queries immediately, form filters need 搜索（Search）, and 重置（Reset）only clears the form.
+The 姓名（Name）column is the main one. A portrait sits on the left, with the name and labels on the right: gender, age, features, measurements and retired / deceased state. Other columns show agency, debut date and nationality. The last column has **分享（Share）, 详情（Details）, 删除（Delete）**. As in the film library, changing 来源（Source）re-queries immediately. Form filters need 搜索（Search）, and 重置（Reset）only clears the form.
 
 ## What recognises a film
 
@@ -109,7 +109,7 @@ One film can have several ID numbers, and the interface uses two names for them:
 | Detail drawer → 识别码 | All IDs, comma-separated if several |
 | Advanced edit → 识别码 | A multi-value box; add, remove, or write your own |
 
-IDs are pulled out of filenames and normalised by recognition rules during scanning, so different spellings of one film converge on a single record; those rules are configured in the task section. When adding a film by hand you can type the ID yourself, and subscriptions track later resources by it.
+During scanning, recognition rules pull IDs out of filenames and normalise them, so different spellings of one film end up as a single record. Those rules are configured in the task section. When you add a film by hand, you can type the ID yourself. Subscriptions use it to track later resources.
 
 ## Add a new record
 
@@ -128,7 +128,7 @@ Click 搜索影视（Search films）to open the online search dialog, type an ID
 
 3. With no results it shows the recent-search area, with the initial hint 搜索一下，试试看吧（"Try a search"）.
 
-Favourites and subscriptions are per-user marks; later states like 暂停 / 恢复 / 退订（pause / resume / unsubscribe）belong to subscription management, not this page.
+Favourites and subscriptions are per-user marks. Later states such as 暂停 / 恢复 / 退订（pause / resume / unsubscribe）belong to subscription management, not this page.
 
 ### Series: Search series
 
@@ -140,12 +140,12 @@ Favourites and subscriptions are per-user marks; later states like 暂停 / 恢�
 4. On success it says 导入成功，可在剧集详情中完善元数据与季集（"Imported; complete metadata and seasons in series details"）.
 
 :::note[Import merges first]
-If the same site ID already exists in the data source, it **merges into** the existing series rather than creating a duplicate. Importing only files it; seasons, episodes and files still need work in the detail page.
+If the same site ID already exists in the data source, it **merges into** the existing series instead of creating a duplicate. Importing only files the series. Seasons, episodes and files still need work on the detail page.
 :::
 
 ### Actors: add and search
 
-新增演员（Add actor）opens the edit page for manual entry; 搜索演员（Search actors）imports after an online lookup. To type less, the order is: import via 搜索演员（Search actors）, check name and aliases in the edit page, then use 在线搜索补充元数据（Supplement metadata online）to fill missing fields on the current actor.
+新增演员（Add actor）opens the edit page for manual entry. 搜索演员（Search actors）imports an actor after an online lookup. To type less, work in this order: import with 搜索演员（Search actors）, check the name and aliases on the edit page, then use 在线搜索补充元数据（Supplement metadata online）to fill in missing fields.
 
 ## View details and edit data
 
@@ -162,7 +162,7 @@ Click a title in the list to open the 媒体详情（Media details）drawer:
 | Cast & crew | Director and actors; actors may show "as role" |
 | Galleries | Background, thumbnail and stills carousels |
 
-High-res images are moved to the front of a gallery. Click any image for full-screen preview, use left/right arrow keys to cycle and `Esc` to close. Four buttons at the bottom: **编辑元数据（Edit metadata）, 在线搜索补充（Supplement online）, 高级编辑（Advanced edit）, 关闭（Close）**.
+High-res images are moved to the front of a gallery. Click any image for a full-screen preview, use the left and right arrow keys to move between images, and press `Esc` to close. Four buttons sit at the bottom: **编辑元数据（Edit metadata）, 在线搜索补充（Supplement online）, 高级编辑（Advanced edit）, 关闭（Close）**.
 
 编辑元数据（Edit metadata）only touches common fields; saving refreshes both the list and the drawer:
 
@@ -172,9 +172,9 @@ High-res images are moved to the front of a gallery. Click any image for full-sc
 4. Outline and description, two long-text blocks.
 5. 绑定演员（Bind actors）lets you add rows of actor name + role; the role can be empty, and rows with an empty name aren't submitted.
 
-The dialog fetches the full record before filling in, and saves the whole object, so **fields not shown in the dialog aren't cleared**.
+The dialog loads the full record before filling in, and saves the whole record. So **fields not shown in the dialog are not cleared**.
 
-When one record is missing fields, use 在线搜索补充（Supplement online）: search by ID or title → click 补充到当前影视（Supplement into this film）on a result card → the app files the candidate first, then **merges** it into the current entry, refreshing the list and drawer.
+When one record is missing fields, use 在线搜索补充（Supplement online）. Search by ID or title, then click 补充到当前影视（Supplement into this film）on a result card. The app files the candidate first, then **merges** it into the current entry and refreshes the list and drawer.
 
 :::note[Merge and supplement aren't the same]
 合并媒体（Merge media）joins two existing records by hand; 补充（Supplement）imports a candidate and merges automatically, suited to filling fields on one record.
@@ -193,7 +193,7 @@ Click 详情（Details）on a row to open the series detail page. Two buttons at
 | Episode list | `SxxExx`, title, air date, runtime, score, type, and a "playable files" column |
 | Season mapping | Local season number, data source, source entry ID, binding method, episode offset, source episode count, note |
 
-重新刮削（Re-scrape）needs a data source, source entry ID and season number (`0` to `99`); the refresh **merges into this series** and won't create a second show.
+重新刮削（Re-scrape）needs a data source, a source entry ID and a season number (`0` to `99`). The refresh **merges into this series** and does not create a second show.
 
 Both 编辑（Edit）on a row and 编辑元数据（Edit metadata）on the detail page open the series edit page, where you can maintain:
 
@@ -236,12 +236,12 @@ Images live on the 高级编辑（Advanced edit）page (添加媒体（Add media
 | Thumbnail | 16:9 | Upload, delete, reorder |
 | Stills | 16:9 | Upload, delete, reorder |
 
-Order is display order; the list and detail take the first cover by default (high-res cover takes priority). The crop button opens its own dialog and uploads the replacement right after you confirm.
+Order is display order. The list and detail page use the first cover by default, and a high-res cover takes priority. The crop button opens its own dialog and uploads the replacement as soon as you confirm.
 
 The advanced edit page also holds basic info, categories, production info (including ID and mosaic), series info, actor info, source links, extra fields, a binding list, and a 媒体绑定列表（Media binding list）— you can bind video files from the server file tree to this record or unbind them, and the list marks each as 可用 / 失效（available / broken）with a clip title.
 
 :::tip[A confirm box before saving]
-Saving in advanced edit first opens the 数据共享计划（Data sharing plan）confirm box: you can tick whether to **favourite** or **subscribe** to the film, and whether to join data sharing. Ticking adds those records; not ticking doesn't cancel existing states.
+Saving in advanced edit first opens the 数据共享计划（Data sharing plan）confirm box. There you can tick whether to **favourite** or **subscribe** to the film, and whether to join data sharing. Ticking adds those records. Not ticking does not cancel states that already exist.
 :::
 
 ## Merge, delete, and their limits
@@ -255,7 +255,7 @@ Saving in advanced edit first opens the 数据共享计划（Data sharing plan�
 | 删除剧集（Delete series） | 删除（Delete）on a row | Also removes its seasons, episodes, file bindings and season mappings |
 
 :::warning[Deleting spares the video but not the relationships]
-- Deleting a film removes only metadata and bindings, **not the video file on disk**; but metadata, favourites and subscriptions can't be recovered — back up first.
+- Deleting a film removes only metadata and bindings, **not the video file on disk**. But metadata, favourites and subscriptions cannot be recovered, so back up first.
 - Deleting a series doesn't delete video files, but seasons, episodes, file bindings and season mappings all go. Check what you ticked before bulk deleting.
 - Merging can't be undone: it migrates linked data and deletes the merged-away record. Confirm both really are the same person / film first, and back up if needed.
 :::
@@ -264,7 +264,7 @@ Saving in advanced edit first opens the 数据共享计划（Data sharing plan�
 
 > **Season mapping**: for data sources where one season is one entry (e.g. Bangumi), it points local season N at a specific entry on that site, converting episode numbers with an offset when needed.
 
-**Seasons and episodes**: 查看集（View episodes）on the season list switches the episode list below to that season; above the episode list is a row of quick buttons (全部季（All seasons）and `S1`, `S2`, …). Episodes show as `S{season}E{episode}`; click a season button to filter. 本季集数（Episodes this season）shows filed / total — if the two differ, some episodes aren't filed yet.
+**Seasons and episodes**: 查看集（View episodes）on the season list switches the episode list below to that season. Above the episode list is a row of quick buttons: 全部季（All seasons）and `S1`, `S2`, and so on. Episodes show as `S{season}E{episode}`. Click a season button to filter. 本季集数（Episodes this season）shows filed / total; if the two differ, some episodes are not filed yet.
 
 **Bind a file to one episode**, in the "playable files" column:
 
@@ -278,7 +278,7 @@ Saving in advanced edit first opens the 数据共享计划（Data sharing plan�
 The mark comes from the most recent check. Moving or renaming a file only turns it unavailable after a re-check; unbinding and re-binding both refresh the state.
 :::
 
-**Bind a season mapping**: in the 绑定季映射（Bind season mapping）form, enter the local season number, data source and source entry ID (a plain number like `400602`, or paste the entry link); choose `AUTO` (auto-discover) or `MANUAL` (hand-set) for 绑定方式（Binding method）— `MANUAL` rows aren't overwritten by auto-discovery; 集号偏移（Episode offset）follows **source episode number = local episode number + offset**; clicking 自动发现（Auto-discover）rediscovers mappings from the data source and reports how many were added / updated.
+**Bind a season mapping**: in the 绑定季映射（Bind season mapping）form, enter the local season number, the data source and the source entry ID. That ID is a plain number like `400602`, or you can paste the entry link. For 绑定方式（Binding method）, choose `AUTO` (auto-discover) or `MANUAL` (hand-set). `MANUAL` rows are not overwritten by auto-discovery. 集号偏移（Episode offset）follows **source episode number = local episode number + offset**. Clicking 自动发现（Auto-discover）rediscovers mappings from the data source and reports how many were added or updated.
 
 :::note[Auto-discover returned nothing]
 The hint 自动发现未返回任何季映射（"auto-discover returned no season mappings"）usually means one of two things: the data source doesn't support linked entries, or `tv_season_auto_discover` in task config is off.
@@ -288,9 +288,9 @@ This page only maintains **already-filed** series. The "pending series / merge /
 
 ## Actors only: aliases, works, favourites and subscriptions
 
-**Aliases** are a multi-value box, Enter to add: they record other spellings of the same actor for search and data-source comparison; leading/trailing spaces are stripped on submit and empty values aren't written; **aliases don't take part in "appeared in" matching — works are linked by name only**.
+**Aliases** are a multi-value box; press Enter to add each one. They record other spellings of the same actor for search and data-source comparison. Leading and trailing spaces are stripped on submit, and empty values are not written. **Aliases do not take part in "appeared in" matching: works are linked by name only.**
 
-**Works**: clicking 详情（Details）on a row opens the actor detail drawer, whose right side is the works area — titled 出演影视（N）（"Appeared in (N)"）, where N is the number of matched films; the paged table shows cover, title, ID, release date, score and type; each row's 详情 / 编辑（Details / Edit）jumps to that film's advanced edit page. The list filters the film library by **actor name**, so the actor name written on a film must match the actor library exactly; a different spelling means that film won't show up here.
+**Works**: clicking 详情（Details）on a row opens the actor detail drawer. Its right side is the works area, titled 出演影视（N）（"Appeared in (N)"）, where N is the number of matched films. The paged table shows cover, title, ID, release date, score and type. Each row's 详情 / 编辑（Details / Edit）jumps to that film's advanced edit page. The list filters the film library by **actor name**, so the actor name written on a film must match the actor library exactly. A different spelling means that film will not show up here.
 
 **Favourites and subscriptions**: the actor list has no "favourites only" filter; the public actor list has a 收藏库（Favourites library）mode — different screens, no contradiction. Two places create them:
 

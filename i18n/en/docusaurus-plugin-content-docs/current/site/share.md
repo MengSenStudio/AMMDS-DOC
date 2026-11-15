@@ -18,7 +18,7 @@ This page covers three things that involve other people: **sharing** (turn an en
 
 ## Share Pages
 
-A share link turns a movie, actor, series, comic, novel, or TV show into a public address with a short code. The recipient can open it without logging in. The share page is display-only: whether the entry can be imported is decided by the creator, and the import itself happens inside the recipient's own system.
+A share link turns a movie, actor, series, comic, novel, or TV show into a public address with a short code. The recipient can open it without logging in. The page only displays the entry: the creator decides whether it can be imported, and the import itself happens inside the recipient's own system.
 
 ### Link Format
 
@@ -122,7 +122,7 @@ Approval only changes the request status and sends a notification — it does no
 
 ## The Store
 
-Enter the store from the "Store" item in the top menu: browse the product list or categories, open a product, pick a spec and add it to the cart, log in, check out, then track progress, request cancellations, or returns in "My Orders".
+Enter the store from the "Store" item in the top menu → browse the product list or a category → open a product → pick a spec and add it to the cart → sign in → check out. After that, "My Orders" is where you track progress, ask to cancel, or ask for a return.
 
 ### Entries and Pages
 
@@ -211,11 +211,11 @@ On submit, checks run in order: empty email or missing `@` shows "Please enter a
 
 Redirect-based payment methods leave the site for the payment page and return to checkout with `payReturn=1`; QR-code payments open a "Scan to Pay" window — click "I have completed payment" to continue confirming the order. On success the page jumps to the order result page; if an order ID is returned, it goes directly to the order detail.
 
-Checkout requests carry a duplicate-protection identifier, so clicking "Place Order" repeatedly never creates two orders. When "Order is being confirmed, please do not submit again" appears, do not keep retrying — check the result in the order list shortly after.
+Checkout marks each attempt, so clicking "Place Order" repeatedly never creates two orders. When "Order is being confirmed, please do not submit again" appears, do not keep retrying — check the result in the order list shortly after.
 
 ### Order Result
 
-`/home/store/order/{token}` is the receipt page after placing an order. The address uses a random token, not a guessable order ID; while the page is open, `no-referrer` is set temporarily so the token cannot leak via referrer.
+`/home/store/order/{token}` is the receipt page you land on after placing an order. Its address uses a random code rather than a guessable order number, and the page is set up so that code can't leak to other sites.
 
 | Area | Content |
 | --- | --- |
@@ -267,7 +267,7 @@ Product amounts, shipping, tax, discounts, and payment channels are all returned
 
 ## Personal Pages
 
-The site has two kinds of "person" pages: the **public profile** anyone can visit, and the **personal center** you use after logging in. The former shows only the fields the user chose to make public; the latter decides those fields, the avatar, the banner, and the whole page theme.
+The site has two kinds of "person" page: the **public profile** anyone can visit, and the **personal center** you use after logging in. The public profile shows only the fields the user chose to make public. The personal center is where those fields, the avatar, the banner and the whole page theme are set.
 
 ### Login and Account Entries
 

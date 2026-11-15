@@ -43,7 +43,7 @@ You can also add one by hand: click **New task** and switch between the two mode
 
 ### Watch progress
 
-Open **Toolbox → Downloader → Task Management**. The list refreshes every 5 seconds (polling pauses when the tab isn't visible).
+Open **Toolbox → Downloader → Task Management**. The list refreshes every 5 seconds, and polling pauses when the tab is not visible.
 
 | Column | Meaning |
 | --- | --- |
@@ -70,7 +70,7 @@ In the delete dialog the confirm button is **delete files** and the cancel butto
 
 ### After the download
 
-The downloader only puts files on disk — it does **not** file them into your library. To make AMMDS notice the new files, run a scan task (in the Task Management section) or drop them into a directory with monitoring enabled.
+The downloader only puts files on disk. It does **not** file them into your library. To make AMMDS notice the new files, run a scan task (in the Task Management section) or drop them into a directory with monitoring enabled.
 
 ## Settings
 
@@ -87,8 +87,8 @@ When adding a task by hand you can fill these three. All are optional:
 Downloader tasks and cross-seeding tasks are two separate records — don't read them as one:
 
 - **Downloader tasks** show download and seeding progress.
-- **Cross-seeding** is done by **Toolbox → PT Cross-seeding** through other sites, with its own plan, site config and records. The cross-seeding plan can pick either downloader, which is a different setting from the push target on the search pages.
-- After downloading, the file keeps seeding from the downloader while cross-seeding creates new torrent tasks on other sites pointing at the same file. Before deleting files, make sure both kinds of task have stopped.
+- **Cross-seeding** is done by **Toolbox → PT Cross-seeding** through other sites. It has its own plan, site config and records. The cross-seeding plan can pick either downloader, which is a different setting from the push target on the search pages.
+- After downloading, the file keeps seeding from the downloader. At the same time, cross-seeding creates new torrent tasks on other sites that point at the same file. Before deleting files, make sure both kinds of task have stopped.
 
 ## If something goes wrong
 

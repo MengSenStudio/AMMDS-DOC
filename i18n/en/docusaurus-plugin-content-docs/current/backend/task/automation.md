@@ -6,7 +6,7 @@ sidebar_position: 3
 
 # Scheduled runs, task history and retries
 
-Tired of clicking 立即扫描（Scan now）every time? This page covers letting tasks run on a schedule, where the global master switch lives, how to write a timetable, where to read the records, and how to retry and clean up logs afterwards.
+Tired of clicking 立即扫描（Scan now）every time? This page shows how to let tasks run on a schedule. It also covers where the global master switch lives, how to write a timetable, where to read the records afterwards, and how to retry and clean up logs.
 
 ## Before you start
 
@@ -22,7 +22,7 @@ Tired of clicking 立即扫描（Scan now）every time? This page covers letting
 
 > **Scheduled job**: one chore the app does on its own at a set time, like syncing play history, fetching charts or clearing temp files.
 
-> **Scheduler**: the layer inside the app that wakes the right job when its time comes; you don't start each one by hand.
+> **Scheduler**: the part of the app that starts each job when its time comes. You do not start them by hand.
 
 > **Environment variable**: a switch value set in the system before the app starts. A normal install never needs it, and changing it usually needs a restart.
 
@@ -34,7 +34,7 @@ Tired of clicking 立即扫描（Scan now）every time? This page covers letting
 
 ### Open the Scheduled Tasks page
 
-Go to 系统管理 → 计划任务（System admin → Scheduled tasks）. The top shows the master switch state, how many are running, an 自动刷新（Auto refresh）switch and a 刷新（Refresh）button; below is the job table.
+Go to 系统管理 → 计划任务（System admin → Scheduled tasks）. The top shows the master switch state, how many jobs are running, an 自动刷新（Auto refresh）switch and a 刷新（Refresh）button. The job table is below.
 
 | Field | Meaning |
 | --- | --- |
@@ -45,11 +45,11 @@ Go to 系统管理 → 计划任务（System admin → Scheduled tasks）. The t
 | 操作（Action） | 执行（Run）button; greyed out while running or when the master switch is off |
 
 :::note[These two fields only record manual runs]
-运行状态（Run state）and 上次执行（Last run）only cover executions **triggered from this page**. Automatically scheduled runs don't write back to them; to see how those went, use 系统管理 → 运行日志（System admin → Run logs）.
+运行状态（Run state）and 上次执行（Last run）only cover executions **triggered from this page**. Automatically scheduled runs do not write back to them. To see how those went, use 系统管理 → 运行日志（System admin → Run logs）.
 :::
 
 :::note[When the period text looks odd]
-The page only translates common patterns into words — "daily at a set time", "every N minutes", "every N hours", "every N days at a set time". A Cron it can't recognise is shown as-is on purpose, so nothing is misread by guessing.
+The page only translates common patterns into words: "daily at a set time", "every N minutes", "every N hours", "every N days at a set time". A Cron it cannot recognise is shown as-is on purpose, so nothing is misread by guessing.
 :::
 
 ### The master switch: off stops a whole batch of plans
@@ -67,10 +67,10 @@ The global master switch is controlled by the environment variable `AMMDS_SCHEDU
 
 Clicking 执行（Run）on a row submits a single run and doesn't change the original schedule:
 
-1. The backend puts this run in its own queue and returns immediately, without waiting for it to finish.
+1. The app queues this run and returns immediately, without waiting for it to finish.
 2. If that job already has a run in progress, clicking again is refused with 任务正在执行中（"task is running"）.
-3. The page marks the row as running at once and polls every 3 seconds; polling stops automatically once everything finishes.
-4. When done, 上次执行（Last run）updates and the result summary is written under the run state; on failure the summary is the error class and message, truncated if very long.
+3. The page marks the row as running at once and polls every 3 seconds. Polling stops automatically once everything finishes.
+4. When done, 上次执行（Last run）updates and the result summary is written under the run state. On failure, the summary is the error class and message, truncated if very long.
 
 The 自动刷新（Auto refresh）switch controls whether to poll while jobs are running; with it off you need to click 刷新（Refresh）to see the latest state.
 
@@ -103,7 +103,7 @@ The list is discovered automatically at startup, with no manual upkeep. Common g
 | Maintenance | Clear scan leftovers, fix chapter numbering, clear file-browser temp files, perceptual hash calculation, disk capacity check, storage stats, licence check, MeiliSearch auto-indexing |
 | Others | Series library sync, studio rule collection, official store sync, sync local resources to S3 |
 
-The actual list on the page is authoritative. Any new built-in job appears automatically after a restart, with no page changes.
+The actual list on the page is the authoritative one. Any new built-in job appears automatically after a restart, with no page changes.
 
 ### Don't confuse the two mechanisms
 
@@ -116,10 +116,10 @@ The Scheduled Tasks page and the Cron in task config are separate things:
 | Auto-scrape interval | Task config → Scrape rules | No, self-schedules by interval and ignores the master switch |
 | IYUU auto-seeding | Toolbox → PT seeding → Seeding plan | No, registered separately by the scheduler |
 
-A scan task with folder watch on stops using Cron; with watch off and Cron filled in, the task is registered with the scheduler at startup or after a config change. Task-level Cron and IYUU auto-seeding obey the master switch; built-in jobs don't.
+A scan task with folder watch on stops using Cron. With watch off and Cron filled in, the task is registered with the scheduler at startup or after a config change. Task-level Cron and IYUU auto-seeding obey the master switch; built-in jobs do not.
 
 :::warning[Don't give one task two triggers]
-Filling in both Cron and folder watch on the same scan task is pointless — only one trigger is kept when saved. Use folder watch for "handle new files immediately" and Cron for "a full scan at fixed times"; see [Scanning: let AMMDS find your files](./scan.md).
+Filling in both Cron and folder watch on the same scan task is pointless; only one trigger is kept when saved. Use folder watch for "handle new files immediately" and Cron for "a full scan at fixed times". See [Scanning: let AMMDS find your files](./scan.md).
 :::
 
 ## Where to read the records afterwards
@@ -134,7 +134,7 @@ Filling in both Cron and folder watch on the same scan task is pointless — onl
 
 ### Scan log
 
-Click 查询（Query）to refresh by the conditions, 重置（Reset）to restore defaults. Entering from a task card's 记录（Records）button automatically filters by that task.
+Click 查询（Query）to refresh by the conditions, or 重置（Reset）to restore defaults. Entering from a task card's 记录（Records）button automatically filters by that task.
 
 | Filter | Options |
 | --- | --- |
@@ -155,7 +155,7 @@ Click 查询（Query）to refresh by the conditions, 重置（Reset）to restore
 | Updated media count | Existing records re-bound to this scan |
 | Action | 取消（Cancel）; only while "scanning" and the run type isn't real-time watch or initialise |
 
-At the bottom you can page, change rows per page, adjust table density and show/hide columns. The top 清理日志（Clear logs）wipes every scan record and **can't be undone**.
+At the bottom you can page, change rows per page, adjust table density and show or hide columns. At the top, 清理日志（Clear logs）wipes every scan record and **cannot be undone**.
 
 :::note[No per-file detail in the scan log]
 The scan log only records batch-level info. For one file's ID, scrape state and steps, go to 任务管理 → 刮削入库（Task management → Scrape & file）; the per-media step timeline is in 查看步骤（View steps）.
@@ -189,8 +189,8 @@ File upload, download, copy, move and compression, backup import/export, RSS upd
 - Filter by keyword, task type and state.
 - The list shows type, title, state, progress, message, start time and duration.
 - 详情（Details）opens a drawer with state, progress, completed / total, message, error, start / end time and a line-by-line log, with `ERROR` and `WARN` highlighted.
-- 取消（Cancel）appears only for running tasks the backend marks as cancellable.
-- Running tasks can't be deleted; finished ones can be deleted one by one or in bulk with 清理（Clear）.
+- 取消（Cancel）appears only for running tasks that the app marks as cancellable.
+- Running tasks cannot be deleted; finished ones can be deleted one by one or in bulk with 清理（Clear）.
 - With 自动刷新（Auto refresh）on, the list refreshes every 5 seconds.
 
 ### State reference
@@ -201,7 +201,7 @@ File upload, download, copy, move and compression, backup import/export, RSS upd
 | Scrape task | Scraping, completed, waiting, cancelled, error, deleted |
 | System task | Running, completed, failed, cancelled |
 
-等待（Waiting）means the task exists but hasn't had a turn yet; 异常（Error）means an unhandled error came up mid-run and needs the log and steps together to pin down.
+等待（Waiting）means the task exists but has not had a turn yet. 异常（Error）means an unhandled error came up mid-run, and you need the log and steps together to pin it down.
 
 ## How to retry after a failure
 

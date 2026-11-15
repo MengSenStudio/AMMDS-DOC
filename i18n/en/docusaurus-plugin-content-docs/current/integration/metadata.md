@@ -6,11 +6,11 @@ sidebar_position: 2
 
 # Where Film Data Comes From
 
-Covers, descriptions, cast lists and tags are not produced by AMMDS; they are fetched from external data sites. This page puts every data source side by side: what each one gives you, what you need, how to switch it on, and which result wins when several are enabled.
+Covers, descriptions, cast lists and tags are not produced by AMMDS; they are fetched from outside data sites. This page puts every data source side by side: what each one gives you, what you need, how to switch it on, and which result wins when several are on.
 
-> **Metadata source**: an external site that supplies film data. AMMDS asks it using the ID number in the filename and gets back the cover, description, cast and so on.
+> **Metadata source**: an outside site that supplies film data. AMMDS asks it using the ID number in the filename and gets back the cover, description, cast and so on.
 
-> **Scraping**: the process where AMMDS looks a film up on a data site and fills the result into its own library.
+> **Scraping**: AMMDS looking a film up on a data site and copying the result into its own library.
 
 > **ID number**: the film's identification code, usually part of the filename, for example `SSIS-001`. AMMDS recognises films mainly by this.
 
@@ -37,19 +37,19 @@ Ten sources does not mean ten must be on. Pick one you can actually reach, get i
 
 Whatever you configure, the flow is the same — see [Connect External Services in Three Steps](./overview.md) for details:
 
-1. Turn on **Enabled**, and turn on the sub-switches you need (film search, show search, etc.).
+1. Turn on **Enabled**, and turn on the smaller switches you need (film search, show search, etc.).
 2. Fill in the address and keys, then click **Save**.
-3. Click the **connection test** to confirm the address is reachable, then the **search test** to confirm data really comes back.
+3. Click the **connection test** to confirm the address answers, then the **search test** to confirm data really comes back.
 
 :::warning[Two switches, both of them]
-Most sources have sub-switches such as film search, show search or metadata search. The master switch alone will not make it search, and will not collect rankings.
+Most sources have smaller switches such as film search, show search or metadata search. The master switch on its own will not make it search, and will not collect rankings.
 :::
 
 ---
 
 ## MetaTube
 
-MetaTube aggregates many film and actor sites, so one configuration covers a lot of ground, and it can translate titles and descriptions into Chinese along the way. AMMDS can use the built-in local process or connect to a remote service you run yourself.
+MetaTube gathers many film and actor sites behind one address, so one setup covers a lot of ground, and it can translate titles and descriptions into Chinese as it goes. AMMDS can use the copy built into the program, or connect to a MetaTube service you run yourself.
 
 | Item | Detail |
 | --- | --- |
@@ -124,7 +124,7 @@ Search has three tabs: TMDB films (click a result for details and crew, then "Im
 
 ## TheTVDB
 
-TheTVDB is mainly about season and episode structure, though the same interface handles films. The v4 interface requires a key login, so the key is mandatory.
+TheTVDB is mainly about season and episode structure, though the same page also handles films. Its current interface only answers to a key, so the key is mandatory.
 
 | Item | Detail |
 | --- | --- |
@@ -144,10 +144,10 @@ TheTVDB is mainly about season and episode structure, though the same interface 
 | Show search | Off by default; controls show search | Off means shows are never found (films have no separate switch) |
 | Request interval | Default `1000` ms, shared by all requests to TheTVDB in this process | Too small triggers rate limiting |
 
-Search takes a type (show or film), keyword, first-air year and result count (default 10, server cap 50) then "Search"; "View details" loads extended data, "Import" files it. Leave the season number empty to import every season.
+To search, pick a type (show or film), type a keyword, set the first-air year and choose how many results you want (default 10, server cap 50), then click "Search". "View details" loads the extended data and "Import" files it. Leave the season number empty to import every season.
 
 :::note[Reachability and key check are separate]
-"Test connection" only means the network reaches TheTVDB; an invalid key still fails to log in. Both must pass.
+"Test connection" only proves the network can reach TheTVDB; an invalid key still fails to log in. Both must pass.
 :::
 
 ---
@@ -161,7 +161,7 @@ Bangumi (bgm.tv) is an anime database, strongest on episodes, characters, voice 
 | Where | Integrations → Metadata → Bangumi |
 | What it gives | Entry title, description, episodes, characters and voice actors, staff, related entries |
 | What you need | No token for searching; account features need "Get authorisation" |
-| Worth knowing | App credentials are built in, so client ID, secret, callback and User-Agent are not shown |
+| Worth knowing | The app keys are built in, so you never see a client ID, secret, callback address or User-Agent |
 
 ### Settings
 
@@ -180,14 +180,14 @@ Bangumi (bgm.tv) is an anime database, strongest on episodes, characters, voice 
 You can search by keyword or use "Query by ID" with a Bangumi entry ID. Pick a season number at the bottom of the details (`0` for specials) and click "Import to show library"; "Mapping preview" shows the normalised result first.
 
 :::warning[Changing account only overwrites]
-There is no revoke or clear endpoint. To switch accounts, click "Get authorisation" again and the new token overwrites the old one.
+There is no revoke or clear button. To switch accounts, click "Get authorisation" again and the new token overwrites the old one.
 :::
 
 ---
 
 ## ThePornDB / StashBox
 
-ThePornDB supplies film and actor data. Besides the official API it can use a Stash-Box instance you host or a public one; both are managed on the same page.
+ThePornDB supplies film and actor data. Besides its official service it can use a Stash-Box server — one you host or a public one; both are set up on the same page.
 
 | Item | Detail |
 | --- | --- |
@@ -202,7 +202,7 @@ ThePornDB supplies film and actor data. Besides the official API it can use a St
 | Enabled | Turn on | Off means no searching |
 | Service address | Default `https://api.theporndb.net` | Wrong means no connection |
 | Key | The API Token from your ThePornDB user settings | Empty means "Get user info" fails |
-| Perceptual hashing | Off by default; on computes image hashes for similarity matching and needs the VideoHashes program | Without the program the feature is unavailable |
+| Perceptual hashing (matching images by what they look like) | Off by default; on needs the VideoHashes program | Without the program the feature is unavailable |
 | Fuzzy matching | Off by default; on allows loose title matching | Off matches strictly |
 | Ranking collection | Off by default; on collects the "recently updated" ranking | Only affects rankings, not search |
 
@@ -276,7 +276,7 @@ FANZA (DMM) provides film search and rankings. No account, no key.
 | --- | --- |
 | Where | Integrations → Metadata → FANZA DMM |
 | What it gives | Keyword / ID search, date search, aggregated online search, rankings (today's new releases and the next 3 days' coming soon) |
-| What you need | Nothing. The endpoint is fixed by the backend (default `https://api.video.dmm.co.jp/graphql`) and cannot be changed on the page |
+| What you need | Nothing. The address is fixed inside AMMDS (default `https://api.video.dmm.co.jp/graphql`) and cannot be changed on the page |
 
 ### Settings
 
@@ -296,7 +296,7 @@ Rankings run once per calendar day: a day already collected is not requested aga
 
 ## Madou
 
-Madou pulls films and actors page by page from its official API into the local library. There is no keyword search, only bulk "sync".
+Madou copies films and actors, page by page, from its own service into your library. There is no keyword search, only a bulk "sync".
 
 :::warning[Service notice]
 The top of the page shows a notice that the data source stopped serving from 3 April 2026. The configuration and sync buttons remain, but the API may no longer return data — decide for yourself whether to keep it enabled.
@@ -337,11 +337,11 @@ M-Team's DMM data ability lives on the "Site resources → M-Team" page rather t
 | Service address | Default `https://api.m-team.io/api` | Wrong means no connection |
 | Passkey | Used to build download links | Missing: search works, downloads fail |
 | Access token | Created under the site console's lab; shown only once | Empty means nothing is found |
-| Temporary authorisation code | Sent as the `Authorization` header | Only if needed |
+| Temporary authorisation code | An extra code some site features ask for | Only if needed |
 | Account protection notice | Off by default; periodically checks login state and notifies you | The site bans accounts that stay logged out too long |
 | Metadata search | Off by default; only on does the DMM interface join search | Off means the test replies "please enable metadata search in the M-Team integration config" |
 
-The search test offers four types: DMM data (ID or title keyword, importable), actress / label, collection, keyword. The result table shows cover, ID, title, ID number, info and actions, plus the hit count and elapsed time; clicking a row opens a details drawer.
+The search test offers four types: DMM data (ID or title keyword, importable), actress / label, collection, keyword. The result table shows cover, ID, title, ID number, info and the actions you can take, plus the hit count and how long the search took. Clicking a row opens the full details.
 
 :::tip[When the import button appears]
 The inline "Import" only shows when the type is DMM data and the row has an ID number. For other types, open the details and import by ID number from the torrent list.

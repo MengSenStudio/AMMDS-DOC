@@ -6,17 +6,17 @@ sidebar_position: 2
 
 # Install with Docker
 
-This is the most common install: one container runs the web server and the backend, serving pages and API from a single port. Here are two commands you can copy, plus how to handle directories and permissions.
+This is the most common install. One container runs the web server and the backend, so pages and API share a single port. Below are two commands you can copy, plus what to do about folders and permissions.
 
-The container runs the same GraalVM Native Image binary that ships in the release package — so there is no Java install inside the container, and no JAR / WAR file to manage.
+The container runs the same GraalVM Native Image binary as the release package. So there is no Java install inside it, and no JAR or WAR file to manage.
 
 Before you start: Docker is installed, and you know which folder your films live in. If you haven't chosen a method yet, read [Choose an install method](./overview.md) first.
 
-> **Image**: the packaged software file, like an installer disc, written as `qyg2297248353/ammds:latest` where the part after the colon is the version tag.
+> **Image**: the packaged software file, like an installer disc. It looks like `qyg2297248353/ammds:latest`; the part after the colon is the version tag.
 
-> **Container**: the running instance created from an image.
+> **Container**: the running copy made from an image.
 
-> **Mount**: connecting a real directory on the host to a path inside the container, written as `host:container`.
+> **Mount**: linking a real folder on your machine to a path inside the container, written as `host:container`.
 
 ## Which image to use
 
@@ -50,7 +50,7 @@ Then browse to `http://host:8080`. If 8080 is already taken, change only the hos
 
 ## With a Compose file (recommended long term)
 
-Save this as `docker-compose.yml` in the directory where you want your data kept.
+Save this as `docker-compose.yml` in the folder where you want your data kept.
 
 ```yaml title="docker-compose.yml"
 services:
@@ -108,9 +108,9 @@ The web server only forwards TCP. If you don't need phones or clients to find th
 
 ## Permissions: read this if you see "write failed"
 
-The container runs as the highest-privilege user by default. Set `PUID` and `PGID` to non-zero and the startup script switches to that identity, creating files with the `UMASK` you set (default `022`).
+By default the container runs as the highest-privilege user. Set `PUID` and `PGID` to non-zero values, and the startup script switches to that user. New files then get the `UMASK` you set (default `022`).
 
-If a mounted host directory gives "write failed" or "permission denied", set `PUID` / `PGID` to the user that owns that directory on the host.
+If a mounted host folder gives "write failed" or "permission denied", set `PUID` / `PGID` to the user that owns that folder on the host.
 
 ## How to tell it started
 
@@ -118,7 +118,7 @@ If a mounted host directory gives "write failed" or "permission denied", set `PU
 docker logs -f AMMDS
 ```
 
-When the log shows the service has started, both the web server and the backend are ready. If the page says the service is still starting, the web server is up but the backend is still initialising — wait a moment and refresh.
+When the log says the service has started, both the web server and the backend are ready. If the page says the service is still starting, the web server is up but the backend is still getting ready. Wait a moment and refresh.
 
 :::tip[The first start takes longer]
 The first start downloads FFmpeg and other dependencies, so how long it takes depends on your network. Confirm they're ready item by item in **System check** in the avatar menu.
@@ -152,12 +152,12 @@ Data lives in the mounted directories, so recreating the container doesn't lose 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
 | Container exits immediately | Architecture mismatch, or no write permission on a directory | `docker logs AMMDS` to see the error; on ARM confirm you pulled the arm64 image |
-| Page returns 502 or says the service is starting | The backend is still initialising | Wait and read the log; check for a port clash or damaged database |
+| Page returns 502 or says the service is starting | The backend is still starting up | Wait and read the log; check for a port clash or damaged database |
 | Can't write to the media directory | Container user doesn't own the host directory | Adjust `PUID` / `PGID`, or fix directory permissions |
 | Clients can't find the service | Only the TCP port was mapped | Add the two UDP mappings, or type the address manually |
 
 - **None of those fit**: read `docker logs AMMDS` first, then look up your symptom in [Common questions](../faq.md).
-- **Want to confirm a setting took effect**: the listening address and version are on the System info card of the dashboard; plugin reachability is under **System check** in the avatar menu.
+- **Want to confirm a setting took effect**: the listening address and version are on the System info card of the dashboard. Plugin reachability is under **System check** in the avatar menu.
 
 ## Next
 

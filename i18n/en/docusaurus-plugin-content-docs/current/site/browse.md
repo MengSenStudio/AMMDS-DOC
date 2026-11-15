@@ -55,7 +55,7 @@ The list is open to anyone; **detail pages need sign-in** — a visitor is sent 
 ### On the card
 
 - **Cover**: the HD cover if there is one; "image failed to load" otherwise.
-- **Overlay tags**: release date, rating (out of 10), and a backend "playable" marker, each shown only when present.
+- **Overlay tags**: release date, rating (out of 10), and a "playable" marker set in the admin area, each shown only when present.
 - **Title**: controlled by Chinese-first. The film list has no fallback for a missing Chinese title, so the title can be blank.
 - **ID number**: a small purple tag; there may be several.
 - **Cast**: cyan tags, with an icon that switches on whether the role text contains "male / female", and a person-shaped question mark when it can't tell.
@@ -149,7 +149,7 @@ The actor library links profiles to the works they appear in.
 - **Poster**: portrait; "image failed to load" when missing or broken.
 - **Overlay tags**: debut date, height (cm), weight (kg).
 - **Name**: controlled by Chinese-first.
-- **Basic tags**: gender, age, nationality, retired, deceased, cup size and other measurements, shown only when present. The list only distinguishes `female` ("female") from everything else ("male").
+- **Basic tags**: gender, age, nationality, retired, deceased, cup size and other measurements, shown only when present. The list only tells `female` ("female") apart from everything else ("male").
 
 ### Detail page
 
@@ -196,7 +196,7 @@ Cards carry the cover, category (non-complete items with a season above 0 show "
 
 ### Detail page
 
-The cover sits on the left; on the right is a row of tags (category, Complete / Season N, age rating, and a page count that always shows "N pages", treating missing as 0), then a "label - value" table (author, series, publisher, printer, publication date, language, format, colour, reading direction, age rating, community rating, notes, link — empties take no row), then tags, characters, teams, locations and the description, and finally the rating.
+The cover sits on the left. On the right you get a row of tags (category, Complete / Season N, age rating, and a page count that always shows "N pages", treating a missing value as 0). Below that comes a "label - value" table (author, series, publisher, printer, publication date, language, format, colour, reading direction, age rating, community rating, notes, link — empty rows are hidden). Then tags, characters, teams, locations and the description, and finally the rating.
 
 Four buttons down the right side:
 
@@ -249,7 +249,7 @@ Novels also work in three steps: list → detail with table of contents → read
 
 ### List
 
-16 per page. Cards carry the cover, a blue type tag at the top-left, the title (Chinese-first prefers the Chinese name), the author ("anonymous" when empty), and a line like "12 chapters · ongoing" (complete / ongoing / draft / to be continued / in progress).
+16 per page. Each card carries the cover, a blue type tag at the top-left, the title (Chinese-first prefers the Chinese name) and the author ("anonymous" when empty). Under them comes a line like "12 chapters · ongoing" (complete / ongoing / draft / to be continued / in progress).
 
 ### Detail page
 

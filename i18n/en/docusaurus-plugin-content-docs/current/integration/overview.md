@@ -6,17 +6,17 @@ sidebar_position: 1
 
 # Connect External Services in Three Steps
 
-AMMDS does not produce film data itself and does not download files for you. To get covers filled in automatically, resources found, or messages pushed to your phone, you connect external services one by one under **Integrations**.
+AMMDS doesn't make film data itself, and it doesn't download files itself. It uses other services for that. To get covers filled in, resources found, or messages sent to your phone, you connect those services one by one under **Integrations**.
 
-Every service follows the same three steps: **enable → fill in → test**. For the details of each one, see the other pages in this section.
+Every service works the same way: **turn it on → fill in its details → test it**. The other pages in this section go through each one.
 
 ## First, what Integrations means
 
-> **Integration**: a place in AMMDS where external services are managed. You enter the address and account details, and AMMDS contacts that service as configured.
+> **Integration**: a page in AMMDS that holds the details of one outside service. You type in its address and account details, and from then on AMMDS talks to it for you.
 
-> **External service**: something that is not part of AMMDS — another website or another program on another machine, such as a data site, a downloader or a player. You tell AMMDS where it is and how to sign in, and the two are connected.
+> **External service**: anything outside AMMDS — a website, or a program on another machine, such as a data site, a downloader or a player. You tell AMMDS where it is and how to sign in, and the two are linked.
 
-> **Setting**: a box you fill in or a switch you turn on. Every one is explained in a table on its own page.
+> **Setting**: a box you type in, or a switch you turn on. Each service page has a table explaining its own settings.
 
 ## Six groups, one job each
 
@@ -52,14 +52,14 @@ Don't switch everything on at once. Get one metadata source working first, then 
 
 ## Step by step
 
-1. **Open** Integrations, expand a group on the left, and click the item you want.
-2. **Turn on "Enabled"**. Filling in details without this switch does nothing.
-3. **Fill in the details**: service address, key or token, username and password. Click **Save** in the top-right corner; nothing is written until you see the success message.
-4. **Turn on the sub-switches**: many items have extra switches such as film search, show search, ranking collection or metadata search. Turn on the ones you need and save again.
-5. **Click the connection test** to confirm the address is reachable, then run the search test to confirm data actually comes back.
+1. **Open** Integrations → unfold a group on the left → click the service you want.
+2. **Turn "Enabled" on.** Details typed in while this switch is off do nothing.
+3. **Fill in the details** → service address, key or token, username and password → click **Save** in the top-right corner. Nothing is stored until the success message appears.
+4. **Turn on the extra switches.** Many services have smaller switches such as film search, show search, ranking collection or metadata search. Turn on the ones you need and save again.
+5. **Test it.** Click the connection test to confirm the address answers, then run the search test to confirm data really comes back.
 
 :::warning["Reachable" is not the same as "working"]
-Most connection tests pass as soon as the remote server answers anything at all — even "no permission". So if the test passes but the search is empty, stop checking the network and check the key, the quota, the sub-switches and the keyword instead.
+Most connection tests pass as soon as the other server answers at all — even with "no permission". So if the test passes but the search comes back empty, stop checking the network. Look at the key, the quota, the extra switches and the keyword instead.
 :::
 
 ## Settings explained
@@ -70,7 +70,7 @@ Every configuration page is built from the same kinds of controls:
 | --- | --- | --- |
 | Enabled | Turn the switch on | Nothing else takes effect until this is on |
 | Service address | The service's web address, including `http://` or `https://` | Empty or wrong means the connection test fails; using `127.0.0.1` inside a container points at the container itself |
-| Key / token / API key | A string of characters the site gives you, like a key — anyone holding it can act as you | Empty or wrong usually shows up as "connects but returns nothing" or a 401 / 403 |
+| Key / token / API key | A long password the other service gives you; anyone holding it can act as you | Empty or wrong usually shows up as "connects but returns nothing", or a 401 / 403 refusal |
 | Username / password | Login details for a downloader or media server | Wrong details show up as "connection test passes, fetching info fails" |
 | Sub-switches (film search, show search, ranking collection, metadata search) | Turn on as needed | Off means the plugin skips that job, e.g. shows are never found |
 | Request interval | Minimum milliseconds between two requests | Too small triggers rate limiting: frequent timeouts or 429 |

@@ -6,13 +6,13 @@ sidebar_position: 1
 
 # Toolbox: batch-processing files
 
-The toolbox is a shelf of small tools for batch jobs. They're grouped below by purpose, each with one line on what it does — pick by the job in front of you.
+The toolbox is a shelf of small tools for batch jobs. They are grouped below by purpose, and each has one line on what it does. Pick by the job in front of you.
 
 ## First, the words
 
 > **Async task**: you click, it's submitted, and the work runs in the background. Close the page and come back later to see the result in the task list.
 
-> **Output**: the file a tool produces (new video, subtitle, image). It's written to disk only and is **not filed into your library** — run a scan task, or put it into a directory with monitoring enabled.
+> **Output**: the file a tool produces (new video, subtitle, image). It is written to disk only and is **not filed into your library**. Run a scan task, or put it into a directory with monitoring enabled.
 
 ## 1. Downloading and cross-seeding
 
@@ -29,7 +29,7 @@ The toolbox is a shelf of small tools for batch jobs. They're grouped below by p
 | Transcode | Re-encode video to change format or codec, or shrink the size | Video processing program available | A new video file |
 | Convert | Change only the wrapper (MKV to MP4, say) and copy the content as-is — fast and lossless | Video processing program available | A new video file |
 
-> **Stream copy**: moving the audio and video into a new container untouched, without re-encoding. That's why it's much faster than transcoding and loses no quality — but it only works when the target format supports it.
+> **Stream copy**: moving the audio and video into a new container untouched, without re-encoding. That is why it is much faster than transcoding and loses no quality. It only works when the target format supports it.
 
 How to choose: if only the container is wrong and the target format appears in the detected list, use **Convert**. If you need a different codec, a smaller file, or the target isn't in the list, use **Transcode**.
 
@@ -57,7 +57,7 @@ How to choose: if only the container is wrong and the target format appears in t
 
 - **Choosing files**: always through the server file tree; a folder loads when you expand it, and unsupported file types are greyed out.
 - **No waiting**: tasks run async; anything over the concurrency limit queues up.
-- **Task list**: every tool offers details and cancel; failed or cancelled tasks can be retried; deleting often deletes the output too (your original file is never touched).
+- **Task list**: every tool offers details and cancel, and failed or cancelled tasks can be retried. Deleting often deletes the output too; your original file is never touched.
 - **Auto refresh**: lists refresh on a timer and pause when the tab isn't visible.
 - **No overwriting**: if the target file already exists, or the target path is identical to the source, the task is refused. To keep the original, choose "same folder with suffix" or "single output folder".
 
@@ -86,7 +86,7 @@ How to choose: if only the container is wrong and the target format appears in t
 | Bilingual | On, and the recognised text is translated and shown on two lines | Single-language subtitles only |
 | Target language | Required once bilingual is on | You can't submit the translation task |
 
-A single video can be up to 12 hours long; one recognition request covers 60 minutes and the rest is split automatically. Quality depends on how clear the audio is — several people talking or loud noise means more mistakes.
+A single video can be up to 12 hours long. One recognition request covers 60 minutes, and the rest is split automatically. Quality depends on how clear the audio is; several people talking or loud noise means more mistakes.
 
 ### PT cross-seeding
 
@@ -99,7 +99,7 @@ A single video can be up to 12 hours long; one recognition request covers 60 min
 
 > **Cron**: one line describing when to run, such as "every day at 04:45" or "every 5 minutes". Leave it empty and nothing runs on a schedule.
 
-Each site card has an enable switch and buttons for the credentials that site asks for (user ID, personal key, login cookie and so on). Buttons for filled-in values are highlighted, and the expression is checked before saving. The scheduler picks the plan up afterwards; it isn't listed on the Scheduled Jobs page.
+Each site card has an enable switch and buttons for the credentials that site asks for (user ID, personal key, login cookie and so on). Buttons for filled-in values are highlighted, and the expression is checked before saving. The scheduler picks the plan up afterwards; it is not listed on the Scheduled Jobs page.
 
 ### File browser
 

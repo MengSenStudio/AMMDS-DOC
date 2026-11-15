@@ -6,7 +6,7 @@ sidebar_position: 2
 
 # Backup and restore
 
-This page covers two different jobs: **moving your data** (export the entries you've organised, restore them elsewhere) and **keeping a copy of your configuration off-site**. It only handles text and images — not your system settings or plugin keys.
+This page covers two different jobs. One is **moving your data**: export the entries you have organised, then restore them elsewhere. The other is **keeping a copy of your configuration off-site**. It only handles text and images, not your system settings or plugin keys.
 
 > **Metadata**: the information describing an entry — title, actors, summary, cover, chapters. That's what goes into a backup package; the video files themselves don't.
 
@@ -21,10 +21,10 @@ Open **System Management → Backup and Restore → Export**. Four data cards, e
 | Comics | Album data, chapters, chapter page records | Cover, back cover and every chapter page image |
 | Novels | Novel data and chapter text | Cover and back cover |
 
-Exporting runs in the background, so you can leave the page and download later from **Export records**, which show type, filename, state (exporting / done / failed), size and creation time, and let you download or delete. While a type is exporting its button stays in a loading state so you can't start a second one.
+Exporting runs in the background, so you can leave the page and download later from **Export records**. That list shows type, filename, state (exporting / done / failed), size and creation time, and lets you download or delete. While a type is exporting, its button stays in a loading state, so you cannot start a second one.
 
 :::tip[Only local images are collected]
-Only images stored in the local data directory, with the file actually present, go into the package; remote links never do. After moving, if you kept the original data directory the old paths still work; remote links depend on the original site still being reachable.
+Only images stored in the local data directory, with the file actually present, go into the package. Remote links never do. After moving, the old paths still work if you kept the original data directory. Remote links depend on the original site still being reachable.
 :::
 
 ## 2. What's in a backup package
@@ -46,7 +46,7 @@ One package holds one type only. The entry count in the manifest must match the 
 3. Click **Parse preview** to see the entry count, image count, package size and file count.
 4. Once validation passes, click **Start import**; the result shows how many succeeded, were skipped, updated or failed.
 
-Parsing runs checks first: missing manifest or data file, invalid entry paths, wrong format tag, unsupported version, disallowed type, entry count not matching the manifest, image paths outside the images folder or missing files. Any failure **blocks the import** and changes nothing at all.
+Parsing runs checks first. It looks for a missing manifest or data file, invalid entry paths, a wrong format tag, an unsupported version, a disallowed type, an entry count that does not match the manifest, and image paths outside the images folder or missing files. Any failure **blocks the import** and changes nothing at all.
 
 A single failing entry doesn't stop the rest; reasons are recorded and up to 50 are shown in the details.
 
@@ -58,7 +58,7 @@ A single failing entry doesn't stop the rest; reasons are recorded and up to 50 
 | Overwrite | Matching entries are overwritten; comics, novels and shows have their chapters rebuilt | You want the backup's version to replace what you have |
 | Merge | Only missing fields are filled and lists are de-duplicated; nothing is deleted | You want to combine both sides |
 
-What counts as the same entry: films match if they share an ID number (and by title too under merge); actors match if the name is identical; comics prefer ISBN, then album name; novels match by title or ISBN; shows match by external site ID in order.
+What counts as the same entry? Films match if they share an ID number, and by title too under merge. Actors match if the name is identical. Comics prefer ISBN, then album name. Novels match by title or ISBN. Shows match by external site ID, in order.
 
 ## 4. Importing a share link
 
@@ -70,7 +70,7 @@ On the **Share import** tab:
 | Access password | Only if the owner set one | You're asked for a password and can't import |
 | Import strategy | Skip existing / overwrite / merge | "Skip existing" by default |
 
-Fill it in, click **Preview**, confirm the type, title and entry count, then **Import**. If the owner hasn't allowed importing you'll see "this share doesn't allow importing" and can submit a reason and wait (your user ID, nickname and email must be filled in first).
+Fill it in, click **Preview**, confirm the type, title and entry count, then click **Import**. If the owner has not allowed importing, you will see "this share doesn't allow importing". You can then submit a reason and wait, but your user ID, nickname and email must be filled in first.
 
 Lower on the same page you can switch to **Link records** (result: success, no permission, invalid link, expired, failed) and **Request records** (target share, reason and state; pending ones can be cancelled). Deleting a record doesn't affect data already imported.
 
@@ -84,7 +84,7 @@ The packages above **don't include system settings, plugin keys or subscription 
 - The connection settings of those services themselves aren't restored, so you don't end up unable to reach the remote after restoring.
 - Cloud drive handles configuration backup only; use object storage when you want to put images and similar assets remotely. The two are independent.
 
-> **Passphrase**: a line of text you choose, used to encrypt and decrypt the backup. The system doesn't keep it for you; forget it and you simply make a new backup.
+> **Passphrase**: a line of text you choose, used to encrypt and decrypt the backup. The system does not keep it for you. If you forget it, you simply make a new backup.
 
 ## Habits worth having
 
@@ -99,5 +99,5 @@ The packages above **don't include system settings, plugin keys or subscription 
 - **Nothing changed after importing**: check whether you picked "skip existing"; use "overwrite" if you meant to replace.
 - **Images didn't come back**: the package had no images (not ticked at export time) or they were remote links. Export again with images ticked.
 - **An export record shows failed**: look at the task log for the reason; no disk space is the usual one.
-- **Cloud configuration won't restore**: check the passphrase is right and the remote file isn't damaged; connection settings are never restored and must be entered by hand.
+- **Cloud configuration won't restore**: check that the passphrase is right and the remote file is not damaged. Connection settings are never restored and must be entered by hand.
 - **Want to confirm the restore was clean**: run a full scan on [System check, logs, storage, licence and users](./maintenance.md).

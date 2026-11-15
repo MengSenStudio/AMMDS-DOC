@@ -6,7 +6,7 @@ sidebar_position: 2
 
 # No internet? Start here
 
-If weather won't load, film info won't fill in, or notifications won't send, the app probably can't reach outside sites. The 网络信息（Network info）card on the home screen has a built-in checker that tests every site the app uses one by one. This page shows how to open it, read the results, and what to check for each outcome.
+If weather won't load, film info won't fill in, or notifications won't send, the app probably can't reach outside sites. The 网络信息（Network info）card on the home screen has a built-in checker. It tests each site the app uses, one by one. This page shows how to open it, how to read the results, and what to check for each outcome.
 
 ## Before you start
 
@@ -26,7 +26,7 @@ If weather won't load, film info won't fill in, or notifications won't send, the
 
 ### 1. Open the checker
 
-Go to 仪表盘 → 工作台（Dashboard → Home）and click anywhere on the 网络信息（Network info）card. The popup has one switch at the top; three options share the same area:
+Go to 仪表盘 → 工作台（Dashboard → Home）and click anywhere on the 网络信息（Network info）card. The popup has a three-way switch at the top:
 
 | Option | What it shows |
 | --- | --- |
@@ -34,7 +34,7 @@ Go to 仪表盘 → 工作台（Dashboard → Home）and click anywhere on the �
 | 后台服务（Backend） | The same info as seen from the machine running AMMDS |
 | 连通性（Connectivity） | A list of public sites the app uses, tested one by one |
 
-Selecting 连通性（Connectivity）turns the top-right button into 重新测试（Retest）; the other two show 刷新（Refresh）.
+When you choose 连通性（Connectivity）, the top-right button becomes 重新测试（Retest）. The other two options show 刷新（Refresh）.
 
 ### 2. Read the network details
 
@@ -45,7 +45,7 @@ Switching between 当前网页（This browser）and 后台服务（Backend）cha
 | This browser | The browser queries `ip.sb` directly | The address your current device uses online |
 | Backend | The backend forwards the query for you | The address the server uses online |
 
-If the two differ, the server is usually going through a proxy, or your browser and the server aren't on the same network at all.
+If the two differ, the server is usually going through a proxy. Or your browser and the server are on different networks.
 
 What's shown:
 
@@ -57,16 +57,16 @@ What's shown:
 | Proxy state | The proxy switch, protocol, address and login username set in the system; the password is never shown |
 
 :::tip[Results are cached for 5 minutes]
-Details for one source are cached for 5 minutes; switching sources or clicking 刷新（Refresh）fetches again. The 网络信息（Network info）card itself is also cached for 5 minutes, so opening the home screen doesn't re-probe every time.
+Details for one source are cached for 5 minutes. Switching sources or clicking 刷新（Refresh）fetches them again. The 网络信息（Network info）card itself is also cached for 5 minutes, so opening the home screen does not probe again every time.
 :::
 
 ### 3. Run the connectivity check
 
-Switch to 连通性（Connectivity）: the panel first lists every site to test (all 待测试（Pending）), then tests them **one row at a time from top to bottom**, showing each result as soon as it finishes. At the end the top shows the total, reachable count, unreachable count and total time.
+Switch to 连通性（Connectivity）. The panel first lists every site to test, all marked 待测试（Pending）. Then it tests them **one row at a time from top to bottom** and shows each result as soon as it finishes. At the end, the top shows the total, the reachable count, the unreachable count and the total time.
 
 Two verdicts only:
 
-- **可访问（Reachable）**: the backend got any HTTP response from the target, including "no permission" or "not found". The link works; needing an identity check or a missing path doesn't change the verdict.
+- **可访问（Reachable）**: the server got any HTTP response from the target, including "no permission" or "not found". The link works. A login prompt or a missing path does not change the verdict.
 - **不可访问（Unreachable）**: name lookup failed, connection timed out, connection was reset, the encrypted connection couldn't be agreed, and so on.
 
 :::warning[Reachable doesn't mean the feature works]
@@ -101,7 +101,7 @@ The list is kept by group and covers the public sites the backend actually visit
 | DNS and basics | Cloudflare DoH, Google DoH, DNSPod DoH, IP lookup (ip-api / ipw.cn), time check (Suning / Taobao) |
 
 :::note[The list grows on its own]
-The backend maintains the list; adding a site makes it appear here with no interface changes. Self-hosted services (Jellyfin, qBittorrent, a local MetaTube and so on) aren't in this list — test them on their own plugin settings pages.
+AMMDS maintains the list. When a site is added, it appears here automatically, with no page changes. Self-hosted services such as Jellyfin, qBittorrent or a local MetaTube are not in this list. Test them on their own plugin settings pages.
 :::
 
 ## Settings explained

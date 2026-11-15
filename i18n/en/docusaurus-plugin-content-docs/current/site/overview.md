@@ -38,7 +38,7 @@ Both share the same accounts and data, but the entrances and jobs differ.
 | Store | The official store | Only appears once enabled in the admin area |
 
 :::note[Where the home address goes]
-The site root doesn't render content directly; it follows the admin setting for where to land: public site sends you to the film list, admin sends a signed-in user to the dashboard and a visitor to the sign-in page. The default is the admin area.
+The site's home address doesn't show content itself; it sends you wherever the admin chose. With the public site you land on the film list; with the admin area, a signed-in user lands on the dashboard and a visitor on the sign-in page. The default is the admin area.
 :::
 
 ## What the pages look like
@@ -53,8 +53,8 @@ Every page shares one shell:
 
 Click the magnifier in the top bar:
 
-1. Searching starts as you type, but the request is only sent about 300 ms after you stop.
-2. It covers films, shows, actors, comics, novels and news — up to 8 each, grouped by type.
+1. Searching starts as you type, but the request only goes out about 300 ms after you stop typing.
+2. It covers films, shows, actors, comics, novels and news — up to 8 of each, grouped by type.
 3. Clicking a result jumps to that detail page.
 4. With no hits you'll see "no matches (try the full name)".
 
@@ -88,7 +88,7 @@ Once signed in, the button becomes an avatar menu with **Profile**, **Admin area
 | Continue reading comics and novels | The reader requires sign-in | Saved per account, resumable |
 
 :::note[What visitors see changes]
-The film, actor and news lists are deliberately limited for visitors: the requested page number is ignored, a page is picked at random, and the count is cut to 30. So a refresh may show something different — that's anti-scraping by design, not broken data.
+The film, actor and news lists are deliberately limited for visitors: the page number you ask for is ignored, a page is picked at random, and the list is cut to 30. So a refresh may show something different — that's anti-scraping by design, not broken data.
 :::
 
 ## Appearance

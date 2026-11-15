@@ -14,7 +14,7 @@ The first step with a folder full of videos is a scan: AMMDS sees which files ex
 
 > **Scraping**: the app looks up a film's cover, description and cast on a data site and fills them in. It comes after scanning.
 
-> **ID number（番号 / 识别码）**: a film's identification code, usually in the filename. Search boxes call it 番号, detail and edit pages call it 识别码; both mean the same thing.
+> **ID number（番号 / 识别码）**: a film's identification code, usually in the filename. Search boxes call it 番号. Detail and edit pages call it 识别码. Both mean the same thing.
 
 > **Metadata**: a film's cover, description, cast, tags and similar descriptive info.
 
@@ -36,7 +36,7 @@ A scan only records filenames and media info. It **doesn't recognise ID numbers 
 
 ### 1. Create a scan task
 
-Go to 任务管理 → 任务配置（Task management → Task config）. It opens on the 任务列表（Task list）tab. Click the 点击创建扫描任务（Create scan task）card to open the dialog; existing cards offer 编辑（Edit）, 记录（Records）, 删除（Delete）and a main action button.
+Go to 任务管理 → 任务配置（Task management → Task config）. It opens on the 任务列表（Task list）tab. Click the 点击创建扫描任务（Create scan task）card to open the dialog. Existing cards offer 编辑（Edit）, 记录（Records）, 删除（Delete）, plus a main action button.
 
 Fields to fill in:
 
@@ -56,10 +56,10 @@ Fields to fill in:
 | 计划任务（Schedule） | Shown only when folder watch is off; a six-field Cron expression |
 
 :::note[Check permissions before picking folders]
-Scan folder and target folder are both picked from the server file tree; subfolders load as you expand. Make sure the account running AMMDS can read the scan folder and also write to the target folder, or organising will fail later.
+Scan folder and target folder are both picked from the server file tree, and subfolders load as you expand. Make sure the account running AMMDS can read the scan folder. It must also be able to write to the target folder, or organising will fail later.
 :::
 
-A task card shows the task name (with system and task type tags: film / series / unknown), media type or series category, scan and target folders, organise mode, naming and duplicate rules, and the schedule (未启用 / Not enabled when off).
+A task card shows the task name, with system and task type tags (film / series / unknown). It also shows the media type or series category, the scan and target folders, the organise mode, the naming and duplicate rules, and the schedule (未启用 / Not enabled when off).
 
 ### 2. Choose how files are moved (organise mode)
 
@@ -72,7 +72,7 @@ A task card shows the task name (with system and task type tags: film / series /
 | 标准化整理（硬连接）（Standard, hardlink） | Creates another name for the same data; source and target must be on the same filesystem |
 | 查漏补缺（Gap fill） | No folder or filename changes; only fills in missing images and NFO |
 
-> **Symlink / hardlink（软连接 / 硬连接）**: both add a link in the target folder without moving the original. A symlink is like a shortcut and breaks if the source is deleted; a hardlink is another name for the same data and requires both folders on the same disk.
+> **Symlink / hardlink（软连接 / 硬连接）**: both add a link in the target folder without moving the original. A symlink is like a shortcut and breaks if the source is deleted. A hardlink is another name for the same data and requires both folders on the same disk.
 
 原地整理（In place）and 查漏补缺（Gap fill）need no separate target folder — switching to either fills it in with the scan folder automatically.
 
@@ -106,7 +106,7 @@ Scanning reads the global rules in 任务配置 → 扫描规则配置（Task co
 | Subtitle formats | `scanning_subtitle_format` | Same key reused |
 | Read local NFO | `scanning_read_nfo` | `scanning_tv_read_nfo` |
 
-Series has three extra rules — 特别篇关键词（special-episode keywords）, 集号缺失默认季（default season when episode number is missing）and 绝对编号识别（absolute numbering）— to parse filenames into seasons and episodes. **Changing rules only affects later scans; already-filed records are not rewritten.**
+Series has three extra rules that parse filenames into seasons and episodes. They are 特别篇关键词（special-episode keywords）, 集号缺失默认季（default season when the episode number is missing）and 绝对编号识别（absolute numbering）. **Changing rules only affects later scans; already-filed records are not rewritten.**
 
 The scan itself runs in this order:
 
@@ -117,7 +117,7 @@ The scan itself runs in this order:
 5. Check for a same-named subtitle file in the same folder and record its type.
 6. Use segmentation markers to spot multi-part files such as `cd1`, `part2`.
 7. If "read local NFO" is on and an NFO sits beside the file, parse it and add it to the step record.
-8. A path already in the library isn't created again; its record is just re-bound to this scan task.
+8. A path already in the library is not created again. Its record is simply re-bound to this scan task.
 
 ### 5. Let it run on its own
 
@@ -129,21 +129,21 @@ The scan itself runs in this order:
 | 定时扫描（Scheduled） | Folder watch off and Cron filled in | The scheduler triggers it by the expression; see [Scheduled runs, task history and retries](./automation.md) |
 
 :::warning[Folder watch and manual scans are mutually exclusive]
-With folder watch on, manual scans aren't supported — you must initialise first. Folder watch and Cron are also either/or: while watching is on, Cron isn't saved; only when it's off is a scheduled task registered from Cron. Filling in both on one task is pointless.
+With folder watch on, manual scans are not supported; you must initialise first. Folder watch and Cron are also either/or. While watching is on, Cron is not saved. Only when watching is off is a scheduled task registered from Cron. Filling in both on one task is pointless.
 :::
 
 Folder watch uses filesystem events, not a periodic sweep:
 
-- It registers the scan folder and all its subfolders; new subfolders get registered recursively.
+- It registers the scan folder and all its subfolders. New subfolders get registered recursively.
 - It fires only when a **new video file** appears, and only if its extension is on the format whitelist.
 - It handles just the file from that event, never a whole-folder rescan.
-- Deleting a folder unregisters its watch; after a restart, watches are re-registered from the task config.
+- Deleting a folder unregisters its watch. After a restart, watches are re-registered from the task config.
 
 :::warning[Deep folder trees cost resources]
-Folder watch uses up the system's file-watch slots. Very deep trees or frequent changes cost more; on Linux, running out of inotify slots stops the watch service from starting. Reduce watched folders or raise the system limit.
+Folder watch uses up the system's file-watch slots. Very deep trees or frequent changes cost more. On Linux, running out of inotify slots stops the watch service from starting. Reduce watched folders or raise the system limit.
 :::
 
-On a task card, 记录（Records）jumps to the scan log filtered to that task; 编辑（Edit）opens the edit dialog, where **the folder-watch switch can't be changed**; 删除（Delete）needs confirmation, and a task that's scanning can't be deleted.
+On a task card, 记录（Records）jumps to the scan log filtered to that task. 编辑（Edit）opens the edit dialog, where **the folder-watch switch cannot be changed**. 删除（Delete）needs confirmation, and a task that is scanning cannot be deleted.
 
 ### 6. Where to see the results
 
@@ -157,7 +157,7 @@ Finishing a scan **doesn't start scraping automatically**, unless 自动刮削�
 
 ## When the ID number appears
 
-A scan only records filenames and media info; the 识别番号（Recognised ID）column gets a value only after scraping matches something. ID recognition is done by 识别码规则（ID rules）and 番号补全规则（ID completion rules）during scraping.
+A scan only records filenames and media info. The 识别番号（Recognised ID）column gets a value only after scraping matches something. ID recognition is done during scraping, by 识别码规则（ID rules）and 番号补全规则（ID completion rules）.
 
 One exception is a local NFO: with 读取本地 NFO（Read local NFO）on, a scan can restore metadata and the ID straight from the NFO. If recognition fails or is wrong, go to 任务管理 → 刮削入库 → 影视刮削（Task management → Scrape & file → Film scrape）and click the ID tag to edit it by hand.
 
@@ -183,17 +183,17 @@ The lower half of 任务配置（Task config）is rule tabs. Tasks decide "which
 
 > **Regular expression**: a rule written with symbols that describes what text to match, used to pull the code out of a filename.
 
-Which control a rule panel shows — text box, number box, switch, or a dropdown where you can create options — is decided by the page. After editing, click 保存配置（Save config）to submit item by item; 刷新配置（Refresh config）discards unsaved changes and reloads.
+Each rule panel shows the controls it needs: text boxes, number boxes, switches, or dropdowns where you can create options. After editing, click 保存配置（Save config）to submit your changes. 刷新配置（Refresh config）discards unsaved changes and reloads.
 
 ### ID completion rules
 
-Each rule needs: 备注（note, to tell rules apart）, 规则类型（rule type, how to read the match string）, 匹配规则（match rule, which part of the filename to locate）, 模板（template, to build the ID）, 番号长度（ID length: `0` means auto-complete, a value above 0 pads to that many digits）, 自动补全（auto-complete, apply automatically or not）and 启用状态（enabled）.
+Each rule needs a set of details. 备注（note）tells rules apart, and 规则类型（rule type）says how to read the match string. 匹配规则（match rule）says which part of the filename to locate, and 模板（template）is used to build the ID. 番号长度（ID length）takes `0` for auto-complete, or a value above 0 to pad to that many digits. 自动补全（auto-complete）decides whether to apply automatically, and 启用状态（enabled）turns the rule on or off.
 
 ### ID rules and CID conversion
 
-识别码规则（ID rules）extracts the ID from a filename or path, with four match types — regex, prefix, contains, suffix — and lets you set an output template (`{num}`, `{match}`, `{group1}` and so on), film type, censored or not, required prefix, enabled state and a note. The panel offers 识别测试（ID test）: enter a filename or full path and it returns the ID, whether it matched, the matched rule and the completed number.
+识别码规则（ID rules）extracts the ID from a filename or path. There are four match types: regex, prefix, contains and suffix. You can also set an output template (`{num}`, `{match}`, `{group1}` and so on), the film type, whether it is censored, a required prefix, the enabled state and a note. The panel offers 识别测试（ID test）. Enter a filename or full path, and it returns the ID, whether it matched, the matched rule and the completed number.
 
-CID 转换规则（CID conversion rules）turns a correct ID into a CID. Match types are the same, and the output template supports `{brand}`, `{num}`, `{num2}` through `{num8}` (zero-padded), `{match}`, `{group1}` and more; it also has a conversion test.
+CID 转换规则（CID conversion rules）turns a correct ID into a CID. Match types are the same. The output template supports `{brand}`, `{num}`, `{num2}` through `{num8}` (zero-padded), `{match}`, `{group1}` and more. It also has a conversion test.
 
 :::tip[Recognise first, convert second]
 CID conversion depends on a correct ID. If the result looks wrong, use 识别测试（ID test）to confirm the ID itself first, then change the CID template.
