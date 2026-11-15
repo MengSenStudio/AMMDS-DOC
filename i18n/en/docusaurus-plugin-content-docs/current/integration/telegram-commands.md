@@ -123,6 +123,7 @@ If the matching plugin is not enabled, the command tells you to enable it first.
 | Command | What it does | Permission |
 | --- | --- | --- |
 | `/115` | Show 115 authorisation and binding state | GUEST |
+| `/115 <magnet link>` | Push to 115 cloud download | ADMIN |
 | `/115_login` | Scan a QR code to log in; the code is sent to the current chat | ADMIN |
 | `/115_quota` | Show cloud download quota | GUEST |
 | `/115_tasks [page]` | Cloud download task list, with paging buttons | GUEST |
@@ -137,7 +138,31 @@ If the matching plugin is not enabled, the command tells you to enable it first.
 | `/dl pause <index>` | Pause a task, with confirmation | ADMIN |
 | `/dl resume <index>` | Resume a task | ADMIN |
 | `/dl del <index>` | Delete a task, with confirmation | ADMIN |
+| `/magnet <magnet link>` | Push to the current default downloader | ADMIN |
+| `/qb <magnet link>` | Push to qBittorrent | ADMIN |
+| `/tr <magnet link>` | Push to Transmission | ADMIN |
 | `/rss [keyword]` | Popular RSS subscription list, filterable by keyword | GUEST |
+
+### Pushing magnets
+
+Besides searching, a magnet link can be pushed straight to a downloader; these commands differ only in where it goes:
+
+| Command | Goes to | Permission |
+| --- | --- | --- |
+| `/115 <magnet link>` | 115 cloud download | ADMIN |
+| `/magnet <magnet link>` | The current default downloader | ADMIN |
+| `/qb <magnet link>` | qBittorrent | ADMIN |
+| `/tr <magnet link>` | Transmission | ADMIN |
+
+`/115 <magnet link>` validates the link, then checks in order that the 115 plugin is enabled, licensed and bound, and finally looks at the remaining cloud download quota. **When the quota is 0 it refuses outright and submits nothing.** A successful reply only shows the task name (the `dn` name inside the magnet, or the first 8 characters of the hash when absent), the target "115 cloud download", the hash prefix and the remaining quota; failures explain themselves — quota exhausted, task already exists, authorisation expired, or creation failed.
+
+With a magnet link, `/magnet` uses the current default downloader; with a keyword it still searches magnets. `/qb` and `/tr` pick qBittorrent and Transmission respectively; when no downloader is available the bot tells you to enable and configure one in the admin.
+
+The rules:
+
+- Only `magnet:?xt=urn:btih:` followed by 40 hex characters or 32 Base32 characters is accepted, and the whole link may not exceed 2048 characters
+- The same infohash submitted again within 60 seconds is blocked, and the reply says it was just submitted
+- These pushes are write actions, so only OWNER and ADMIN can run them; guests are refused
 
 ### Licence and trial
 
@@ -225,6 +250,9 @@ Click it again after adding or changing commands.
 | `/license <key>` says no permission | Activation is limited to ADMIN and OWNER — ask an administrator |
 | `/license` says a licence already exists | Replacing needs `replace`: `/license <key> replace`, which frees the old seat |
 | `/license` shows a grace deadline | The licence has expired but is still in grace; renew soon, features are limited once grace ends |
+| Pushing a magnet says no permission | Magnet pushes are limited to OWNER and ADMIN; guests can still search |
+| `/115 <magnet link>` says the quota is insufficient | The remaining cloud download quota is 0, so nothing was submitted; retry once quota returns |
+| A push says it was just submitted | The same infohash can only be submitted once per 60 seconds; wait a moment |
 | The command menu is stale | Click 注册指令（Register commands）on the Telegram settings page |
 
 ## Next
