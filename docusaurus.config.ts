@@ -119,7 +119,7 @@ const config: Config = {
           lastVersion: "current",
           versions: {
             current: {
-              label: "latest",
+              label: "v2.0.0",
             },
           },
           showLastUpdateAuthor: true,

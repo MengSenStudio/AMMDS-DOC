@@ -153,7 +153,7 @@ AMMDS is a self-hosted, single-admin app: one deployment has one admin account, 
 | User | Can sign in and use features, but not change instance-level authorisation |
 | Guest | Visits public pages without signing in, subject to public endpoint rate limits |
 
-The initial admin is created at first startup with a fixed username and a password taken from an environment variable at install time (defaulting to a publicly known value). **Change it as soon as you've deployed.**
+The initial admin is created at first startup: if `ADMIN_USER` / `ADMIN_PASS` are provided, the account is seeded from those variables; otherwise the setup wizard creates it. **Change the initial password as soon as you've deployed.**
 
 ### How signing in is checked
 

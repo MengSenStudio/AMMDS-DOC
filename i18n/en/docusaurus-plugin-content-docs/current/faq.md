@@ -35,7 +35,7 @@ Before you ask anyone for help, have three things ready: the **version** (shown 
 - **Forgot the admin password**: click **Forgot password** on the sign-in page and enter the recovery key. The key is at `data/secret/recovery.key` in the program directory, generated on first start.
 - **Password changes keep being rejected**: the new password must be 6–22 characters, contain both upper and lower case, and include a digit or special character.
 - **It signs you out after a password change**: that's expected — sign in with the new password.
-- **Can the username be changed?**: no. The admin username is fixed as `ammds`; changing it stops startup.
+- **Can the username be changed?**: not from the UI. Pick it in the setup wizard or set `ADMIN_USER` at startup; changing it later means recreating the instance.
 
 > **Recovery key**: a key stored in a file that lets you reset your password if you forget it. It doesn't depend on the database — if you only back up `db/` on a reinstall and lose `data/secret/`, the password can never be recovered.
 

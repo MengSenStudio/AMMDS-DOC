@@ -78,8 +78,8 @@ The web server in the container only forwards TCP. For auto-discovery you must m
 
 | Setting | What it controls | If you leave it out | Restart needed |
 | --- | --- | --- | --- |
-| Admin username (`ADMIN_USER`) | The username you sign in with — **fixed as `ammds`** | `ammds` is used; **any other value stops startup** | Yes |
-| Initial admin password (`ADMIN_PASS`) | The password used when the database is first created | The default password is used; changing it after an admin already exists **has no effect** — change it in your profile | Yes (and only for the first database creation) |
+| Admin username (`ADMIN_USER`) | Username used to pre-create the admin at startup; must be set together with `ADMIN_PASS` | If empty, the setup wizard creates the admin; setting only one of the two creates nothing and the wizard stays pending | Yes |
+| Initial admin password (`ADMIN_PASS`) | Password used to pre-create the admin at startup; must be set together with `ADMIN_USER` | If empty, the setup wizard creates the admin; changing it after an admin already exists **has no effect** — change it in your profile | Yes (and only for the first database creation) |
 
 ## External services
 

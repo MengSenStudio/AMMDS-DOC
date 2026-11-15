@@ -1,30 +1,31 @@
 ---
 title: "First launch: sign in and basic setup"
-description: Sign in with the default account, then change the password, store the recovery key, bind a domain, fill in site details, set a proxy if needed and finish with a system check.
+description: Sign in after setup, then change the password, store the recovery key, bind a domain, fill in site details, set a proxy if needed and finish with a system check.
 sidebar_position: 5
 ---
 
 # First launch: sign in and basic setup
 
-Once it's installed, sign in with the default admin account, then do a few necessary things in order: change the default password, put the recovery key somewhere safe, and bind a domain and fill in site details if you need them. Allow about ten minutes.
+Once setup is complete, sign in with your admin account, then do a few necessary things in order: change the initial password, put the recovery key somewhere safe, and bind a domain and fill in site details if you need them. Allow about ten minutes.
 
 Doing these in order before you scan and scrape saves a lot of troubleshooting later.
 
-## Default account
+## Where the account comes from
 
-| Item | Default |
+| Situation | Username and password |
 | --- | --- |
-| Username | `ammds` |
-| Password | `ammds` |
+| Fresh install without `ADMIN_USER` / `ADMIN_PASS` | The pair you entered in the setup wizard — see [Setup wizard](./install-wizard.md) |
+| `ADMIN_USER` / `ADMIN_PASS` set at startup | The username and password from those variables |
+| Upgrading from an older version | Your existing admin account; it is not reset |
 
-:::warning[The username can't be changed]
-The admin username is fixed as `ammds`. If startup finds it set to something else, the program exits immediately. The password can only be set **when the database is first created**; after that change it in your profile.
+:::note[Password rules]
+6–22 characters, with both uppercase and lowercase letters plus a digit or a special character. The same rules apply when you change it later.
 :::
 
 ## Sign in
 
 1. Open `http://host:port` in a browser. The port depends on how you installed: the host port you mapped for Docker, the one you set at install on a NAS, or `8080` when running directly.
-2. Sign in with `ammds` / `ammds`.
+2. Sign in with the username and password you set during setup.
 3. You land on the dashboard by default. If the landing page was previously set to the public site, you'll arrive at the public home page — switch back to the admin area from the menu.
 
 :::note[Sign in once using the address you'll keep using]
