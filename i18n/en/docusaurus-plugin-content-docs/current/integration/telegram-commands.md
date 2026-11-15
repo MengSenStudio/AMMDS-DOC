@@ -1,0 +1,188 @@
+---
+title: Controlling AMMDS from Telegram
+description: Once the Telegram bot is connected, search for films, subscribe by ID, check libraries and downloads, run scans and log in to 115 from the chat window, with role-based permissions and confirmations for risky actions.
+sidebar_position: 8
+---
+
+# Controlling AMMDS from Telegram
+
+Besides notifications, Telegram works as a remote control: send commands from your phone or a group to search for films, subscribe by ID, check libraries and downloads, run scans and log in to 115.
+
+This page covers connecting the bot, binding your account, the command list, which commands need an administrator, and how risky actions are confirmed.
+
+## Connect the bot first
+
+1. In Telegram, open `@BotFather`, create a bot and copy its **Bot Token**.
+2. In the admin, open 集成应用 → 推送通知 → Telegram（Integrations → Push notifications → Telegram）, enter the token and switch 启用状态（Enabled）on.
+3. In 系统配置 → 通知（System config → Notifications）, make sure 启用通知推送（Enable notifications）is on. This is the master switch: when it is off, incoming commands are not processed and the bot only receives, never replies.
+4. **Do not register a webhook.** Commands rely on the system polling Telegram for updates; once a webhook is registered the polling stops and commands stop responding. A home network doesn't need a webhook anyway.
+
+The server address defaults to the official API; change it only when using your own reverse proxy.
+
+## Bind your account
+
+On first use the system doesn't know who you are.
+
+1. Message the bot privately and send `/whoami`.
+2. It replies with your **Chat ID**, **From ID**, nickname and current role.
+3. Put the From ID into 用户白名单（User whitelist）in the admin. The format is `FromID:ROLE`, several accounts separated by commas:
+
+```text
+123456789:OWNER,987654321:ADMIN,555555555:GUEST
+```
+
+4. Save, then send `/whoami` again — the role has changed.
+
+Alternatively, skip the whitelist and put your private Chat ID into the `Chat ID` setting: in a private chat the Chat ID equals the From ID, so that account becomes OWNER. In groups, prefer the whitelist so every person gets an explicit role.
+
+## Roles and permissions
+
+From highest to lowest: OWNER, ADMIN, GUEST, NONE. A higher role can use everything the lower ones can.
+
+| Role | What it can do |
+| --- | --- |
+| OWNER | Every command |
+| ADMIN | Read-only commands plus scanning, scraping, restart, 115 deletion and downloader actions |
+| GUEST | Search, subscribe, favourite, status, health summary and other read-only or everyday actions |
+| NONE (unbound) | Only `/start` and `/whoami` |
+
+## Commands
+
+### Basics
+
+| Command | What it does | Permission |
+| --- | --- | --- |
+| `/ammds` | Show bot info | GUEST |
+| `/start` | Enable the bot and return a welcome message | Works when unbound |
+| `/stop` | Disable the bot and stop handling commands | ADMIN, confirmed |
+| `/help [command]` | Show help; with a command name it shows usage, required role and risk | GUEST |
+| `/version` | Show the AMMDS version | GUEST |
+| `/whoami` | Show your Chat ID, From ID and role | Works when unbound |
+
+### Search and AI
+
+| Command | What it does | Permission |
+| --- | --- | --- |
+| `/movie <keyword>` | Search film metadata | GUEST |
+| `/actor <keyword>` | Search actor metadata | GUEST |
+| `/search <keyword>` | Search the local media library | GUEST |
+| `/resource <keyword>` | Search site resources | GUEST |
+| `/magnet <keyword>` | Search magnet resources | GUEST |
+| `/deepseek <text>` | Talk to DeepSeek; without text it starts a new session | GUEST |
+
+`/deepseek` needs the DeepSeek plugin enabled, otherwise it answers 请先启用 DeepSeek 插件（enable the DeepSeek plugin first）. A session expires after 20 idle minutes; the next message starts a new one.
+
+### Status and system
+
+| Command | What it does | Permission |
+| --- | --- | --- |
+| `/status` | Version, uptime, task and download overview | GUEST |
+| `/tasks` | Recent task list | GUEST |
+| `/downloads` | Download queue overview | GUEST |
+| `/system status` | Query system status | GUEST |
+| `/system start` | Show a start hint | GUEST |
+| `/system restart` | Restart AMMDS, with confirmation | ADMIN |
+| `/system stop` | Stop AMMDS, with confirmation | ADMIN |
+| `/restart` | Restart AMMDS, with confirmation | ADMIN |
+
+### Subscriptions and favourites
+
+| Command | What it does | Permission |
+| --- | --- | --- |
+| `/subscribe <ID>` | Subscribe to a film by ID | GUEST |
+| `/unsubscribe <ID>` | Unsubscribe, with confirmation | GUEST |
+| `/subs [status] [page]` | Film subscription list; filter by status, with paging buttons | GUEST |
+| `/tv [status]` | Series subscription list; filter by status | GUEST |
+| `/favorite <ID>` | Add a film to favourites | GUEST |
+| `/unfavorite <ID>` | Remove it from favourites | GUEST |
+
+Status values for `/subs`: subscribing, paused, cancelled, downloading and finished.
+
+### Tasks and health
+
+| Command | What it does | Permission |
+| --- | --- | --- |
+| `/scan` | Run all scan tasks, with confirmation | ADMIN |
+| `/scrape` | Run one scrape task, with confirmation | ADMIN |
+| `/media_sync` | Sync media libraries; needs Jellyfin or Emby enabled | GUEST |
+| `/library` | Library overview: local films, favourites, film and series subscriptions, plus Jellyfin / Emby counts and library lists | GUEST |
+| `/check` | System health summary; acknowledges first, then pushes the result | GUEST |
+| `/check full` | Full health check, slower, also pushed asynchronously | ADMIN |
+
+### Media servers
+
+| Command | What it does | Permission |
+| --- | --- | --- |
+| `/jellyfin <keyword> [page]` | Search the Jellyfin library | GUEST |
+| `/emby <keyword> [page]` | Search the Emby library | GUEST |
+
+If the matching plugin is not enabled, the command tells you to enable it first.
+
+### 115 cloud drive
+
+| Command | What it does | Permission |
+| --- | --- | --- |
+| `/115` | Show 115 authorisation and binding state | GUEST |
+| `/115_login` | Scan a QR code to log in; the code is sent to the current chat | ADMIN |
+| `/115_quota` | Show cloud download quota | GUEST |
+| `/115_tasks [page]` | Cloud download task list, with paging buttons | GUEST |
+| `/115_search <keyword>` | Search files in 115 | GUEST |
+| `/115_del <index>` | Delete an offline task, with confirmation | ADMIN |
+
+### Downloader and RSS
+
+| Command | What it does | Permission |
+| --- | --- | --- |
+| `/dl [page]` | Downloader task list | GUEST |
+| `/dl pause <index>` | Pause a task, with confirmation | ADMIN |
+| `/dl resume <index>` | Resume a task | ADMIN |
+| `/dl del <index>` | Delete a task, with confirmation | ADMIN |
+| `/rss [keyword]` | Popular RSS subscription list, filterable by keyword | GUEST |
+
+## How risky actions are confirmed
+
+The following actions do not run immediately. The bot sends a message with a confirm button and a cancel button first:
+
+- `/stop`, `/restart`, `/scan`, `/scrape`
+- `/system restart`, `/system stop`
+- `/115_del <index>`
+- `/unsubscribe <ID>`
+- `/dl pause`, `/dl del`
+
+Tap confirm to run it, cancel to drop it. The buttons are valid for **120 seconds**; after that, or if the confirmation was already used in another chat, send the command again. Your role is checked again when you tap, so insufficient permission means nothing runs.
+
+## What an unbound user sees
+
+An account that is neither whitelisted nor matching the configured Chat ID receives one fixed message:
+
+> This account is not bound to AMMDS, so the command is unavailable. Send your Telegram ID to the administrator to get bound; `/whoami` shows your own ID.
+
+Otherwise it can only use `/start` and `/whoami`; every other command is refused. To avoid spam from strangers, the same person sees this reminder at most once every 10 minutes.
+
+Bound accounts without enough permission get a separate "permission denied" message and no internal data is exposed.
+
+## Keeping the command menu current
+
+Click 注册指令（Register commands）on the Telegram settings page to publish the commands above to the bot's menu.
+
+- If every command already exists, nothing is submitted and same-named commands you added by hand stay untouched
+- If even one is missing, the whole set is submitted again, which overwrites same-named commands you customised
+
+Click it again after adding or changing commands.
+
+## Common questions
+
+| Symptom | Explanation |
+| --- | --- |
+| Commands get no response | Check that both Enabled and Enable notifications are on; also check whether a webhook was registered — remove it to restore polling |
+| It always says unbound | Run `/whoami`, put the From ID into the whitelist and save; then send the command again |
+| An admin command says no permission | The role in the whitelist is GUEST; change it to ADMIN or OWNER |
+| Tapping confirm does nothing | The 120 seconds elapsed or the confirmation was already used; send the command again |
+| `/deepseek` asks for a plugin | Enable DeepSeek in Integrations first |
+| `/library` shows no media server | Jellyfin / Emby is not enabled or not configured |
+| The command menu is stale | Click 注册指令（Register commands）on the Telegram settings page |
+
+## Next
+
+- [Notifications and Telegram setup](./notification)
+- [Syncing to your TV](./media-server)

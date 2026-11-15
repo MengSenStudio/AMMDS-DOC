@@ -96,9 +96,9 @@ Telegram is the main channel and the only one with two-way control: besides rece
 | Push test | Sends a message using the test template | Bot token and chat ID entered |
 | Test connection | Probes reachability | None |
 
-Registering commands is safe to repeat: if the required ones (`ammds`, `movie`, `actor`, `resource`, `deepseek`, `system`) already exist, they aren't submitted again, so commands you added yourself aren't overwritten.
+Registering commands is safe to repeat: when every command in the list already exists nothing is submitted; if even one is missing the whole set is sent again, which overwrites same-named commands you added yourself.
 
-Available commands: `/start`, `/stop`, `/help`, `/version`, `/movie`, `/actor`, `/resource`, `/magnet`, `/search`, `/deepseek`, `/system`, `/subscribe`, `/unsubscribe`, `/favorite`, `/unfavorite`, `/scan`, `/scrape`, `/media_sync`, `/restart`.
+The full command list, permissions and confirmation rules are in [Controlling AMMDS from Telegram](./telegram-commands).
 
 :::warning[Webhook needs public reachability]
 Domain binding must be complete in the system config before registering a webhook, or the request is refused. On a home network, skip the webhook and use the default way of receiving commands.

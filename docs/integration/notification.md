@@ -96,9 +96,9 @@ Telegram 是主力通知渠道，也是唯一支持反向控制的渠道：除�
 | 推送测试 | 用测试模板发一条消息 | 已填 Bot Token 与 Chat ID |
 | 测试连接 | 确认服务地址能连上 | 无 |
 
-重复点「注册指令」不会重复添加：只要那几条必需指令（`ammds`、`movie`、`actor`、`resource`、`deepseek`、`system`）已经存在，就不会再提交，也就不会覆盖你自己加的指令。
+重复点「注册指令」不会重复添加：只要指令表里的指令都已存在，就不会再提交；只要有任意一条缺失，就会把整套重新提交，此时你自定义的同名指令会被覆盖。
 
-可用指令包括：`/start`、`/stop`、`/help`、`/version`、`/movie`、`/actor`、`/resource`、`/magnet`、`/search`、`/deepseek`、`/system`、`/subscribe`、`/unsubscribe`、`/favorite`、`/unfavorite`、`/scan`、`/scrape`、`/media_sync`、`/restart`。
+完整指令清单、权限与二次确认规则见 [用 Telegram 遥控 AMMDS](./telegram-commands)。
 
 :::warning[Webhook 需要公网可达]
 注册 Webhook 前必须在系统配置中完成域名绑定，否则会被直接拒绝。家庭内网部署建议不注册 Webhook，改用默认方式接收指令。
