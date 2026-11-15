@@ -132,7 +132,7 @@ The first check after you enable it only records the current item count as a bas
 | The item count has not grown | Skipped; a decrease (deletions, moved files) also doesn't trigger a change, only a snapshot update |
 | The minimum interval has not passed | Skipped until the next round |
 | The new image is identical to the last one | Skipped, so caches aren't refreshed for nothing |
-| You changed the cover by hand | Skipped, your cover stays; click 立即执行一次（Run once now）to hand it back to automation |
+| You changed the cover by hand | Scheduled runs skip it and your cover stays; click 立即执行一次（Run once now）and confirm in the dialog to hand it back to automation |
 | Not enough material, rendering failed, server unreachable | The old cover stays untouched and the reason is recorded |
 | The library is empty or its count is unavailable | Nothing happens |
 
@@ -144,9 +144,16 @@ The first check after you enable it only records the current item count as a bas
 
 ### Run once now
 
-The button at the bottom of the settings dialog is 立即执行一次（Run once now）. It ignores the item count and the minimum interval and renders and writes a cover immediately.
+The button at the bottom of the settings dialog is 立即执行一次（Run once now）. It ignores the item count and the minimum interval and renders a cover immediately.
 
-Two typical uses: you have just configured it and want to see the result, or the cover was edited by hand and automation has stopped overwriting it — this takes it back.
+If, however, the cover currently on the server differs from the one automation last wrote (which means it was edited by hand), it does not overwrite it straight away. A confirmation dialog appears first:
+
+> 检测到封面已被手动修改（A manually modified cover was detected）
+> 继续将覆盖为自动生成封面，当前手动修改的封面会丢失。是否继续？（Continuing replaces it with the generated cover and your manual edit is lost. Continue?）
+
+Choose 继续覆盖（Overwrite）to write the new cover; choose 取消（Cancel）to leave the cover untouched. Scheduled polling never overwrites a manual cover — only a manual run with this confirmation hands the library back to automation.
+
+Use it to see the result right after configuring, too.
 
 The library must be reachable; when the media server is down the run fails and the old cover stays.
 
@@ -174,7 +181,7 @@ Changing a folder or item cover uses the same generated-cover dialog, only the t
 - **Refresh is a background task**: results don't appear immediately; wait for the player to finish, then reload the page.
 - **Material comes from library images**: the image cover takes item posters already in the player, so an empty library has nothing to work with.
 - **Automatic cover refresh is off by default**: enable it per library; it only replaces the cover when the item count grows and the minimum interval has passed, and the first check only records a baseline.
-- **Automation respects manual edits**: once it sees a cover changed by hand it stops overwriting; click 立即执行一次（Run once now）to take it back.
+- **Automation respects manual edits**: once it sees a cover changed by hand it stops overwriting; click 立即执行一次（Run once now）and confirm the dialog to take it back.
 
 ## Common questions
 
@@ -186,7 +193,7 @@ Changing a folder or item cover uses the same generated-cover dialog, only the t
 | 扫描所有媒体库（Scan all libraries）won't click | Neither Jellyfin nor Emby is enabled |
 | 替换封面（Replace cover）is greyed out | The image cover has no material yet, or a submit is in progress |
 | Auto cover is on but the cover never changes | The first check only records a baseline; after that a flat item count or an unelapsed interval skips the run — check the time and result on the card |
-| Auto cover says the cover was modified by hand | You changed it in the player or with the manual dialog, so automation won't overwrite it; click 立即执行一次（Run once now）to take it back |
+| Auto cover says the cover was modified by hand | You changed it in the player or with the manual dialog, so automation won't overwrite it; click 立即执行一次（Run once now）and confirm the dialog to take it back |
 | Auto cover keeps failing | Check that the media server is reachable and that the library has item artwork; the reason appears under 最近一次自动更换（Last Automatic Replacement）and in the backend log |
 | 换一批（Shuffle）changes nothing | The library has too few images, so the random draw returns the same set |
 | The player still shows the old image | Its cache hasn't refreshed; trigger a library scan or refresh metadata |

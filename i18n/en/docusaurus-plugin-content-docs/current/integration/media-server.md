@@ -49,7 +49,7 @@ Don't reuse the key your admin account uses day to day. A separate one can be re
 | API key | Created in the Jellyfin console; required once enabled | Empty or invalid gives "please enter the correct plugin configuration" |
 | Username | Login name, **optional** | Usually doesn't affect syncing |
 | Password | Login password, **optional** | Same |
-| Bound user | Which Jellyfin user play records belong to; separate several with commas | Unbound: play record sync still runs but nothing is counted for that account |
+| Bound user | Which Jellyfin user play records belong to — **the user ID, not the username**; separate several with commas, preferably picked from the list | Typing a name such as `root` or `admin` shows an orange warning and the library list may come back empty; unbound: play record sync still runs but nothing is counted for that account |
 | Auto-complete | Off by default; on lets a scheduled task fill in actor data in the background | Depends on your local actor library; actors you don't have locally can't be filled in |
 
 ### Binding order
@@ -57,6 +57,8 @@ Don't reuse the key your admin account uses day to day. A separate one can be re
 1. Fill in the address and API key and **save**.
 2. Refresh the page so the Jellyfin user list loads.
 3. Pick the account in "Bound user" (admins carry a red tag, normal users a blue one) and save.
+
+**What goes here is the user ID, not the username.** Picking from the list is safest. If you type a name such as `root` or `admin`, an orange warning appears below the field and the library list will most likely come back empty.
 
 ### What syncs
 
@@ -84,7 +86,7 @@ The matching actions are under **Toolbox → Media servers → Library managemen
 | API key | Created in the Emby console; required once enabled | Empty or under-privileged means fetching the user list fails |
 | Username | Login name, **optional** | Usually doesn't affect syncing |
 | Password | Login password, **optional** | Same |
-| Bound user | Which Emby user play records belong to; separate several with commas | Unbound: syncing still runs but nothing is counted for that account |
+| Bound user | Which Emby user play records belong to — **the user ID, not the username**; separate several with commas, preferably picked from the list | Typing a name such as `root` or `admin` shows an orange warning and the library list may come back empty; unbound: syncing still runs but nothing is counted for that account |
 | Auto-complete | Off by default; on lets a scheduled task fill in actor data in the background | Actors missing from your local library can't be filled in |
 
 :::warning[The key needs library management rights]
@@ -96,6 +98,8 @@ The account that generates the key must have permission to manage the library, o
 1. Fill in the address and API key and save.
 2. Refresh the page and wait for the Emby user list to load.
 3. Pick the account in "Bound user" (admins red tag, normal users blue) and save.
+
+**What goes here is the user ID, not the username.** Picking from the list is safest. If you type a name such as `root` or `admin`, an orange warning appears below the field and the library list will most likely come back empty.
 
 ### What syncs
 
@@ -122,6 +126,7 @@ The account that generates the key must have permission to manage the library, o
 - **"Please enter the correct plugin configuration"**: wrong address, invalid API key, or the player isn't running. Run the connection test first.
 - **"Please enable the plugin first"**: turn on the plugin's "Enabled" and save.
 - **User list is empty**: the configuration wasn't saved yet. Save, then refresh the page.
+- **The bound user was filled with a username**: `root` and `admin` are usernames, not user IDs. Pick from the list again, or enter the matching user ID and save — otherwise the library can't be read.
 - **No play records**: no bound user, or that user hasn't watched anything lately. Bind a user and sync again.
 - **Can't see sync progress**: it runs in the background — check the run log.
 - **Covers didn't update**: write-back failed or the original image is locked. Check the lock state in the player and retry.
