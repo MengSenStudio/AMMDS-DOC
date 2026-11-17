@@ -49,3 +49,10 @@ v1.6.34 正式发布了 **Windows 10/11 安装包**，让更多用户能够便�
 - 修复了 Windows 安装包在某些系统版本上的兼容性问题
 - 修复了 FnOS 离线安装包依赖检查不完整的问题
 - 修复了 Metatube 内置服务与代理配置冲突的问题
+
+---
+
+## 接着看
+
+- [发布 AMMDS v1.6.36 — Jav/欧美多媒体检索](../2025/251218-ammds-release-v1.6.36.md)
+- [AMMDS Launcher：Windows 原生客户端正式发布](../2026/260415-ammds-launcher-windows.md)

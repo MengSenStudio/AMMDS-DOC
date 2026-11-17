@@ -52,3 +52,10 @@ AMMDS v1.1.0 正式发布！这是 AMMDS 的首个 minor 版本升级，标志�
 - **小说管理**：新增小说类多媒体内容的管理支持
 
 请继续关注我们的后续版本更新！
+
+---
+
+## 接着看
+
+- [AMMDS v1.1 深度体验：插件助手、JavBus 与 3D Logo](../2025/251115-ammds-v1.1-feature-deepdive.md)
+- [Docker 部署 AMMDS 完整指南](../2025/251001-docker-deploy-ammds.md)
