@@ -11,9 +11,9 @@
     "message": "ガイド",
     "description": "Navbar item with label 指南"
   },
-  "item.label.开发平台": {
-    "message": "開発プラットフォーム",
-    "description": "Navbar item with label 开发平台"
+  "item.label.开放平台": {
+    "message": "オープンプラットフォーム",
+    "description": "Navbar item with label 开放平台"
   },
   "item.label.博客": {
     "message": "ブログ",

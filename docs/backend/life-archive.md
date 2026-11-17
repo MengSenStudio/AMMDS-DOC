@@ -1,5 +1,6 @@
 ---
 title: 生活档案
+sidebar_label: 生活档案
 description: 在后台记录纪念日、身材、健身和亲密生活：每个页面能做什么、字段怎么填、有哪些限制。
 sidebar_position: 5.5
 ---
@@ -235,4 +236,4 @@ BMI 的区间和页面上的标签一致：
 
 - [常见问题](../faq)
 - [个人资料、商城与登录安全](./account/overview)
-- [后台功能](/docs/backend)
+- [后台管理](/docs/backend)

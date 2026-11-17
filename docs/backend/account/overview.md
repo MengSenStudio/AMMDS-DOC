@@ -1,5 +1,6 @@
 ---
 title: 个人资料、商城与登录安全
+sidebar_label: 账号概览
 description: 用户中心改头像、资料与主页，修改密码；官方商城怎么下单；以及给 PT 站点填认证凭据。
 sidebar_position: 1
 ---

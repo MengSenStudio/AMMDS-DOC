@@ -1,5 +1,6 @@
 ---
 title: Install with Docker
+sidebar_label: Docker Install
 description: Install AMMDS from the official image — choosing an image, mapping ports, mounting directories, confirming startup and upgrading later.
 sidebar_position: 2
 ---

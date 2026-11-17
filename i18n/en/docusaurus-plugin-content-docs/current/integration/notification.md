@@ -1,5 +1,6 @@
 ---
 title: Send Notifications to Your Phone
+sidebar_label: Notifications
 description: Push AMMDS task messages out through Bark, Telegram or Webhook — settings tables, test buttons, and the three system-level switches every channel goes through.
 sidebar_position: 6
 ---

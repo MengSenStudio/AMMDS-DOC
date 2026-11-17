@@ -1,5 +1,6 @@
 ---
 title: 定时自动跑、任务记录与失败重试
+sidebar_label: 定时任务与记录
 description: 让扫描、刮削和后台作业按点自动跑，看懂总开关与时间表，跑完去哪看记录，失败了怎么重试、怎么清理。
 sidebar_position: 3
 ---

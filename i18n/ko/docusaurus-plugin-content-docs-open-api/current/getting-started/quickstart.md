@@ -1,5 +1,6 @@
 ---
 title: 첫 번째 호출
+sidebar_label: 첫 호출
 description: 브라우저와 명령줄에서 가장 작은 호출을 한 번씩 해 보고, 돌아온 내용의 항목이 무엇을 뜻하는지 확인합니다.
 sidebar_position: 3
 ---
@@ -158,6 +159,6 @@ curl -s -X POST http://192.168.1.10:8080/api/v1/movie/import/from-source \
 ## 다음에 볼 것
 
 - [먼저 열쇠부터 받기](./api-key.md)
-- [개발 플랫폼으로 할 수 있는 일](./overview.md)
+- [오픈 플랫폼으로 할 수 있는 일](./overview.md)
 
 페이지 나누기, 날짜 형식, 상태 코드 같은 공통 규칙은 '요청과 응답 읽는 법' 페이지에 모여 있습니다.

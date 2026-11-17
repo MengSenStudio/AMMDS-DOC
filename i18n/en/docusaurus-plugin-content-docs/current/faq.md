@@ -1,5 +1,6 @@
 ---
 title: "Common questions: by symptom"
+sidebar_label: FAQ
 description: The questions people hit most often, sorted by what you see — won't install, won't open, uploads fail, scraping returns nothing, subscriptions stall, restore errors, watermark, each with the cause and the fix.
 sidebar_position: 9
 ---

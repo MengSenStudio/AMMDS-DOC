@@ -1,5 +1,6 @@
 ---
 title: 资讯库
+sidebar_label: 资讯库
 description: 在媒体管理最后的资讯库里筛选、批量删除订阅抓来的资讯，或自己创作图文资讯；支持 Markdown 正文、封面上传和发布时间，发布后在前台资讯页展示。
 sidebar_position: 5
 ---

@@ -1,5 +1,6 @@
 ---
 title: 系列、厂牌与标签
+sidebar_label: 系列与标签
 description: 把多部作品打包成系列、让片商自动认领作品、全站共用的标签库怎么维护，以及各自的删除边界。
 sidebar_position: 3
 ---

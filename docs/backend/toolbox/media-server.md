@@ -1,5 +1,6 @@
 ---
 title: 媒体服务器：库与封面
+sidebar_label: 媒体服务器工具
 description: 在工具箱的库管理里查看 Jellyfin / Emby 媒体库的条目数与物理路径，刷新元数据与图片、移除封面、用文本或作品图生成新封面，并逐层进入库内给文件夹换封面。
 sidebar_position: 2
 ---

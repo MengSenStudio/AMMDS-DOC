@@ -1,5 +1,6 @@
 ---
 title: Common endpoints at a glance
+sidebar_label: Endpoint Reference
 description: One table listing the commonly used open API endpoints - address, what it does, what parameters it needs and what it returns - plus request examples and field notes.
 sidebar_position: 2
 ---

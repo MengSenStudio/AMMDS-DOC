@@ -1,5 +1,6 @@
 ---
 title: 判別を助ける小さな道具
+sidebar_label: 補助ツール
 description: AMMDS の補助ツール、高徳地図・クラウドストレージ・DeepSeek・FFmpeg・FlareSolverr・MeiliSearch・翻訳・VibeVoice について、それぞれ何を解決し、どう設定するかを説明します。
 sidebar_position: 7
 ---

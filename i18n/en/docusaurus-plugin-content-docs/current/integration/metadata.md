@@ -1,5 +1,6 @@
 ---
 title: Where Film Data Comes From
+sidebar_label: Metadata
 description: All of AMMDS's film data sources in one place — what each one gives you, what to prepare, how to enable it, and how priority and re-filling work when several are on.
 sidebar_position: 2
 ---

@@ -1,5 +1,6 @@
 ---
 title: Library health check
+sidebar_label: Library Health Check
 description: Open the health check from your avatar menu to find subscription problems, broken playback progress, unusable storage folders and missing metadata, fix them by severity, and review past runs.
 sidebar_position: 4
 ---

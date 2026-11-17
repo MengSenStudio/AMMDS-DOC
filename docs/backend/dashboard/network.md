@@ -1,5 +1,6 @@
 ---
 title: 上不了网？先查这里
+sidebar_label: 网络诊断
 description: 天气、刮削、消息推送这些要联网的功能不工作时，用工作台的连通性检查一步步查出卡在哪。
 sidebar_position: 2
 ---

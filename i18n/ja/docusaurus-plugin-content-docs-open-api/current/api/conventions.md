@@ -1,5 +1,6 @@
 ---
 title: リクエストとレスポンスの読み方
+sidebar_label: API 規約
 description: オープン API の共通の決まりをやさしく解説します。住所の組み立て方、返ってくる中身の形、ステータスコード、日時の書式、複数値の項目の読み方。
 sidebar_position: 1
 ---

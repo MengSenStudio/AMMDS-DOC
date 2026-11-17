@@ -1,5 +1,6 @@
 ---
 title: 인터넷이 안 되나요? 먼저 여기를
+sidebar_label: 네트워크 진단
 description: 날씨, 작품 정보, 알림처럼 인터넷이 필요한 기능이 동작하지 않을 때 홈 화면의 연결 점검으로 막힌 곳을 찾습니다.
 sidebar_position: 2
 ---

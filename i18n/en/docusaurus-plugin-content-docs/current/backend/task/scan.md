@@ -1,5 +1,6 @@
 ---
 title: "Scanning: let AMMDS find your files"
+sidebar_label: File Scan
 description: Create a scan task, tell AMMDS which folders to look in, which files to skip, where to put them, and how to run it on a schedule.
 sidebar_position: 1
 ---

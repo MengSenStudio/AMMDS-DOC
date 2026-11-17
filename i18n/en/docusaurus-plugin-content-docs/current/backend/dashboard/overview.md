@@ -1,5 +1,6 @@
 ---
 title: "Your home screen: what you see when you open AMMDS"
+sidebar_label: Dashboard
 description: What each card on the first screen shows, where its numbers come from, and what the three leaderboards are for.
 sidebar_position: 1
 ---

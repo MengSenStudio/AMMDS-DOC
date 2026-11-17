@@ -1,5 +1,6 @@
 ---
 title: 메시지, 피드, 공유와 연동
+sidebar_label: 정보 센터
 description: 정보 센터의 네 가지 일. 시스템 메시지 확인, 외부 피드 구독, 항목 공유, 다른 AMMDS와 친구 맺기.
 sidebar_position: 1
 ---

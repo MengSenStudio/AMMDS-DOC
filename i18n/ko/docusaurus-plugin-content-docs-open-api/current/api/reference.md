@@ -1,5 +1,6 @@
 ---
 title: 자주 쓰는 인터페이스 한눈에 보기
+sidebar_label: 엔드포인트 목록
 description: 자주 쓰는 오픈 API를 한 장의 표로 모았습니다. 주소, 쓰임새, 필요한 값, 돌아오는 것과 함께 요청 예시와 항목 설명을 담았습니다.
 sidebar_position: 2
 ---

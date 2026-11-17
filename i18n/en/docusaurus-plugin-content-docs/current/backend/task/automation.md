@@ -1,5 +1,6 @@
 ---
 title: Scheduled runs, task history and retries
+sidebar_label: Scheduled Tasks
 description: Let scans, scraping and background jobs run on a schedule, understand the master switch and the timetable, find the records afterwards, and learn how to retry and clean up.
 sidebar_position: 3
 ---

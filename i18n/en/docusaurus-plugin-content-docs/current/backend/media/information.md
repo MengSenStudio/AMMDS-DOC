@@ -1,5 +1,6 @@
 ---
 title: Information library
+sidebar_label: Info Library
 description: Filter and bulk-delete subscription articles in the information library at the end of the media menu, or write your own with Markdown, a cover and a publish time, then see it on the public information page.
 sidebar_position: 5
 ---

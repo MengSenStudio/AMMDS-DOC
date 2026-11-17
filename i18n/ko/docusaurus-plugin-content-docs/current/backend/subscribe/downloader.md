@@ -1,5 +1,6 @@
 ---
 title: 내려받기와 등록
+sidebar_label: 다운로드와 입고
 description: 자료를 다운로더로 보낸 뒤의 흐름. 저장 위치, 붙는 표시, 진행 상황을 보는 곳, 작업을 직접 추가하고 멈추고 지우는 방법.
 sidebar_position: 2
 ---

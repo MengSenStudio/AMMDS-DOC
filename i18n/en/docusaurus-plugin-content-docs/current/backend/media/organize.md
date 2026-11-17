@@ -1,5 +1,6 @@
 ---
 title: Series, studios and tags
+sidebar_label: Series & Tags
 description: How to group films into a series, let studios claim films automatically, and maintain the site-wide tag library — plus what each delete does and doesn't affect.
 sidebar_position: 3
 ---

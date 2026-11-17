@@ -1,5 +1,6 @@
 ---
 title: 漫画と小説
+sidebar_label: コミックと小説
 description: 漫画や小説の本を作り、画像や本文を入れ、ファイルにまとめて書き出す方法と、読書の進捗がどこに残るかを説明します。
 sidebar_position: 2
 ---

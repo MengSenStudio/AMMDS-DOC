@@ -1,5 +1,6 @@
 ---
 title: Controlling AMMDS from Telegram
+sidebar_label: Telegram Commands
 description: Once the Telegram bot is connected, search for films, subscribe by ID, check libraries and downloads, run scans and log in to 115 from the chat window, with role-based permissions and confirmations for risky actions.
 sidebar_position: 8
 ---

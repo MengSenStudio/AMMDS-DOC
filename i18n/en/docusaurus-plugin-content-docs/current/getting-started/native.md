@@ -1,5 +1,6 @@
 ---
 title: Run it directly on Windows or Linux
+sidebar_label: Local Install
 description: Run the AMMDS binary program without Docker — downloading the release package for your system, start commands, working directory and data locations, changing the port, setting memory limits and upgrading.
 sidebar_position: 3
 ---

@@ -1,5 +1,6 @@
 ---
 title: No internet? Start here
+sidebar_label: Network Diagnostics
 description: When weather, film info or notifications stop working, use the connectivity check on the home screen to find where it breaks.
 sidebar_position: 2
 ---

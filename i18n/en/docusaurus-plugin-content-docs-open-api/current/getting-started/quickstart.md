@@ -1,5 +1,6 @@
 ---
 title: Your first call
+sidebar_label: First Call
 description: Make one minimal call in a browser and one from the command line, and learn what every field in the answer means.
 sidebar_position: 3
 ---
@@ -158,6 +159,6 @@ The `data` in the answer is the ID of the film after import.
 ## Next
 
 - [Get a key first](./api-key.md)
-- [What the developer platform can do](./overview.md)
+- [What the open platform can do](./overview.md)
 
 For the general rules - pagination, date formats, status codes - see "How to read requests and responses".

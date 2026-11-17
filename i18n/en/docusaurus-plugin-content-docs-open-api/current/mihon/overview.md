@@ -1,5 +1,6 @@
 ---
 title: Read your comics in a reader app
+sidebar_label: Comic Reader
 description: "For everyday users - how to read the comics stored in AMMDS from a reader app such as Mihon or Tachiyomi: which app to install, what to fill in, and what each error means."
 sidebar_position: 1
 ---

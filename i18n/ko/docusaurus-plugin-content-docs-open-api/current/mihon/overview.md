@@ -1,5 +1,6 @@
 ---
 title: 만화 리더로 만화 보기
+sidebar_label: 만화 리더
 description: 일반 사용자를 위해 Mihon이나 Tachiyomi 같은 리더로 AMMDS의 만화를 읽는 법을 설명합니다. 무엇을 깔고, 무엇을 적고, 어떤 표시가 뜨면 무엇이 원인인지.
 sidebar_position: 1
 ---

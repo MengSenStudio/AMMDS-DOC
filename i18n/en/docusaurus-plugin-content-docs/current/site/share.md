@@ -1,5 +1,6 @@
 ---
 title: Sharing, the Store, and Personal Pages
+sidebar_label: Share & Profile
 description: How share links are created and opened, password and expiry rules, the import request flow, every step of shopping from browsing to checkout, plus login entries, public profile themes, and profile settings — all on one page.
 sidebar_position: 3
 ---
@@ -288,7 +289,7 @@ The top bar also has language switching, light/dark toggle, fullscreen button, a
 
 | Element | Details |
 | --- | --- |
-| Account / password | Placeholders read "Admin account" / "Admin password"; the password is encrypted with an RSA public key before submission |
+| Account / password | Placeholder text is "Admin account" / "Admin password". When an RSA public key is configured in the backend, the password is encrypted with it before submission; if no key is set or the key is invalid, it is submitted as plaintext. |
 | Privacy policy & forgot password | The privacy policy must be checked to log in, otherwise "Please read and agree to the privacy policy first"; "Forgot password" opens a reset dialog using the recovery key |
 | Other login methods | "Log in with Passkey" and "Unified login" appear only when the backend enables them; unified login opens an app-picker dialog and completes third-party auth in a new window |
 | Two-factor | For accounts with 2FA enabled, after the password check you enter a 6-digit code or a recovery code |

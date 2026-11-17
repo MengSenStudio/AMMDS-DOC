@@ -1,5 +1,6 @@
 ---
 title: 설치 방법부터 고르기
+sidebar_label: 설치 방식
 description: AMMDS가 사용자에게 내놓는 것은 Docker 이미지와 바로 실행하는 바이너리 프로그램, 두 가지뿐입니다. 둘 다 GraalVM Native Image로 묶어 Java를 따로 설치하지 않아도 됩니다. 이 글에서 하나를 고르도록 돕고, 포트와 자료 디렉터리에 공통으로 적용되는 약속을 알려 줍니다.
 sidebar_position: 1
 ---

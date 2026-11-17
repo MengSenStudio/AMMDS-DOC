@@ -1,5 +1,6 @@
 ---
 title: "Scraping: filling in film details"
+sidebar_label: Metadata Scraping
 description: Add covers, descriptions, cast and tags to scanned films, generate info files and images, and file everything by your format — including gap fill and every scraping setting.
 sidebar_position: 2
 ---

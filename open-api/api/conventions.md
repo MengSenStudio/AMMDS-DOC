@@ -1,5 +1,6 @@
 ---
 title: 请求和返回怎么读
+sidebar_label: 接口约定
 description: 用大白话讲清楚开放接口的通用规则：地址怎么拼、返回包长什么样、错误码怎么看、时间和多值字段怎么读。
 sidebar_position: 1
 ---

@@ -1,5 +1,6 @@
 ---
 title: 让资源自动下载
+sidebar_label: 下载器
 description: 把 qBittorrent、Transmission 接到 AMMDS 上承接下载任务，并用 IYUU 给已有的种子做辅种；含每一项的设置项说明与分工。
 sidebar_position: 4
 ---

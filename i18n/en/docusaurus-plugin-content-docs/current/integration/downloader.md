@@ -1,5 +1,6 @@
 ---
 title: Download Resources Automatically
+sidebar_label: Downloaders
 description: Connect qBittorrent and Transmission to AMMDS to handle downloads, and use IYUU to cross-seed torrents you already have — with settings tables and who does what.
 sidebar_position: 4
 ---

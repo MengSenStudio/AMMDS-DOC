@@ -1,5 +1,6 @@
 ---
 title: 資源を自動でダウンロードする
+sidebar_label: ダウンローダー
 description: qBittorrent と Transmission を AMMDS につないでダウンロードを担わせ、IYUU で既存のトレントを補植する方法。それぞれの設定項目の説明と役割分担を含みます。
 sidebar_position: 4
 ---

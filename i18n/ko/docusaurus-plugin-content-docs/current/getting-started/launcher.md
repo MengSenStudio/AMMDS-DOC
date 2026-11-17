@@ -1,5 +1,6 @@
 ---
 title: Windows 설치 패키지(런처) 사용하기
+sidebar_label: Windows 런처
 description: "공식 설치 패키지로 Windows에 AMMDS 설치하기: 다운로드, 설치, 트레이 관리, 자동 시작, 데이터 위치, 업그레이드와 제거, 그리고 자주 묻는 문제까지."
 sidebar_position: 4
 ---

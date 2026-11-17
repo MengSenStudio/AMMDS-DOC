@@ -1,5 +1,6 @@
 ---
 title: 下载与入库
+sidebar_label: 下载与入库
 description: 资源推送到下载器后会发生什么：写到哪个目录、带什么标记、在哪里看进度，以及怎么手动新建、暂停和删除任务。
 sidebar_position: 2
 ---

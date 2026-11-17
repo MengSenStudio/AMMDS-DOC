@@ -1,5 +1,6 @@
 ---
 title: Small Tools That Improve Recognition
+sidebar_label: Auxiliary Tools
 description: "AMMDS's auxiliary tools — AMap, Cloud Storage, DeepSeek, FFmpeg, FlareSolverr, MeiliSearch, Translation and VibeVoice: what each solves and how to configure it."
 sidebar_position: 7
 ---

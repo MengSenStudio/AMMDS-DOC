@@ -1,5 +1,6 @@
 ---
 title: 만화와 소설
+sidebar_label: 만화와 소설
 description: 만화·소설 책을 만들고, 이미지나 본문을 넣고, 파일로 정리해 내보내는 방법과 읽은 위치가 어디에 남는지 다룹니다.
 sidebar_position: 2
 ---

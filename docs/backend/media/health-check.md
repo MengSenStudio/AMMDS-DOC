@@ -1,5 +1,6 @@
 ---
 title: 片库体检
+sidebar_label: 媒体库健康检查
 description: 从头像菜单进入片库体检，查看订阅异常、播放进度失效、存储目录不可用、元数据缺失等问题，按严重度逐条修复，并回看历史体检记录。
 sidebar_position: 4
 ---

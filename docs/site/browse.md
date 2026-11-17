@@ -1,5 +1,6 @@
 ---
 title: 浏览影片、剧集、演员与漫画小说
+sidebar_label: 内容浏览
 description: 前台五个内容库怎么翻、怎么筛、详情页能看到什么，以及漫画与小说阅读器的操作与进度保存方式，一张表看懂。
 sidebar_position: 2
 ---

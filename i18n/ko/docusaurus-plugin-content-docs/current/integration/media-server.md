@@ -1,5 +1,6 @@
 ---
 title: TV에서 보도록 동기화하기
+sidebar_label: 미디어 서버
 description: Jellyfin이나 Emby를 AMMDS에 붙여 정리한 표지·줄거리·배우 정보를 플레이어로 넘기는 방법. 양쪽으로 오가는 것과 절대 일어나지 않는 것도 설명합니다.
 sidebar_position: 5
 ---

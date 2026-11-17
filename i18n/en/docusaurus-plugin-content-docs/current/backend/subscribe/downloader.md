@@ -1,5 +1,6 @@
 ---
 title: Downloading and filing
+sidebar_label: Download & Import
 description: "What happens after a resource is pushed to the downloader: which directory it lands in, what tags it carries, where to watch progress, and how to add, pause or delete tasks."
 sidebar_position: 2
 ---

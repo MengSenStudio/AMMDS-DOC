@@ -1,5 +1,6 @@
 ---
 title: 扫描：让 AMMDS 认识你的文件
+sidebar_label: 文件扫描
 description: 建一个扫描任务，告诉 AMMDS 去哪些目录找视频、哪些不要、文件怎么搬，以及怎么让它自己定时跑。
 sidebar_position: 1
 ---

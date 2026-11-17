@@ -1,5 +1,6 @@
 ---
 title: 판별을 돕는 작은 도구
+sidebar_label: 보조 도구
 description: AMMDS의 보조 도구인 Amap, 클라우드 저장소, DeepSeek, FFmpeg, FlareSolverr, MeiliSearch, 번역, VibeVoice가 각각 무엇을 해결하고 어떻게 설정하는지 설명합니다.
 sidebar_position: 7
 ---

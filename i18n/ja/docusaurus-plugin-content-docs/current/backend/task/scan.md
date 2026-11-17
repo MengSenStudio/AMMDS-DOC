@@ -1,5 +1,6 @@
 ---
 title: スキャン：AMMDS にファイルを覚えさせる
+sidebar_label: ファイルスキャン
 description: スキャンタスクを作り、どのフォルダを見るか、どのファイルを除外するか、どこへ置くか、どう自動実行するかを設定します。
 sidebar_position: 1
 ---

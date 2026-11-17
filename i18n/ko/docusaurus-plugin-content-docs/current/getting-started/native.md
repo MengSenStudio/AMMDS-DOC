@@ -1,5 +1,6 @@
 ---
 title: Windows / Linux에서 직접 실행하기
+sidebar_label: 로컬 설치
 description: Docker 없이 AMMDS 바이너리 프로그램을 바로 실행합니다. 자기 시스템에 맞는 배포판 받기, 실행 명령, 작업 폴더와 자료 위치, 포트 바꾸기, 메모리 설정, 버전 올리기를 담았습니다.
 sidebar_position: 3
 ---

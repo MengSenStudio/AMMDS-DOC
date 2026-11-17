@@ -1,5 +1,6 @@
 ---
 title: "홈 화면: 처음 열면 보이는 것들"
+sidebar_label: 대시보드
 description: 로그인 직후 첫 화면의 각 카드가 무엇을 보여주는지, 숫자의 출처, 세 가지 순위표의 쓰임새를 설명합니다.
 sidebar_position: 1
 ---

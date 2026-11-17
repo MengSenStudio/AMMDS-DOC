@@ -1,5 +1,6 @@
 ---
 title: Where to Find Resources
+sidebar_label: Indexers
 description: "All of AMMDS's site resource connections — M-Team, NexusPHP (with KamePT), Rousi, FSM, Prowlarr and BitMagnet: what each is, whether you need an account, and how to fill in the settings."
 sidebar_position: 3
 ---
@@ -78,7 +79,7 @@ NexusPHP is a widely used site platform. This plugin is **one plugin for many si
 | Item | Detail |
 | --- | --- |
 | Where | Integrations → Site resources → NexusPHP |
-| Site requirement | Site version 1.9.0 or above (check the footer for `Powered by NexusPHP`) |
+| Site version | The page notes compatibility with NexusPHP 1.9.0+ (check the footer for `Powered by NexusPHP`). The app does not verify the site version; treat this as a reference only. Older sites may be incompatible and need checking on your own. |
 | Site token | Created under the site's control panel → settings; needs at least: list torrents, view torrent details, view basic user info |
 
 ### Settings (plugin level)
@@ -277,7 +278,7 @@ BitMagnet isn't in the subscription search order, so automatic subscription down
 - **Connection test fails**: check protocol and port; don't use `127.0.0.1` when AMMDS runs in a container; confirm the machine can reach the internet.
 - **Found but won't download**: usually an empty or expired passkey — fetch a new one at the site.
 - **"Configuration missing"**: address or token is empty; fill it in, save, and search again.
-- **Health check fails or "insufficient permission"**: wrong address, a token copied only partly, a token without the needed rights, or a site below version 1.9.0. Generate a new token at the site rather than retrying the same one.
+- **Health check fails or "insufficient permission"**: wrong address, a token copied only partly, or a token without the needed rights. Generate a new token at the site rather than retrying the same one.
 - **FSM results never appear**: FSM isn't in the default order; add `FSM` to the subscription search order if you need it.
 - **Account protection notices keep arriving**: sign in to the site in a browser once; you can also turn the notice off.
 

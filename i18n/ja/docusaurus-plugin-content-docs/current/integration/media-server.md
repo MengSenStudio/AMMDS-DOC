@@ -1,5 +1,6 @@
 ---
 title: テレビで見られるように同期する
+sidebar_label: メディアサーバー
 description: Jellyfin か Emby を AMMDS につなぎ、整理した表紙・あらすじ・出演者情報をプレイヤーへ渡す方法。両方向で同期できるものと、決して起きないことを説明します。
 sidebar_position: 5
 ---

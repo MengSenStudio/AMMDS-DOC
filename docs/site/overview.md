@@ -1,5 +1,6 @@
 ---
 title: 访客看到的页面
+sidebar_label: 站点概览
 description: 前台站点是给访客和登录用户看的浏览入口，本页说明它由哪些页面组成、访客和登录用户能看到什么差别，以及资讯列表与详情怎么看。
 sidebar_position: 1
 ---

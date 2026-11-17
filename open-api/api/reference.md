@@ -1,5 +1,6 @@
 ---
 title: 常用接口速查
+sidebar_label: 接口速查表
 description: 一张表列出常用开放接口的地址、用途、要什么参数、返回什么，并附上请求示例和字段说明。
 sidebar_position: 2
 ---

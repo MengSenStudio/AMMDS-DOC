@@ -1,5 +1,6 @@
 ---
 title: 用 Telegram 遥控 AMMDS
+sidebar_label: Telegram 指令
 description: 配好 Telegram 机器人后，可以在聊天窗口里检索影片、订阅番号、查看媒体库与下载任务、跑扫描、扫码登录 115，并按角色控制权限与危险操作。
 sidebar_position: 8
 ---

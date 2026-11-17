@@ -1,5 +1,6 @@
 ---
 title: スマートフォンに通知を送る
+sidebar_label: 通知
 description: Bark、Telegram、Webhook で AMMDS の処理メッセージを外に届ける方法。各経路の設定項目とテストボタン、そしてすべての経路が通る三つのシステム側スイッチを説明します。
 sidebar_position: 6
 ---

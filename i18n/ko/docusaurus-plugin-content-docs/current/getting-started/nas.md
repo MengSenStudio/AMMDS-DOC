@@ -1,5 +1,6 @@
 ---
 title: NAS에 설치하기
+sidebar_label: NAS 설치
 description: FnOS, QNAP 같은 NAS에 AMMDS를 넣습니다. 앱 패키지와 Docker 중 고르는 법, 설치 절차, 디렉터리 계획, NAS에서 흔한 증상을 담았습니다.
 sidebar_position: 5
 ---

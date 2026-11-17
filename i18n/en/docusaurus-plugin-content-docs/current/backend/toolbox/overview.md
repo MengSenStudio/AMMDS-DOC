@@ -1,5 +1,6 @@
 ---
 title: "Toolbox: batch-processing files"
+sidebar_label: Toolbox
 description: "Eight toolbox tools in one line each: managing downloads, subtitling and converting video, cropping posters, organising files on the server, syncing data to your player."
 sidebar_position: 1
 ---

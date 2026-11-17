@@ -336,7 +336,7 @@ const config: Config = {
           position: "left",
         },
         {
-          label: "开发平台",
+          label: "开放平台",
           type: "docSidebar",
           sidebarId: "openApiSidebar",
           docsPluginId: "open-api",
@@ -371,6 +371,10 @@ const config: Config = {
             {
               label: "指南",
               to: "/docs/intro",
+            },
+            {
+              label: "开放平台",
+              to: "/open-api/getting-started/overview",
             },
           ],
         },

@@ -1,5 +1,6 @@
 ---
 title: Sync to the TV
+sidebar_label: Media Servers
 description: Connect Jellyfin or Emby to AMMDS so your tidy covers, descriptions and cast reach your player — plus what syncs both ways and what never happens.
 sidebar_position: 5
 ---

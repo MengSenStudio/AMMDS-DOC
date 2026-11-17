@@ -1,5 +1,6 @@
 ---
 title: 消息、RSS、分享与实例互通
+sidebar_label: 信息中心
 description: 信息中心四件事：看系统消息、订阅外部资讯、生成分享链接给别人、把两个 AMMDS 站点连成好友。
 sidebar_position: 1
 ---

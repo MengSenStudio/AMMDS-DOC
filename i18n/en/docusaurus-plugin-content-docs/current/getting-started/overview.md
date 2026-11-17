@@ -1,5 +1,6 @@
 ---
 title: Choose an install method
+sidebar_label: Installation Options
 description: AMMDS ships to users in only two forms — a Docker image and a binary you run directly — both packaged with GraalVM Native Image and needing no Java. This page helps you pick one and explains the shared rules for ports and data directories.
 sidebar_position: 1
 ---

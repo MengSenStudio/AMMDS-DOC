@@ -1,5 +1,6 @@
 ---
 title: 漫画リーダーで漫画を読む
+sidebar_label: 漫画リーダー
 description: 一般の方向けに、Mihon や Tachiyomi などのリーダーで AMMDS の漫画を読む手順を説明します。どれを入れるか、何を書くか、どんな表示が出たら何が原因か。
 sidebar_position: 1
 ---

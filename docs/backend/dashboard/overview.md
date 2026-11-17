@@ -1,5 +1,6 @@
 ---
 title: 工作台：一开门看到什么
+sidebar_label: 工作台概览
 description: 登录后第一屏每张卡片在看什么、数字从哪来，以及三个榜单分别看什么、怎么用。
 sidebar_position: 1
 ---

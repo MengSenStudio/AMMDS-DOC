@@ -1,5 +1,6 @@
 ---
 title: ダウンロードと取り込み
+sidebar_label: ダウンロードと取り込み
 description: 資源をダウンローダへ送った後の流れ。保存先、付く印、進捗の見方、タスクの追加・一時停止・削除の手順。
 sidebar_position: 2
 ---

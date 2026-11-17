@@ -1,5 +1,6 @@
 ---
 title: 影片、剧集与演员
+sidebar_label: 影视资料库
 description: 影视、剧集、演员三个库怎么找记录、补资料、改字段、管图片、合并删除，以及剧集的季集与文件绑定。
 sidebar_position: 1
 ---

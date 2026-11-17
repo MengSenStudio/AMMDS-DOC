@@ -1,5 +1,6 @@
 ---
 title: Finding resources and subscriptions
+sidebar_label: Search & Subscribe
 description: Search enabled sites and magnet indexes, filter the results and push them to your downloader; use subscriptions when you want to track an ID over time.
 sidebar_position: 1
 ---

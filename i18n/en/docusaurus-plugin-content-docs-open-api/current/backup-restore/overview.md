@@ -1,5 +1,6 @@
 ---
 title: What's inside a backup package
+sidebar_label: Backup Package
 description: For anyone writing their own backup script or inspecting a backup's contents - how the package is built, how images are handled, how records are matched on import, and which packages are rejected.
 sidebar_position: 1
 ---
@@ -109,6 +110,6 @@ If any of the following is true, the whole import is refused and **no existing d
 
 ## The full specification
 
-This page covers the essentials. The complete directory layout, the manifest and data field definitions, the image mapping rules and the import rules are in the backup package structure document in the source repository: https://github.com/QYG2297248353/AMMDS-Docker
+This page covers the essentials. The complete directory layout, the manifest and data field definitions, the image mapping rules and the import rules are in [Backup package spec](./spec.md) in the same folder; the source-repository document is also kept here: https://github.com/QYG2297248353/AMMDS-Docker
 
-The step-by-step guides for building a package by hand, or having AI produce one, are in the same repository.
+To have AI turn crawled data into a standard backup package, follow [AI production guide](./ai-guide.md): answer four questions, copy one prompt, then check the delivery. Template repository: https://github.com/QYG2297248353/AMMDS-BackupPackage.git

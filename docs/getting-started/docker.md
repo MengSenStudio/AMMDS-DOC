@@ -1,5 +1,6 @@
 ---
 title: 用 Docker 安装
+sidebar_label: Docker 安装
 description: 用官方镜像安装 AMMDS：镜像怎么选、端口怎么映射、目录怎么挂载、怎么确认启动成功、以后怎么升级。
 sidebar_position: 2
 ---
@@ -136,7 +137,7 @@ docker logs -f AMMDS
 | 自动发现开关与端口（`AMMDS_DISCOVERY_ENABLED` / `AMMDS_DISCOVERY_PORT` / `AMMDS_DISCOVERY_ANNOUNCE_ENABLED` / `AMMDS_DISCOVERY_ANNOUNCE_PORT`） | 能不能让客户端自动找到服务，用哪两个 UDP 端口 | 不填按默认开启；不映射 UDP 端口就发现不到，只能手动填地址 | 要 |
 | 内存上限（`AMMDS_MAX_HEAP`） | 程序最多能用多少内存 | 不填按容器内存限额自动算，一般不用改 | 要 |
 
-更多启动设置见[想改端口、上传大小？看这张表](./settings.md)。
+更多启动设置见[环境变量](./settings.md)。
 
 ## 怎么升级
 
@@ -156,11 +157,11 @@ docker logs -f AMMDS
 | 写不进媒体目录 | 容器内用户和主机目录属主不一致 | 调整 `PUID` / `PGID`，或修正目录权限 |
 | 客户端发现不到服务 | 只映射了 TCP 端口 | 加上两个 UDP 映射，或在客户端手动填地址 |
 
-- **上面四条都对不上**：先看日志 `docker logs AMMDS`，再到[常见问题：按现象找答案](../faq.md)按现象找。
+- **上面四条都对不上**：先看日志 `docker logs AMMDS`，再到[常见问题](../faq.md)按现象找。
 - **确认配置有没有生效**：打开工作台「系统信息」卡片看监听地址和版本号；插件是否连通在头像菜单的**系统检查**里看。
 
 ## 接着看
 
 - [第一次打开：登录和基本设置](./first-login.md)
-- [想改端口、上传大小？看这张表](./settings.md)
+- [环境变量](./settings.md)
 - [十分钟整理好第一批影片](./first-library.md)

@@ -1,5 +1,6 @@
 ---
 title: Get a key first
+sidebar_label: API Key
 description: What an API key is, how to switch on the open API and create a key, how to send it with a request, and what to do if it is lost or leaks.
 sidebar_position: 2
 ---
@@ -8,7 +9,7 @@ sidebar_position: 2
 
 Before another program can read your AMMDS data, it needs a **key**. This page explains what the key is, how to get one, how to look after it, and what to do if it goes missing.
 
-Not sure you need one? Start with [What the developer platform can do](./overview.md).
+Not sure you need one? Start with [What the open platform can do](./overview.md).
 
 ## First, the words
 
@@ -39,7 +40,7 @@ The request must carry a valid `x-api-key` **and** the open API switch must be o
 5. **Copy the key straight away** after saving. Once the page is closed you cannot see it in full again.
 
 :::note[Key types are separate]
-Key Management also offers the types "AMMDS Assistant" and "Mihon Extension". **Only X-API-KEY** works on `/api/v1`. A Mihon code only works on `/api/mihon`. The two cannot be swapped.
+Key Management also offers the types "AMMDS Assistant" and "Mihon Extension". A **Mihon** code only works on `/api/mihon` and cannot call `/api/v1`; every other type (including X-API-KEY and AMMDS Assistant) technically works on `/api/v1`. For the open API, **X-API-KEY** is still recommended — its purpose is clearest and it is the easiest to troubleshoot.
 :::
 
 ### Step 3: send the key with the request
@@ -61,9 +62,9 @@ curl -H "x-api-key: <your key>" \
 
 | Setting | What to fill in | If you leave it out or get it wrong |
 | --- | --- | --- |
-| Open API switch | On, under System → System Config, config key `GLOBAL_OPEN_API` | Off means a perfectly good key still gets refused |
+| Open API switch | Confirm it is on under System → System Config, config key `GLOBAL_OPEN_API` (on by default) | Off means a perfectly good key still gets refused |
 | Key name | Anything; the purpose is the most useful choice | No effect on use, just harder to tell keys apart later |
-| Key type | Must be **X-API-KEY** | Any other type is rejected on `/api/v1` |
+| Key type | **X-API-KEY** recommended | Mihon type cannot be used on `/api/v1`; other types work but are not recommended |
 | Key value | The whole string you copied when creating it | A missing character or a stray space breaks authentication |
 | Header name | Must be `x-api-key` | `api-key` or `X_API_KEY` is not recognised |
 
@@ -119,4 +120,4 @@ Work through these in order:
 ## Next
 
 - [Your first call](./quickstart.md)
-- [What the developer platform can do](./overview.md)
+- [What the open platform can do](./overview.md)

@@ -1,5 +1,6 @@
 ---
 title: 找资源与订阅
+sidebar_label: 资源搜索与订阅
 description: 用关键词在已启用的站点与磁力索引里找资源、按条件筛选并推送下载；想长期盯着某个番号就改用订阅。
 sidebar_position: 1
 ---

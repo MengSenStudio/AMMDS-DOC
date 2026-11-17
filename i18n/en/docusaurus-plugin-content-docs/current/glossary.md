@@ -1,5 +1,6 @@
 ---
 title: Words you might not know
+sidebar_label: Glossary
 description: Plain-language explanations of the terms used in AMMDS docs and screens, grouped by topic, with what happens if you fill them in wrong.
 sidebar_position: 1
 ---
@@ -69,7 +70,7 @@ Press `Ctrl` + `F` to search this page. If a word isn't here, try [Common questi
 | Word | What it means | Where you'll see it |
 | --- | --- | --- |
 | Token | A string that proves who you are when calling an external service. **Wrong value**: the service refuses the request, the connection test fails, and no data comes back. | Plugin config, integrations |
-| API Key | The same idea as a token under a different name. Wrong value, same failure. | Plugin config, developer platform |
+| API Key | The same idea as a token under a different name. Wrong value, same failure. | Plugin config, open platform |
 | Key | A general word for a secret string that proves identity or encrypts data. AMMDS also has key management, which issues different key types for external apps. Pick the right type, or the other side keeps saying "unauthorised". | Key management, profile |
 | Licence | The record showing this deployment is authorised. Not activated only means a watermark; nothing gets locked. A trial is available once per set of data. | Profile → Licence |
 | Watermark | The mark shown while unlicensed. Display only; no feature is affected. | Every page |

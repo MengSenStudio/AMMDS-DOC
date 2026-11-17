@@ -1,5 +1,6 @@
 ---
 title: 备份与恢复
+sidebar_label: 备份与恢复
 description: 把影视、演员、漫画、小说的资料导出成备份包并在另一台机器上恢复，也支持用分享链接导入和把配置存到云端。
 sidebar_position: 2
 ---

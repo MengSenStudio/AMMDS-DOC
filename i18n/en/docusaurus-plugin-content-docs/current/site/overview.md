@@ -1,5 +1,6 @@
 ---
 title: The Pages Visitors See
+sidebar_label: Site Overview
 description: The public site is the browsing entrance for visitors and signed-in users. This page explains which pages it has, what visitors can see versus users, and how the news section works.
 sidebar_position: 1
 ---

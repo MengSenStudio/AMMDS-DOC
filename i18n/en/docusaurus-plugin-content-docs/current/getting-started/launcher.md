@@ -1,5 +1,6 @@
 ---
 title: Using the Windows installer (Launcher)
+sidebar_label: Windows Launcher
 description: "Install AMMDS on Windows with the official installer: download, installation, tray management, auto-start, where your data lives, upgrading and uninstalling, plus common installer issues."
 sidebar_position: 4
 ---

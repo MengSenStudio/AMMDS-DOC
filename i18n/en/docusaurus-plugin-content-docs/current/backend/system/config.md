@@ -1,5 +1,6 @@
 ---
 title: Every system setting explained
+sidebar_label: System Settings
 description: "All settings in the seven sections of System Config: what they control, how to fill them, whether a restart is needed, and what happens if you leave them."
 sidebar_position: 1
 ---

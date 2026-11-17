@@ -1,5 +1,6 @@
 ---
 title: 同步到电视上看
+sidebar_label: 媒体服务器
 description: 把 Jellyfin 或 Emby 接到 AMMDS 上，让整理好的封面、简介与演员资料同步到播放器，并说明两边能同步什么、不能做什么。
 sidebar_position: 5
 ---

@@ -1,5 +1,6 @@
 ---
 title: 刮削：自动补齐影片信息
+sidebar_label: 元数据刮削
 description: 给扫进来的影片补上封面、简介、演员和标签，生成说明文件与图片，并按格式整理好；含查漏补缺和各项刮削设置。
 sidebar_position: 2
 ---

@@ -1,5 +1,6 @@
 ---
 title: 接外部服务，一共三步
+sidebar_label: 集成概览
 description: 说明集成应用是什么、六类集成各管什么、接入一个外部服务的通用三步流程，以及哪些必须配、哪些可选配。
 sidebar_position: 1
 ---
@@ -20,16 +21,16 @@ AMMDS 自己不生产影片资料，也不替你下载文件。想让它自动�
 
 ## 六类集成，各管一件事
 
-侧边栏按用途分成六类：
+侧边栏按用途分成六类，名称与后台「集成应用」菜单一一对应：
 
-| 分类 | 管什么 | 包含哪些 |
-| --- | --- | --- |
-| 元数据 | 影片、剧集、演员的封面、简介、演员表 | MetaTube、TMDB、TheTVDB、Bangumi、ThePornDB、TheJavDB、R18.dev、FANZA DMM、麻豆 |
-| 站点资源 | 去哪些站点找资源 | M-Team、NexusPHP、Rousi、FSM、Prowlarr、BitMagnet |
-| 下载器 | 找到的资源交给谁下载 | qBittorrent、Transmission、IYUU |
-| 媒体服务器 | 整理好的资料同步到哪个播放器 | Jellyfin、Emby |
-| 推送通知 | 事情办完了通知谁 | Bark、Telegram、Webhook |
-| 辅助工具 | 让识别更准、跑得更顺的小工具 | FFmpeg、翻译、DeepSeek、VibeVoice、MeiliSearch、FlareSolverr、高德地图、云存储 |
+| 分类（菜单名） | 后台路由 | 管什么 | 包含哪些 |
+| --- | --- | --- | --- |
+| 元数据 | `/admin/integration/metadata` | 影片、剧集、演员的封面、简介、演员表 | MetaTube、TMDB、TheTVDB、Bangumi、ThePornDB、TheJavDB、R18.dev、FANZA DMM、麻豆 |
+| 站点资源 | `/admin/integration/siteIndexer` | 去哪些站点找资源 | M-Team、NexusPHP、Rousi、FSM、Prowlarr、BitMagnet |
+| 下载器 | `/admin/integration/torrentDownloader` | 找到的资源交给谁下载 | qBittorrent、Transmission、IYUU |
+| 媒体服务器 | `/admin/integration/mediaServer` | 整理好的资料同步到哪个播放器 | Jellyfin、Emby |
+| 推送通知 | `/admin/integration/pushNotification` | 事情办完了通知谁 | Bark、Telegram、Webhook |
+| 辅助工具 | `/admin/integration/auxiliaryTools` | 让识别更准、跑得更顺的小工具 | FFmpeg、翻译、DeepSeek、VibeVoice、MeiliSearch、FlareSolverr、高德地图、云存储 |
 
 ## 这些服务是怎么串起来的
 

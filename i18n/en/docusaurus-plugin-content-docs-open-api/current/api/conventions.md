@@ -1,5 +1,6 @@
 ---
 title: How to read requests and responses
+sidebar_label: API Conventions
 description: The general rules for the open API in plain language - how the address is built, what the response looks like, how to read status codes, dates and multi-value fields.
 sidebar_position: 1
 ---

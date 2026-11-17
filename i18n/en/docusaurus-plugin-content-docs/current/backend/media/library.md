@@ -1,5 +1,6 @@
 ---
 title: Films, series and actors
+sidebar_label: Media Library
 description: How the film, series and actor libraries work — finding records, adding data, editing fields, managing images, merging and deleting, plus seasons and file binding for series.
 sidebar_position: 1
 ---

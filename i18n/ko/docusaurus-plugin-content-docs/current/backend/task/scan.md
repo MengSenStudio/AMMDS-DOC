@@ -1,5 +1,6 @@
 ---
 title: "스캔: AMMDS가 내 파일을 알게 하기"
+sidebar_label: 파일 스캔
 description: 스캔 작업을 만들고 어떤 폴더를 볼지, 어떤 파일을 제외할지, 어디에 둘지, 어떻게 자동으로 돌릴지 정합니다.
 sidebar_position: 1
 ---

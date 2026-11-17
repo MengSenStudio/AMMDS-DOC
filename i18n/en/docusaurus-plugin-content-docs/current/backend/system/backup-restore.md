@@ -1,5 +1,6 @@
 ---
 title: Backup and restore
+sidebar_label: Backup & Restore
 description: Export films, actors, comics and novels as a backup package and restore them elsewhere; also import via share links and keep a copy of your configuration off-site.
 sidebar_position: 2
 ---

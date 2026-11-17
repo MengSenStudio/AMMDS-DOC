@@ -1,5 +1,6 @@
 ---
 title: System check, logs, storage, licence and users
+sidebar_label: System Maintenance
 description: Run a self-check, read the three kinds of log, see what's using your disk, deal with licensing and the watermark, secure the sign-in door, and review background jobs.
 sidebar_position: 3
 ---
@@ -126,7 +127,7 @@ The page shows authorisation state (valid / invalid), activation method, plan, v
 
 | Method | How |
 | --- | --- |
-| Online | Enter a key of the form `KG-XXXX-XXXX-XXXX-XXXX` and click **Activate**; the backend completes it and the watermark disappears |
+| Online | Enter a key of the form `AMMDS-XXXX-XXXX-XXXX-XXXX` and click **Activate**; the backend completes it and the watermark disappears |
 | Offline | When the server can't reach the licence service: click **Offline activation** for the product ID, instance ID and a copyable command; run it on an internet-connected device and upload the returned JSON (up to 64 KiB) |
 | 7-day trial | No key needed; click and the countdown starts, running even while stopped |
 

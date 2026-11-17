@@ -1,5 +1,6 @@
 ---
 title: 휴대전화로 알림 보내기
+sidebar_label: 알림
 description: Bark, Telegram, Webhook으로 AMMDS 작업 메시지를 밖으로 보내는 방법. 경로별 설정 항목과 테스트 단추, 그리고 모든 경로가 거치는 세 개의 시스템 스위치를 설명합니다.
 sidebar_position: 6
 ---

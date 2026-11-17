@@ -1,5 +1,6 @@
 ---
 title: 消息推送到手机
+sidebar_label: 推送通知
 description: 用 Bark、Telegram、Webhook 把 AMMDS 的任务消息推送出去，含每个渠道的设置项说明、测试按钮，以及三道系统级通知开关。
 sidebar_position: 6
 ---

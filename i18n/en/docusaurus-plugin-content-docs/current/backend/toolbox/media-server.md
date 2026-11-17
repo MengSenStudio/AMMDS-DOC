@@ -1,5 +1,6 @@
 ---
 title: "Media server: libraries and covers"
+sidebar_label: Media Server Tools
 description: In the toolbox library manager, see item counts and physical paths for Jellyfin and Emby libraries, refresh metadata and images, remove covers, generate a text or image cover, and browse into a library to change folder covers.
 sidebar_position: 2
 ---

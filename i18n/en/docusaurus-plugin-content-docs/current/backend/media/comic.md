@@ -1,5 +1,6 @@
 ---
 title: Comics and novels
+sidebar_label: Comics & Novels
 description: How to create a comic or novel, add images or chapter text, organise them into files, and where reading progress is kept.
 sidebar_position: 2
 ---

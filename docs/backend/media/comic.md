@@ -1,5 +1,6 @@
 ---
 title: 漫画与小说
+sidebar_label: 漫画与小说
 description: 漫画和小说怎么建书、把图片或正文放进去、整理成文件导出，以及阅读进度记在哪里。
 sidebar_position: 2
 ---

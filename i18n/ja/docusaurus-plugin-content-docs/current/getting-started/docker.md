@@ -1,5 +1,6 @@
 ---
 title: Docker でインストールする
+sidebar_label: Docker インストール
 description: 公式イメージで AMMDS を導入します。イメージの選び方、ポートの対応付け、ディレクトリのマウント、起動の確認、今後の更新までを説明します。
 sidebar_position: 2
 ---

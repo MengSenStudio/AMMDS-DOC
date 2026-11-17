@@ -1,5 +1,6 @@
 ---
 title: 系统设置项逐条说明
+sidebar_label: 系统设置
 description: 系统配置七个分区的全部设置项逐条说明：管什么、怎么填、改完要不要重启、不填会怎样。
 sidebar_position: 1
 ---

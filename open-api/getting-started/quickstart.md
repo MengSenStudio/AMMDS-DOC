@@ -1,5 +1,6 @@
 ---
 title: 第一次调用
+sidebar_label: 首次调用
 description: 用浏览器和命令行各做一次最小调用，看清「发请求 → 收到内容 → 字段是什么意思」的全过程。
 sidebar_position: 3
 ---
@@ -158,6 +159,6 @@ curl -s -X POST http://192.168.1.10:8080/api/v1/movie/import/from-source \
 ## 接着看
 
 - [先拿一把钥匙](./api-key.md)
-- [开发平台能做什么](./overview.md)
+- [开放平台能做什么](./overview.md)
 
 想弄清楚分页、时间格式、错误码这些通用规则，去看「请求和返回怎么读」那一页。

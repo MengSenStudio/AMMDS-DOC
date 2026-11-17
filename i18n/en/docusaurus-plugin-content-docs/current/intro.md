@@ -1,10 +1,11 @@
 ---
-title: What is AMMDS?
+title: Overview
+sidebar_label: Overview
 description: A plain-language explanation of what AMMDS does, what it doesn't do, and where to start.
 sidebar_position: 0
 ---
 
-# What is AMMDS?
+# Overview
 
 AMMDS is a **film library you keep on your own device**. Point it at a drive full of messily named videos, and it works out which film each one is. Then it adds the cover, description, cast and tags. The result is one library you can browse and search.
 
@@ -57,13 +58,16 @@ Any unfamiliar word is explained in [Words you might not know](./glossary.md). I
 | What you want | Where to look |
 | --- | --- |
 | Haven't installed it yet | Quick Start |
-| Understand every menu in the admin area | Admin Features |
+| Understand every menu in the admin area | Admin |
 | Connect a data site, downloader or player | Integrations |
 | Let family and friends browse your library | Public Site |
-| Let another program read your data | Developer Platform |
-| Something looks wrong | Common questions |
+| Let another program read your data | Open Platform |
+| Change the port, upload size and other startup settings | Quick Start → Environment Variables |
+| Upgrading from an older version | Upgrade Guide |
+| Look up what a term means | Glossary |
+| Something looks wrong | FAQ |
 
-Admin Features and Integrations follow the app's menus. That means the names on screen are almost always the chapter names in the docs.
+Admin and Integrations follow the app's menus. That means the names on screen are almost always the chapter names in the docs.
 
 ## Words you'll see a lot
 

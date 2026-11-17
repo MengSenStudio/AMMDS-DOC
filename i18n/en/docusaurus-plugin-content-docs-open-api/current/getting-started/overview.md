@@ -1,12 +1,13 @@
 ---
-title: What the developer platform can do
+title: What the open platform can do
+sidebar_label: Platform Overview
 description: Plain-language overview of the three ways AMMDS opens your data to other programs - the open API, the comic reader protocol, and backup packages - and who needs each one.
 sidebar_position: 1
 ---
 
-# What the developer platform can do
+# What the open platform can do
 
-Once your library is tidy in AMMDS, the developer platform is what lets **other programs read it** - a phone client, a comic reader app, a backup script you wrote yourself, a small counting tool.
+Once your library is tidy in AMMDS, the open platform is what lets **other programs read it** - a phone client, a comic reader app, a backup script you wrote yourself, a small counting tool.
 
 This page only covers what the options are and who each one suits. Getting a key and making your first call are the next two pages.
 

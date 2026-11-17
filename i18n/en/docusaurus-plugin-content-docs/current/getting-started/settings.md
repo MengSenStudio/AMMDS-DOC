@@ -1,5 +1,6 @@
 ---
 title: Change the port or upload limit
+sidebar_label: Environment Variables
 description: Every AMMDS startup setting explained — port, upload size, cache directory, log verbosity, scheduler switches, LAN discovery, admin account, external services and container-only options, with defaults and whether a restart is needed.
 sidebar_position: 9
 ---
@@ -136,6 +137,7 @@ Only relevant for Docker deployments.
 
 ## Next
 
+- [Licence: available keys and activation](./license.md)
 - [Install with Docker](./docker.md)
 - [Run it directly on Windows or Linux](./native.md)
 - [First launch: sign in and basic setup](./first-login.md)

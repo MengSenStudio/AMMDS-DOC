@@ -1,5 +1,6 @@
 ---
 title: 工具箱：批量处理文件
+sidebar_label: 工具箱概览
 description: 工具箱里八个工具一句话说明：管下载、给视频加字幕转码、裁海报、在服务器上整理文件、把资料同步到播放器。
 sidebar_position: 1
 ---

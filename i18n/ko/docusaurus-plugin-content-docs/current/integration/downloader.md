@@ -1,5 +1,6 @@
 ---
 title: 자료를 자동으로 받기
+sidebar_label: 다운로더
 description: qBittorrent와 Transmission을 AMMDS에 붙여 내려받기를 맡기고, IYUU로 이미 가진 토렌트를 추가 파종하는 방법. 항목별 설정 설명과 역할 나눔을 담았습니다.
 sidebar_position: 4
 ---

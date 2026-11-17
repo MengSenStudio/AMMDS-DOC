@@ -1,5 +1,6 @@
 ---
 title: Messages, feeds, sharing and interop
+sidebar_label: Info Center
 description: "The four jobs of Information Centre: reading system messages, subscribing to outside feeds, sharing entries, and linking two AMMDS sites as friends."
 sidebar_position: 1
 ---

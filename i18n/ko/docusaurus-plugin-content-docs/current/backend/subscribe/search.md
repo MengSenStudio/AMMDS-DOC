@@ -1,5 +1,6 @@
 ---
 title: 자료 찾기와 구독
+sidebar_label: 검색과 구독
 description: 활성화한 사이트와 마그넷 인덱스에서 키워드로 자료를 찾고, 걸러서 다운로더로 보내는 방법과, 작품 번호를 오래 지켜보는 구독 사용법.
 sidebar_position: 1
 ---

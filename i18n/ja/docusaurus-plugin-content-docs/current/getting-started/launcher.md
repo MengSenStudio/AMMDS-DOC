@@ -1,5 +1,6 @@
 ---
 title: Windows インストーラー（ランチャー）を使う
+sidebar_label: Windows ランチャー
 description: "公式インストーラーで AMMDS を Windows に導入：ダウンロード、インストール、トレイ操作、自動起動、データの保存場所、アップグレードとアンインストール、よくある問題まで。"
 sidebar_position: 4
 ---

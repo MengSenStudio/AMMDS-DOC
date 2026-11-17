@@ -11,9 +11,9 @@
     "message": "Guide",
     "description": "Navbar item with label 指南"
   },
-  "item.label.开发平台": {
-    "message": "Developer Platform",
-    "description": "Navbar item with label 开发平台"
+  "item.label.开放平台": {
+    "message": "Open Platform",
+    "description": "Navbar item with label 开放平台"
   },
   "item.label.博客": {
     "message": "Blog",

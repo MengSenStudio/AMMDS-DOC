@@ -1,5 +1,6 @@
 ---
 title: Docker로 설치하기
+sidebar_label: Docker 설치
 description: 공식 이미지로 AMMDS를 설치합니다. 이미지 고르기, 포트 이어 주기, 디렉터리 연결, 실행 확인, 앞으로의 올리기까지 담았습니다.
 sidebar_position: 2
 ---

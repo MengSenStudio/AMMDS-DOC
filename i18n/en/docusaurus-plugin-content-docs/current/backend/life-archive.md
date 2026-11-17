@@ -1,5 +1,6 @@
 ---
 title: Life Archive
+sidebar_label: Life Archive
 description: Keep anniversaries, figure records, fitness records and intimacy records in the admin area — what each page does, how to fill in the fields, and what the limits are.
 sidebar_position: 5.5
 ---

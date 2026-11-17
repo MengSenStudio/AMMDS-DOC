@@ -1,5 +1,6 @@
 ---
 title: Browse Films, Shows, Actors, Comics and Novels
+sidebar_label: Browse
 description: How to page through and filter the five public libraries, what each detail page shows, and how the comic and novel readers work, including progress saving.
 sidebar_position: 2
 ---

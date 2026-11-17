@@ -1,5 +1,6 @@
 ---
 title: 백업과 복원
+sidebar_label: 백업 및 복원
 description: 작품·출연자·만화·소설 정보를 백업으로 내보내고 다른 곳에서 되살리는 법. 공유 링크로 가져오기와 설정을 따로 보관하는 법도 다룹니다.
 sidebar_position: 2
 ---

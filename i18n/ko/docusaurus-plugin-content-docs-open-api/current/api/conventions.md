@@ -1,5 +1,6 @@
 ---
 title: 요청과 응답 읽는 법
+sidebar_label: API 규칙
 description: 오픈 API의 공통 규칙을 쉬운 말로 풀어 줍니다. 주소를 어떻게 만드는지, 돌아오는 내용의 생김새, 상태 코드, 날짜 형식, 여러 값이 든 항목 읽는 법.
 sidebar_position: 1
 ---

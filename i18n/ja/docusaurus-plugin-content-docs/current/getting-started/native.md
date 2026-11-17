@@ -1,5 +1,6 @@
 ---
 title: Windows / Linux で直接動かす
+sidebar_label: ローカルインストール
 description: Docker を使わず、AMMDS のバイナリープログラムをそのまま動かします。機器に対応する配布パッケージの入手、起動コマンド、作業ディレクトリとデータの場所、ポートの変更、メモリーの設定、更新の手順です。
 sidebar_position: 3
 ---

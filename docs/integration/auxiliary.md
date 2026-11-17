@@ -1,5 +1,6 @@
 ---
 title: 让识别更准的小工具
+sidebar_label: 辅助工具
 description: 汇总 AMMDS 的辅助工具：高德地图、云存储、DeepSeek、FFmpeg、FlareSolverr、MeiliSearch、翻译服务与 VibeVoice，说明各自解决什么问题、怎么配。
 sidebar_position: 7
 ---

@@ -1,5 +1,6 @@
 ---
 title: メッセージ、フィード、共有と連携
+sidebar_label: 情報センター
 description: インフォメーションセンターの四つの役割。システムメッセージの確認、外部フィードの購読、項目の共有、別の AMMDS との連携。
 sidebar_position: 1
 ---

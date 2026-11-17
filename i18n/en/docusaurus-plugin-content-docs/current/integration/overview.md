@@ -1,5 +1,6 @@
 ---
 title: Connect External Services in Three Steps
+sidebar_label: Integrations
 description: What Integrations are, what the six groups cover, the three-step flow for connecting any external service, and which ones are required or optional.
 sidebar_position: 1
 ---

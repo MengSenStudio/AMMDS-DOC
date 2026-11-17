@@ -1,5 +1,6 @@
 ---
 title: Profile, store and sign-in security
+sidebar_label: Account Overview
 description: Edit your avatar, details and public page and change your password; how to order in the official store; and how to hand your site credentials to AMMDS.
 sidebar_position: 1
 ---
