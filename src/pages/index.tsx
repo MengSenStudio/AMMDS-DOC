@@ -131,7 +131,7 @@ export default function Home(): ReactNode {
               <div className={styles.sponsorshipContent}>
                 <h3><Translate id="homepage.sponsorship.store" description="Online Store title">前往在线商店</Translate></h3>
                 <p><Translate id="homepage.sponsorship.store.description" description="Online Store description">购买产品和服务，支持 AMMDS 发展</Translate></p>
-                <a href="https://store.ammds.lifebus.top/" target="_blank" rel="noopener noreferrer" className="button button--secondary button--lg">
+                <a href="https://store.lifebus.top/" target="_blank" rel="noopener noreferrer" className="button button--secondary button--lg">
                   <Translate id="homepage.sponsorship.store.button" description="Go to Store button text">前往商店</Translate>
                 </a>
               </div>

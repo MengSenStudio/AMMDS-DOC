@@ -19,6 +19,7 @@ const config: Config = {
   },
   future: {
     v4: true,
+    experimental_vcs: "git-eager",
     faster: {
       rspackBundler: false,
       rspackPersistentCache: false,
@@ -284,7 +285,7 @@ const config: Config = {
     announcementBar: {
       id: "announcement_bar",
       content:
-        '🎉️ 文档站全面改版：按「你要做的事」重新组织，设置项全部带说明，四种语言同步更新。看看<a target="_blank" rel="noopener noreferrer" href="/blog/docs-revamp-2026">改版说明</a>。🥳️',
+        '🎉️ 正式推出2.0预览版。看看<a target="_blank" rel="noopener noreferrer" href="https://github.com/QYG2297248353/AMMDS-Docker/releases/tag/v2.0.0">更新日志</a>。🥳️',
       textColor: "#091E42",
       isCloseable: true,
     },

@@ -141,6 +141,7 @@ Docker 镜像内部还有一个 `8080` 端口，是给后台用的，只在容�
 
 ## 接着看
 
+- 从 1.x 升级过来的？先看[从 v1 升级到 v2 之前，先看这一页](../upgrade.md)
 - [用 Docker 安装](./docker.md)
 - [用 Windows 安装包（启动器）](./launcher.md)
 - [在 Windows / Linux 上直接运行](./native.md)
