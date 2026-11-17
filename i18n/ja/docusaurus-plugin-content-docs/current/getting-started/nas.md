@@ -1,7 +1,7 @@
 ---
 title: NAS にインストールする
 description: FnOS や QNAP などの NAS に AMMDS を入れます。アプリパッケージと Docker の選び方、導入の手順、ディレクトリの計画、NAS で多い症状をまとめました。
-sidebar_position: 4
+sidebar_position: 5
 ---
 
 # NAS にインストールする

@@ -1,7 +1,7 @@
 ---
 title: "First launch: sign in and basic setup"
 description: Sign in after setup, then change the password, store the recovery key, bind a domain, fill in site details, set a proxy if needed and finish with a system check.
-sidebar_position: 5
+sidebar_position: 7
 ---
 
 # First launch: sign in and basic setup

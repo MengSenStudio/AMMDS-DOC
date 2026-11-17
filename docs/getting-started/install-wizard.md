@@ -1,7 +1,7 @@
 ---
 title: 初始化向导：第一次配置
 description: 全新安装第一次打开时的四步向导：同意协议、创建管理员、填站点信息、补全个人资料，每一步填什么、填错会怎样。
-sidebar_position: 4
+sidebar_position: 6
 ---
 
 # 初始化向导：第一次配置

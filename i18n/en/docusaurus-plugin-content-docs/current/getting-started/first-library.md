@@ -1,7 +1,7 @@
 ---
 title: Organise your first films in ten minutes
 description: From a fresh install to your first films with covers and descriptions — add a folder, scan, check the IDs, scrape, review the result, with what you should see and where to look if it stalls.
-sidebar_position: 6
+sidebar_position: 8
 ---
 
 # Organise your first films in ten minutes

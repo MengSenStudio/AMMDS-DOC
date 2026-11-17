@@ -1,7 +1,7 @@
 ---
 title: Install on a NAS
 description: Install AMMDS on FnOS, QNAP and similar NAS devices — choosing between the app package and Docker, install steps, directory planning and NAS-specific problems.
-sidebar_position: 4
+sidebar_position: 5
 ---
 
 # Install on a NAS

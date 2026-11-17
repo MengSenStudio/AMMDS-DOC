@@ -1,7 +1,7 @@
 ---
 title: 在 NAS 上安装
 description: 在飞牛 FnOS、威联通 QNAP 等 NAS 上安装 AMMDS：应用包和 Docker 两条路线怎么选、安装步骤、目录怎么规划，以及 NAS 上的常见问题。
-sidebar_position: 4
+sidebar_position: 5
 ---
 
 # 在 NAS 上安装

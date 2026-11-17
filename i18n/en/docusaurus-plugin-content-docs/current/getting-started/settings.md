@@ -1,7 +1,7 @@
 ---
 title: Change the port or upload limit
 description: Every AMMDS startup setting explained — port, upload size, cache directory, log verbosity, scheduler switches, LAN discovery, admin account, external services and container-only options, with defaults and whether a restart is needed.
-sidebar_position: 7
+sidebar_position: 9
 ---
 
 # Change the port or upload limit

@@ -26,7 +26,7 @@ sidebar_position: 3
 从官方发布页下载与你系统对应的发行包，解压后里面是一个可执行文件：Linux 上通常叫 `ammds`，Windows 上叫 `ammds.exe`，文件名里的版本号与发行版本一致，具体以你下载到的为准。
 
 :::note[Windows 另有安装包]
-官方还提供 Windows 离线安装包，想用安装向导、开机自启的可以到发布页看看：https://github.com/QYG2297248353/AMMDS-Launcher/releases
+Windows 用户建议优先用官方安装包：一键安装、托盘管理、开机自启，不用命令行。见[用 Windows 安装包（启动器）](./launcher.md)；发布页在 https://github.com/QYG2297248353/AMMDS-Launcher/releases
 :::
 
 ## 在 Windows 上运行

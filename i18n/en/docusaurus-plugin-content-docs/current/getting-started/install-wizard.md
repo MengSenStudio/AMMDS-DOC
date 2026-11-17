@@ -1,7 +1,7 @@
 ---
 title: "Setup wizard: first-time configuration"
 description: The four-step wizard shown on the first launch of a fresh install — accept the terms, create the admin, fill in site details and complete your profile.
-sidebar_position: 4
+sidebar_position: 6
 ---
 
 # Setup wizard: first-time configuration
