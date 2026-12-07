@@ -1,7 +1,7 @@
 ---
 title: Small Tools That Improve Recognition
 sidebar_label: Auxiliary Tools
-description: "AMMDS's auxiliary tools — AMap, Cloud Storage, DeepSeek, FFmpeg, FlareSolverr, MeiliSearch, Translation and VibeVoice: what each solves and how to configure it."
+description: "AMMDS's auxiliary tools — AMap, Cloud Storage, DeepSeek, FFmpeg, WinRAR, FlareSolverr, MeiliSearch, Traccar, Translation and VibeVoice: what each solves and how to configure it."
 sidebar_position: 7
 ---
 
@@ -25,8 +25,10 @@ These don't supply film data and don't download anything, but they make everythi
 | Cloud Storage | Encrypted config backups; S3 can also hold images | Yes: WebDAV or S3 address and account | Off |
 | DeepSeek | AI translation, recognition help, Telegram chat | Yes: address and key | Off |
 | FFmpeg | Transcoding, format conversion, screenshots, covers, duration | No, downloaded automatically if missing | **On** |
+| WinRAR | RAR handling; generates CBR archives for the comic library | No, downloaded automatically if missing | Off |
 | FlareSolverr | Gets past bot-check pages on some sites | Yes: you deploy it | Off |
 | MeiliSearch | Makes the top search box find films, actors, comics | Yes: you deploy it | Off |
+| Traccar | Receives phone GPS reports to record and manage tracks | Yes: install Traccar Client, fill server URL and device code | Off |
 | Translation | Turns foreign titles and descriptions into Chinese | Some channels need keys; the built-in free one doesn't | Off |
 | VibeVoice | Turns dialogue in video into subtitle files | Optional: host locally (needs model files) or use an external service | Off |
 
@@ -201,6 +203,56 @@ Statuses include not started, downloading, done and failed. Delete the broken co
 :::
 
 Transcoding lives under **Toolbox → Video transcoding**, conversion under **Toolbox → Format conversion**.
+
+---
+
+## WinRAR
+
+WinRAR is the command-line tool for **RAR** archives, offering create / extract / repair. In AMMDS it's mainly the underlying dependency for **the comic library generating CBR archives**.
+
+| Item | Notes |
+| --- | --- |
+| Entry | Integration → Auxiliary → WinRAR |
+| Role | Handle RAR / CBR archives; used when comics export to CBR via "Manual organize" |
+| Component | A single file per platform, not CPU-architecture-bound; if missing, the backend **downloads it asynchronously after startup**, or you download it manually here |
+
+There's no address or key to fill; the core question is "is the component ready". If it isn't downloaded yet, CBR-related operations fail — wait until it shows ready in the resource card.
+
+---
+
+## Traccar
+
+Traccar is an open-source **GPS tracking system**. The phone client (Traccar Client 7.x+) continuously reports location to AMMDS, used to record and manage your movement tracks.
+
+| Item | Notes |
+| --- | --- |
+| Entry | Integration → Auxiliary → Traccar |
+| Role | Receive phone-uploaded positions and form track records |
+| What you need | Install Traccar Client on the phone; **generate a device code** in the admin and fill the server URL and code into the client |
+
+### Field reference
+
+| Field | What to enter | Notes / if wrong |
+| --- | --- | --- |
+| Enabled | Turn it on | Off means phone reports are ignored |
+| Min report interval (s) | Minimum gap between reports | Too small is denser and more power-hungry |
+| Stay radius (m) / min stay (min) | Thresholds to judge "staying somewhere" | Used to merge moving points into a stay |
+| Speed unit | Unit for displayed speed | Display only |
+| Call AMap to enrich | On / off | When on, uses AMap to turn coordinates into address info; depends on AMap config |
+
+### Client and device code
+
+In the "Client" dialog click **Generate device code**, and it gives a config string and a **QR** — scanning it with Traccar Client auto-writes the server URL, code and recommended parameters; if the QR won't scan, fill the config string manually.
+
+:::warning[The device code is like a password]
+The device code is the reporting passphrase — **don't share it publicly**; if leaked, click "Reset code" (the phone must re-enter it). The server URL defaults to the current access address; if the phone can't reach it on the LAN, switch to a LAN or public address.
+:::
+
+### Reading reports
+
+The "Device report status" card shows each report's device time, received time, battery, charging, speed, accuracy, altitude, validity, alarm (e.g. SOS), plus last report time, 24-hour report count and max gap. **A large / too-large gap signals a possible offline** (yellow >15 min, red >30 min). Before generating a code or with no reports, it respectively guides "Go generate a device code" or asks you to confirm the client is reporting with correct address and code.
+
+"Connection test" has two forms: simulate a report to verify the plugin flow; **report-address detection** submits a minimal form anonymously to the report URL, verifying the phone's real reporting chain.
 
 ---
 
@@ -399,6 +451,9 @@ A finished task can also spawn a translation task from its subtitle, skipping re
 - **"Translation service not enabled"**: turn on the translation plugin; if there's still no Chinese after scraping, check "field translation" in the scrape config.
 - **VibeVoice service check fails**: in local mode click "Start service" first; in remote mode check address and key.
 - **Subtitles lose the second half**: segments were too long and inference broke — lower "max minutes per segment" or use `asr_infer`.
+- **CBR generation fails**: usually the WinRAR component isn't ready — confirm it finished downloading in the resource card before retrying.
+- **Traccar shows no reports**: confirm "Enabled" is on (otherwise reports are ignored), the phone has a generated code, and the server URL is reachable by the phone; use "report-address detection" to verify the real chain.
+- **Traccar gaps keep growing**: yellow/red means the phone may be offline or killed in the background — check client permissions and report interval.
 
 ## Next
 

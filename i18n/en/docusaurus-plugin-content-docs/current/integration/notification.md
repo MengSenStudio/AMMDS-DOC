@@ -1,7 +1,7 @@
 ---
 title: Send Notifications to Your Phone
 sidebar_label: Notifications
-description: Push AMMDS task messages out through Bark, Telegram or Webhook — settings tables, test buttons, and the three system-level switches every channel goes through.
+description: Push AMMDS task messages out through Bark, Telegram, Webhook, Ntfy, Gotify or IYUU — settings tables, test buttons, and the three system-level switches every channel goes through.
 sidebar_position: 6
 ---
 
@@ -22,6 +22,9 @@ You don't need to watch the admin area to know a scan finished, a subscription m
 | Bark | iPhone users who want the simplest option | Install the Bark app and copy the device key | One key and you're receiving |
 | Telegram | Anyone who wants to control AMMDS from their phone | Create a bot with `@BotFather`, get the bot token and chat ID | **The only channel with two-way control** — search, subscribe and run tasks by command |
 | Webhook | Anyone routing messages into a self-hosted service or automation | An address that can receive network messages | Several callbacks at once, and the request is fully customisable |
+| Ntfy | Self-hosted push across Android / iOS / desktop | An ntfy server URL + a Topic | Open-source self-hosted; you subscribe to a Topic, optional Bearer token auth |
+| Gotify | People who already run a Gotify server | A Gotify server URL + an App Token | Open-source self-hosted; pushes to your own Gotify client via App Token |
+| IYUU | Those who want site messages and cross-seeding results pushed together | An IYUU account token | Grouped here, but its main job is cross-seeding; config and flow see [Download resources automatically](./downloader.md) |
 
 :::warning[There are three master switches]
 Configuring a channel is only the first step. Whether a message actually goes out also depends on the system-level switches (see below). If you get nothing at all, look there first.
@@ -176,6 +179,39 @@ A push test replying "push request submitted" only means the request went out, n
 
 ---
 
+## Ntfy
+
+Ntfy is an open-source, self-hostable push service that delivers by subscribing to a **Topic**; clients exist for Android / iOS / desktop.
+
+| Field | What to enter | If empty or wrong |
+| --- | --- | --- |
+| Enabled | Turn it on | Off means this channel is not used |
+| Server URL | The deployed root, e.g. `https://ntfy.example.com`, **do not append `/topic`** | With a suffix the address is wrong |
+| Topic | Letters / digits / underscore / hyphen, e.g. `ammds` | The client must subscribe the same Topic; on a public server pick a hard-to-guess name |
+| Token | After enabling auth on your own server, create an Access Token | Required but missing means the push is rejected |
+| Priority | Ntfy's priority level | Blank uses the default |
+
+The real request URL is `{server}/{topic}`; title, priority and tags go through request headers, and if the title has non-ASCII characters or is too long it automatically falls back to a JSON body, sending long content in 4096-byte chunks. Deploy with: `docker run -p 80:80 -v /var/lib/ntfy:/var/lib/ntfy binwiederhier/ntfy serve`.
+
+---
+
+## Gotify
+
+Gotify is also an open-source, self-hostable push service; it uses an **App Token** to push to your own Gotify client.
+
+| Field | What to enter | If empty or wrong |
+| --- | --- | --- |
+| Enabled | Turn it on | Off means this channel is not used |
+| Server URL | The deployed root, e.g. `https://gotify.example.com`, **do not append `/message`** | With a suffix the address is wrong |
+| App token | Copied after creating an app under "Apps" in the Gotify UI | Empty or wrong means push fails |
+| Priority | 0–10, larger = louder, blank uses 0 | — |
+
+The real request URL is `{server}/message?token={apptoken}`, body is JSON (`title`, `message`, `priority`), and success is judged by HTTP 2xx. Deploy with: `docker run -p 80:80 -v /var/gotify:/var/gotify gotify/server`.
+
+Both Ntfy and Gotify have "Connection test" and "Push test": the test only confirms reachability, while **Push test sends one real** and shows the HTTP status and provider code for success or failure.
+
+---
+
 ## Three system-level switches
 
 Every push is checked against these first (**System config → Notifications**):
@@ -192,7 +228,7 @@ During quiet hours, or for unticked categories, the system records "no push need
 
 ## What triggers a notification
 
-All three channels share the same set of messages:
+All channels share the same set of messages:
 
 | Category | Trigger |
 | --- | --- |

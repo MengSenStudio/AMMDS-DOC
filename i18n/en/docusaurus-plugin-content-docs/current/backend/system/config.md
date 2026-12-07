@@ -1,27 +1,30 @@
 ---
 title: Every system setting explained
 sidebar_label: System Settings
-description: "All settings in the seven sections of System Config: what they control, how to fill them, whether a restart is needed, and what happens if you leave them."
+description: "All settings in the ten sections of System Config: what they control, how to fill them, whether a restart is needed, and what happens if you leave them."
 sidebar_position: 1
 ---
 
 # Every system setting explained
 
-System Config holds the site-wide settings. These cover the domain you are reached on, the site's name, whether traffic goes through a proxy, whether notifications are pushed, how the interface looks, how strict signing in is, and how long background requests wait. This page goes through all seven sections item by item.
+System Config holds the site-wide settings. These cover the domain you are reached on, the site's name, whether traffic goes through a proxy, whether notifications are pushed, how the interface looks, how strict signing in is, and how long background requests wait. This page goes through all ten sections item by item.
 
 ## Before you start
 
-Open **System Management → System Config**. Seven tabs sit across the top, and one section is visible at a time. Each section remembers what you typed, and refreshing the page returns you to the section you were on.
+Open **System Management → System Config**. Ten tabs sit across the top, and one section is visible at a time. Each section remembers what you typed, and refreshing the page returns you to the section you were on.
 
 | Tab | What it controls |
 | --- | --- |
 | Basic | Domain binding, interop, open API, system mode, disk monitoring, ads |
 | Appearance | Landing page, theme, background and colours, mourning mode |
 | Notifications | Master switch, message types, do-not-disturb at night |
+| Email | SMTP sending, system-email switch, email-login switch, send test |
 | Network | Proxy switch, protocol, host and port, credentials, bypass list |
 | Admin | Admin request timeout (stored in your browser) |
 | Security | Passkey, two-step verification, single sign-on |
 | Site | Site info, registration numbers, footer links, search and sharing display |
+| MCP | MCP write/dangerous toggles, rate limits and audit, tool blacklist, MCP key |
+| Menu | Show / hide admin and front-site menu items, apply template, restore default |
 
 Changes are saved straight away; there are no files to edit. Except for system mode, which needs a restart, everything takes effect as soon as you save.
 
@@ -159,6 +162,54 @@ Two notes. Passwordless and third-party sign-in **do not** ask for the extra cod
 | Resource search timeout | How many seconds to wait at most when searching; minimum 12 | No; affects the current browser only | The default is used; too small a value gives up before the search finishes |
 
 It is stored in your browser, not on the server, so it does not follow you to another device.
+
+## 8. Email
+
+Send system mail through your own SMTP mailbox (verification codes, notification emails, and the like).
+
+| Setting | What it controls / how to fill | Restart needed | If left out |
+| --- | --- | --- | --- |
+| System email switch | Whether the system sends email | No | Off by default; no mail is sent |
+| Email login switch | Whether you can sign in with an email code | No | Off by default |
+| SMTP server / port | The sending server address and port | No | Can't send without it |
+| Email account / password | SMTP login account and password (or authorisation code) | No | Auth fails, sending fails |
+| Encryption / certificate check | Transport encryption and whether to verify the server certificate | No | Wrong values can't connect |
+| From address / subject prefix | The sender shown and a subject prefix | No | Uses defaults, may look suspicious to recipients |
+| Recipient | A test inbox | No | Test only |
+
+After filling it in, click "Send test" to verify the whole chain; the page reports "test email sent" or the failure reason.
+
+## 9. MCP
+
+The MCP section of System Config toggles AMMDS's built-in MCP server (AI-assistant access). For the full mechanism, tool risk tiers and manual approval see [MCP overview](/open-api/mcp/overview); here is only what this page can set.
+
+| Setting | What it controls / how to fill | If off / missing |
+| --- | --- | --- |
+| MCP enabled | Master switch | Off means `/mcp` refuses everything |
+| Allow write tools | Opens the add/modify tools | Off means no R1-and-up writes |
+| Allow dangerous tools | Opens irreversible actions like delete | Off means R3 never runs |
+| Read / write rate limit (per min) | Caps AI call frequency | Too small throttles often; usually leave defaults |
+| Audit retention (days) | How long call audits are kept | Auto-cleaned past that |
+| AI approval timeout (s) | Max wait for R2 / R3 approval | Timeout is treated as rejection |
+| Tool blacklist | Tick tools to disable (card clicks save instantly) | Listed tools are unusable for anyone |
+| MCP key | "Initialise MCP key" or view it in Key Management | Without it external clients can't connect |
+
+:::note[Conservative by default]
+High-risk capabilities are off by default; even with "allow write" on, deletions still need manual safety approval. The admin AI sidebar only exposes read and normal write (R0 / R1), never deletion. Access is Streamable HTTP, authenticated with an MCP key (`X-API-KEY`) or a login token (`Authorization: Bearer`).
+:::
+
+## 10. Menu
+
+Customise which menu items the sidebar shows, in two trees: **admin menu** and **front-site menu**.
+
+| Action | Effect |
+| --- | --- |
+| Tick / untick an item | Controls whether it shows; **hiding a parent hides its whole subtree** |
+| Save | Only records items you turned off; **new menus are visible by default** |
+| Apply template | Overwrite the current display settings with a built-in preset |
+| Restore default | Make all menus visible again |
+
+External-link menus (blog, FAQ, store, etc.) don't participate in menu management and are always shown. Hidden items are recorded by stable route identifiers, so adding or removing menus won't misalign the config.
 
 ## Settings you can't change on this page
 

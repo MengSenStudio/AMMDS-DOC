@@ -95,7 +95,7 @@ The duplicate rule decides which copy survives when the target already has a fil
 
 ### 4. Choose which files count
 
-Scanning reads the global rules in 任务配置 → 扫描规则配置（Task config → Scan rules）. Films and series share one tab, but series tasks read the keys with a `tv` prefix:
+Scanning reads the global rules in 任务配置 → 扫描配置（Task config → Scan config）. Films and series each have their own scan config group, but series tasks read the keys with a `tv` prefix:
 
 | Rule | Film | Series |
 | --- | --- | --- |
@@ -168,13 +168,13 @@ The lower half of 任务配置（Task config）is rule tabs. Tasks decide "which
 
 | Tab | Roughly what it controls |
 | --- | --- |
-| 扫描规则配置（Scan rules） | Video formats, ignore folders / files, minimum size, segmentation markers, subtitles, read NFO, and series-only scan items |
-| 影视刮削规则（Film scrape rules） | Data sources, folder / filename formats, NFO fields, images, tags, translation, thread counts; see [Scraping: filling in film details](./scrape.md) |
-| 剧集刮削规则（Series scrape rules） | Series scrapers, match threshold and weights, folder / filename formats, season poster naming, NFO fields; see [Scraping: filling in film details](./scrape.md) |
-| 番号补全规则（ID completion rules） | Completing partial ID numbers from filenames |
-| 识别码规则（ID rules） | Extracting the ID from filenames |
-| CID 转换规则（CID conversion rules） | Turning an ID into another code format |
-| 订阅规则配置（Subscription rules） | Chinese subtitles first, search order, download folder |
+| 扫描配置（Scan config） | Video formats, ignore folders / files, minimum size, segmentation markers, subtitles, read NFO, and series-only scan items (film and series each have their own group) |
+| 刮削配置（Scrape config） | Separate film and series settings: scrapers, folder / filename formats, cover ratios, tags and recognition behaviour, match threshold and weights; see [Scraping: filling in film details](./scrape.md) |
+| NFO配置（NFO config） | Which NFO tags to write and the field variables / default values for film, series (per season) and episodes, plus the image products (poster / backdrop / banner / logo / thumb) |
+| 番号补全（Number completion） | Fill in incomplete IDs from the file name |
+| 番号识别（Recognition rules） | Extract an ID from the file name |
+| CID转换（CID conversion） | Turning an ID into another code format |
+| 订阅配置（Subscription） | Chinese subtitles first, search order, download folder |
 | 漫画整理配置（Comic arrange） | Formats, folder, naming, chapter generation, cover / back cover / contents keywords |
 | 小说整理配置（Novel arrange） | Formats, folder, naming, whether to generate by chapter |
 
@@ -208,7 +208,7 @@ These three aren't mixed with film scan tasks; each has its own tab:
 
 | Tab | What to fill in |
 | --- | --- |
-| 订阅规则配置（Subscription rules） | 中字优先（Chinese subs first — this version only stores the preference, it doesn't affect automatic download ordering）, 搜索顺序（search order — a list of site keywords deciding which site is tried first; aggregator sources are always last）, 下载目录（download folder — empty uses the downloader's default path） |
+| 订阅配置（Subscription） | 中字优先（Chinese subs first — this version only stores the preference, it doesn't affect automatic download ordering）, 搜索顺序（search order — a list of site keywords deciding which site is tried first; aggregator sources are always last）, 下载目录（download folder — empty uses the downloader's default path） |
 | 漫画整理配置（Comic arrange） | Format (folder, CBZ, CBR, CB7, PDF, EPUB), default folder, folder / file naming, generate by chapter, cover / back cover / contents keywords |
 | 小说整理配置（Novel arrange） | Format (EPUB, TXT), default folder, folder / file naming, generate by chapter |
 

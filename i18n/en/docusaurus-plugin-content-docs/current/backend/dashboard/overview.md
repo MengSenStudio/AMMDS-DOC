@@ -1,7 +1,7 @@
 ---
 title: "Your home screen: what you see when you open AMMDS"
 sidebar_label: Dashboard
-description: What each card on the first screen shows, where its numbers come from, and what the three leaderboards are for.
+description: What each card on the first screen shows, where its numbers come from, and what the peak / film / PT-site charts and the location-based Footprint are for.
 sidebar_position: 1
 ---
 
@@ -209,6 +209,30 @@ Clicking 更新所有站点（Update all sites）again and again sends request a
 | Ratio, bonus points and seeding across PT sites | PT 站点榜单（PT site chart） |
 
 Watching stats need the media server plugin. New releases need metadata plugins. Site data needs site settings. The three are independent, so enabling just one works fine.
+
+## Footprint: where you've been
+
+**Dashboard → Footprint** comes from a different source than the three charts above — it reads **phone locations reported via Traccar** and aggregates tracks into distance, frequent places, and city/country distributions. It only counts the **currently logged-in account's** reports.
+
+Prerequisite: first generate a device code under [Auxiliary → Traccar](../../integration/auxiliary.md) and fill the server URL and code into the phone client; with no reports the page guides you to "Generate a device code".
+
+Switch the **statistic range (days)** at the top; four cards: **Total distance, Track points, Cities visited (last 365 days), Frequent places**. The blocks below:
+
+| Block | What it shows |
+| --- | --- |
+| Footprint map | Province / national / world views, overlaying the last 7 days of tracks, points and hotspots; click a province to drill down. If boundary loading fails it falls back to the national view |
+| Top 10 places | By days visited — days, cumulative stay, last visit |
+| 24-hour distribution | Track points by hour, to see when you move during the day |
+| Distance / stay trend | Bars are daily distance, line is stay points |
+| City ranking / Country-region split | Last 365 days, by days visited / share |
+| Weekly comparison, stay tiers | Daily distance summed per 7 days; frequent places bucketed by cumulative stay `<1h / 1–3h / 3–6h / ≥6h` |
+| Distance insights | Single-day max, daily average, active days, single-day max stays |
+| Device & report status | Device count, points, window, last report; **over 24 hours without a report is marked "needs check"**, never-reported shows "no reports" |
+| Current device info | From the bound Traccar device: fix (lat/lon/altitude/accuracy/address/course), speed, motion/charging, battery, per-segment and cumulative distance, 24h report count and max gap |
+
+:::note[Boundaries are reference only]
+The map's administrative boundaries come from Alibaba Cloud DataV.GeoAtlas, **for visualization only, not for surveying or publishing**. When the device-status API is temporarily unavailable, those fields show "—" without affecting the other stats.
+:::
 
 ## Settings explained
 

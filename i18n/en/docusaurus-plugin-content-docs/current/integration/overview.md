@@ -25,15 +25,15 @@ The sidebar is split into six groups by purpose:
 
 | Group | What it handles | Included |
 | --- | --- | --- |
-| Metadata | Covers, descriptions and cast for films, shows and actors | MetaTube, TMDB, TheTVDB, Bangumi, ThePornDB, TheJavDB, R18.dev, FANZA DMM, Madou |
-| Site resources | Which sites to search | M-Team, NexusPHP, Rousi, FSM, Prowlarr, BitMagnet |
-| Downloaders | What actually downloads | qBittorrent, Transmission, IYUU |
+| Metadata | Covers, descriptions and cast for films, shows and actors | MetaTube, TMDB, TheTVDB, Bangumi, Douban, ThePornDB, TheJavDB, R18.dev, JavBus, FANZA DMM, Madou, Book Source |
+| Site resources | Which sites to search | M-Team, NexusPHP, Rousi, FSM, Prowlarr, BitMagnet, TrackerHub |
+| Downloaders | What actually downloads | qBittorrent, Transmission |
 | Media servers | Which player to sync to | Jellyfin, Emby |
-| Notifications | Who gets told when something finishes | Bark, Telegram, Webhook |
-| Auxiliary tools | Small helpers that make recognition better | FFmpeg, Translation, DeepSeek, VibeVoice, MeiliSearch, FlareSolverr, AMap, Cloud Storage |
+| Notifications | Who gets told when something finishes | IYUU, Bark, Telegram, Webhook, Ntfy, Gotify |
+| Auxiliary tools | Small helpers that make recognition better | FFmpeg, WinRAR, Translation, DeepSeek, VibeVoice, MeiliSearch, FlareSolverr, AMap, Traccar, Cloud Storage |
 
-:::note[One more group]
-The sidebar also has a cloud sync group, used to back up your configuration to network storage. It does not take part in filling in film data.
+:::note[One more group: Cloud Sync]
+The sidebar also has a **Cloud Sync** group (WebDAV, S3, Radicale, 115) for backing up config to a remote, storing images in object storage, and two-way calendar/contacts sync with your phone. It doesn't take part in filling in film data — see [Cloud Sync](./cloud-sync.md).
 :::
 
 ## What you must set up, what you can skip
@@ -126,3 +126,4 @@ A few rules that matter:
 - [Sync to the TV](./media-server.md)
 - [Send notifications to your phone](./notification.md)
 - [Small tools that improve recognition](./auxiliary.md)
+- [Cloud Sync: config backup and calendar/contacts sync](./cloud-sync.md)

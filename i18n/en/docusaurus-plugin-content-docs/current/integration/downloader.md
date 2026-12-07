@@ -127,7 +127,7 @@ IYUU matches your existing torrents against other sites and, when it finds the s
 
 | Item | Detail |
 | --- | --- |
-| Where | Integrations → Downloaders → IYUU |
+| Where | Integrations → **Push notifications** → IYUU (it also sends site messages, so the menu groups it under "Push notifications"; this section covers its cross-seeding role) |
 | Token | Sign in at the IYUU site, go to your user centre and copy the account token |
 | Division of labour | IYUU only **finds**; adding the torrent to a downloader is qBittorrent's job |
 

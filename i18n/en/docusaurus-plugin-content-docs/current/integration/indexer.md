@@ -1,7 +1,7 @@
 ---
 title: Where to Find Resources
 sidebar_label: Indexers
-description: "All of AMMDS's site resource connections — M-Team, NexusPHP (with KamePT), Rousi, FSM, Prowlarr and BitMagnet: what each is, whether you need an account, and how to fill in the settings."
+description: "All of AMMDS's site resource connections — M-Team, NexusPHP (with KamePT), Rousi, FSM, Prowlarr, BitMagnet and TrackerHub: what each is, whether you need an account, and how to fill in the settings."
 sidebar_position: 3
 ---
 
@@ -35,6 +35,7 @@ For AMMDS to find films for you, you have to tell it *which sites to look on*. T
 | FSM | Site on its own framework | Yes: passkey + API token | Subscription search and download |
 | Prowlarr | An indexer aggregator you host | Yes: Prowlarr's API key | One request covers every indexer behind it |
 | BitMagnet | A torrent search service you host | No site account, but you must host it | Magnet search, file lists and directory trees |
+| TrackerHub | A **built-in** torrent-discovery engine (DHT + public trackers) | No site account, works out of the box, off by default | Collects torrent metadata via DHT / public trackers into a searchable local market; metadata only, no downloading/seeding |
 
 ---
 
@@ -270,6 +271,37 @@ When search is empty, click "Get app status" first. If the crawler shows a probl
 
 :::note[Not in the subscription order]
 BitMagnet isn't in the subscription search order, so automatic subscription downloads never use it. It serves the magnet search page and suits keyword hunts for obscure material.
+:::
+
+---
+
+## TrackerHub
+
+TrackerHub is different from the others: it's **not an external PT site and doesn't need a self-hosted service** — it's an **built-in** torrent-discovery engine that uses DHT, public trackers and libtorrent4j to discover torrents, collect metadata, and build a **searchable local market**.
+
+:::important[Metadata only — no downloading, no seeding]
+TrackerHub **only handles torrent metadata** (file names, sizes, seed counts, tracker health); it **does not download files or seed**. Actual downloads happen by pushing found resources to qBittorrent / Transmission. It's off by default; enabling it auto-connects DHT and starts collecting.
+:::
+
+| Item | Notes |
+| --- | --- |
+| Entry | Integration → Site resources → TrackerHub (config); daily operation in **Toolbox → Tracker Hub** |
+| Form | Built-in engine, no external service; DHT port, bootstrap nodes are managed automatically |
+| Flow | Here you just enable and tune collection/scoring; discovery, resource library, tracker management and jobs are done on the Toolbox side |
+
+### Fields (in groups)
+
+| Group | Main fields |
+| --- | --- |
+| Config | Enabled, DHT crawl, auto-fetch metadata, public tracker list (comma-separated) |
+| Discovery / collection | Metadata concurrency, metadata timeout (ms), metadata size cap (KB) |
+| Tracker probe | Probe interval (min), probe timeout (ms) |
+| Quality / scoring | Min seeders, min size (MB), active days; and five **score weights** (seeders / tracker health / content quality / freshness / metadata) that set how the resource "score" is computed |
+
+The "Runtime & test" card shows engine, DHT nodes, job queue (waiting/running), today's discoveries, today's metadata, and probe success rate, and lets you "Restart engine". You can enter a tracker URL (`https://.../announce` or `udp://.../announce`) and "Test tracker" to verify reachability.
+
+:::tip[Division of labour with the Toolbox]
+This page only controls enable / collection / scoring; the actual "submit a magnet / browse the resource library / manage trackers / view jobs" happens on the [Toolbox → Tracker Hub](../backend/toolbox/cloud-and-tracker.md) side.
 :::
 
 ## If something goes wrong

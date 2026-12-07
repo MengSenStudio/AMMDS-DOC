@@ -7,13 +7,17 @@ sidebar_position: 5.5
 
 # Life Archive
 
-Life Archive（生活档案）is a private record book for yourself, kept in the admin sidebar. It has four pages: **Anniversary（纪念日）**, **Figure Records（身材记录）**, **Fitness Records（健身记录）** and **Intimacy（亲密生活）**. The pages are independent, so use only the ones you need.
+Life Archive（生活档案）is a private record book for yourself, kept in the admin sidebar under **Digital Space → Life Archive**. It has four pages: **Anniversary（纪念日）**, **Figure Records（身材记录）**, **Fitness Records（健身记录）** and **Intimacy（亲密生活）**. The pages are independent, so use only the ones you need.
+
+:::note[Digital Space has more than Life Archive]
+The **Digital Space** top-level menu also has three other groups: **Schedule** (calendar, to-do), **Contacts** (address book, relationship graph, public services) and **Digital Assets** (websites, bookmarks, passwords). This page covers only the four Life Archive pages; the other three groups are on the sibling pages of this section.
+:::
 
 Life Archive is available only after you sign in to the admin area. The public site has no entry to it. Everything stays inside your own AMMDS instance and is not synced to an outside service.
 
 ## Entry and shared behaviour
 
-After signing in, find **生活档案（Life Archive）** in the left sidebar and expand it to see the four pages.
+After signing in, find **Digital Space → Life Archive** in the left sidebar and expand it to see the four pages.
 
 All four pages work the same way:
 
@@ -234,6 +238,9 @@ When Type is set to **Solo（自慰）**, the **Partner**, **Partner Orgasm** an
 
 ## Next
 
+- [Schedule: Calendar and To-Do](./digital-space/schedule.md)
+- [Contacts: Address Book, Relationship Graph, and Services](./digital-space/contacts.md)
+- [Digital Assets: Websites, Bookmarks, and Passwords](./digital-space/assets.md)
 - [Common questions](../faq)
 - [Profile, store and sign-in security](./account/overview)
 - [Admin features](/docs/backend)

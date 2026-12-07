@@ -7,20 +7,32 @@ sidebar_position: 2
 
 # Backup and restore
 
-This page covers two different jobs. One is **moving your data**: export the entries you have organised, then restore them elsewhere. The other is **keeping a copy of your configuration off-site**. It only handles text and images, not your system settings or plugin keys.
+This page lives under **System Management → Backup and Restore**, with five tabs — **Export, Import, Share import, Link records, Actor mapping** — plus a separate **Global backup** for whole-instance restore. It covers two different jobs. One is **moving your data**: export the entries you have organised, then restore them elsewhere. The other is **keeping a copy of your configuration off-site**. Data packages only handle text and images, not your system settings or plugin keys.
 
 > **Metadata**: the information describing an entry — title, actors, summary, cover, chapters. That's what goes into a backup package; the video files themselves don't.
 
 ## 1. Exporting data
 
-Open **System Management → Backup and Restore → Export**. Four data cards, each deciding separately whether to package images too:
+Open **Backup and Restore → Export**. There are **ten** data types, each its own card, each deciding separately whether to package images too:
 
 | Type | What's exported | Packaged as well if you tick "export images" |
 | --- | --- | --- |
-| Films | Film data, file info, linked actors, series, magnets, subtitles | Poster, backdrop, thumbnail, stills and high-resolution images |
+| Films | Film metadata (ID / title / rating / cast / image references), file info, linked actors, series, magnets, subtitles | Poster, backdrop, thumbnail, stills and high-resolution images |
+| Series (TV) | Show metadata (seasons / episodes / episode files / season bindings, image references) | Show and season images |
 | Actors | Actor data (measurements, tags, social accounts and so on) | Headshots and posters |
+| Series packages | Series entries and links | Series covers |
 | Comics | Album data, chapters, chapter page records | Cover, back cover and every chapter page image |
 | Novels | Novel data and chapter text | Cover and back cover |
+| Traccar footprints | Devices, track points and stop points (**images excluded**) | none |
+| Notification logs | Per-channel delivery records (channel / target / status / code / duration / dedup key) | none |
+| Digital space | Calendar, contacts, events, address book and to-dos (includes deleted tombstones, not sync state) | related images |
+| Telegram AI sessions | Sessions and messages (rolling summary, context sequence, update_id) | none |
+
+Every export is a ZIP archive. Export runs in the background, so you can leave the page and download later from the export records. Each row shows type, file name, status (exporting / done / failed), size and created time, and can be downloaded or deleted. While one type is exporting its button stays busy and won't start a duplicate.
+
+:::tip[Whole-instance backup is simpler]
+If you just want to move everything, copy the `data/` and `db/` directories directly — faster and more complete than per-type export (see "Moving to a new machine" below). Per-type export is for "take a few types and import them elsewhere".
+:::
 
 Exporting runs in the background, so you can leave the page and download later from **Export records**. That list shows type, filename, state (exporting / done / failed), size and creation time, and lets you download or delete. While a type is exporting, its button stays in a loading state, so you cannot start a second one.
 
@@ -86,6 +98,24 @@ The packages above **don't include system settings, plugin keys or subscription 
 - Cloud drive handles configuration backup only; use object storage when you want to put images and similar assets remotely. The two are independent.
 
 > **Passphrase**: a line of text you choose, used to encrypt and decrypt the backup. The system does not keep it for you. If you forget it, you simply make a new backup.
+
+## 6. Global backup (whole-instance overwrite)
+
+**Global backup** packs the whole `data/` and `db/` and restores them wholesale — different from the per-type data export above:
+
+- Restoring **overwrites the current `data/` and `db/`**, not a per-item merge; before choosing it, be sure the current data can be discarded or is backed up elsewhere.
+- After an overwrite restore the system **exits and restarts itself** (most visible on Windows); wait for it to come back before checking.
+- Use it to "roll the whole instance back to a point in time". To move only a few types, or to avoid clobbering current changes, use the data export / import above.
+
+## 7. Actor mapping
+
+The **Actor mapping** tab handles the case where a scan/scrape recognised an actor name but the actor library has no such person:
+
+- Upload a mapping file, or search actors by name or alias in the page.
+- It shows source, statistics and **field coverage**, so you can see which actors aren't in the library yet.
+- Found actors can be **imported into the actor library**; a match on an existing one merges and fills missing fields (the page reports "created actor / merged into actor, filled N fields").
+
+It complements **Media → Actor library**: this side is about batch-completing from a mapping, that side is about maintaining each actor's record.
 
 ## Habits worth having
 

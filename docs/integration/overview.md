@@ -25,12 +25,12 @@ AMMDS 自己不生产影片资料，也不替你下载文件。想让它自动�
 
 | 分类（菜单名） | 后台路由 | 管什么 | 包含哪些 |
 | --- | --- | --- | --- |
-| 元数据 | `/admin/integration/metadata` | 影片、剧集、演员的封面、简介、演员表 | MetaTube、TMDB、TheTVDB、Bangumi、ThePornDB、TheJavDB、R18.dev、FANZA DMM、麻豆 |
-| 站点资源 | `/admin/integration/siteIndexer` | 去哪些站点找资源 | M-Team、NexusPHP、Rousi、FSM、Prowlarr、BitMagnet |
-| 下载器 | `/admin/integration/torrentDownloader` | 找到的资源交给谁下载 | qBittorrent、Transmission、IYUU |
+| 元数据 | `/admin/integration/metadata` | 影片、剧集、演员的封面、简介、演员表 | MetaTube、TMDB、TheTVDB、Bangumi、豆瓣、ThePornDB、TheJavDB、R18.dev、JavBus、FANZA DMM、麻豆、书源 |
+| 站点资源 | `/admin/integration/siteIndexer` | 去哪些站点找资源 | M-Team、NexusPHP、Rousi、FSM、Prowlarr、BitMagnet、TrackerHub |
+| 下载器 | `/admin/integration/torrentDownloader` | 找到的资源交给谁下载 | qBittorrent、Transmission |
 | 媒体服务器 | `/admin/integration/mediaServer` | 整理好的资料同步到哪个播放器 | Jellyfin、Emby |
-| 推送通知 | `/admin/integration/pushNotification` | 事情办完了通知谁 | Bark、Telegram、Webhook |
-| 辅助工具 | `/admin/integration/auxiliaryTools` | 让识别更准、跑得更顺的小工具 | FFmpeg、翻译、DeepSeek、VibeVoice、MeiliSearch、FlareSolverr、高德地图、云存储 |
+| 推送通知 | `/admin/integration/pushNotification` | 事情办完了通知谁（IYUU 在此组，兼顾站点消息与辅种） | IYUU、Bark、Telegram、Webhook、Ntfy、Gotify |
+| 辅助工具 | `/admin/integration/auxiliaryTools` | 让识别更准、跑得更顺的小工具 | FFmpeg、WinRAR、翻译、DeepSeek、VibeVoice、MeiliSearch、FlareSolverr、高德地图、Traccar、云存储 |
 
 ## 这些服务是怎么串起来的
 
@@ -58,8 +58,8 @@ flowchart LR
 - **实线是主线二「补片」**：媒体库里的片子没资源 → 站点资源去搜 → 下载器下载 → 下载目录被扫描接住，回到主线一。
 - **虚线是帮手**：通知在各个环节给你发消息；辅助工具（翻译、全局搜索、转码）在背后帮忙，不配也能走通主线。
 
-:::note[还有一个分组]
-侧边栏里另有「云端同步」分组，用来把配置备份到网盘或对象存储，不参与补资料这条链路。
+:::note[还有一个分组：云端同步]
+侧边栏里另有「云端同步」分组（WebDAV、S3、Radicale、115 云盘），用来把配置加密备份到远端、把图片放到对象存储、以及和手机日历通讯录双向同步。它不参与补资料这条链路，具体见[云端同步](./cloud-sync.md)。
 :::
 
 ## 哪些必配，哪些选配
@@ -154,3 +154,4 @@ flowchart LR
 - [同步到电视上看](./media-server.md)
 - [消息推送到手机](./notification.md)
 - [让识别更准的小工具](./auxiliary.md)
+- [云端同步：配置备份与日历通讯录同步](./cloud-sync.md)

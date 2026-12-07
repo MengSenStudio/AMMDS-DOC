@@ -1,13 +1,13 @@
 ---
 title: Profile, store and sign-in security
 sidebar_label: Account Overview
-description: Edit your avatar, details and public page and change your password; how to order in the official store; and how to hand your site credentials to AMMDS.
+description: Edit your avatar, details and public page and change your password; how to order in the official store; how to hand your site credentials to AMMDS; and what the built-in AI assistant can do and its prerequisites.
 sidebar_position: 1
 ---
 
 # Profile, store and sign-in security
 
-This page covers three separate areas. The first is **your own account**: avatar, details, public page and password. The second is the **official store**. The third is **site authentication**, where you give AMMDS your login details for another site. Each part stands alone, so read only what you need.
+This page covers four separate areas. The first is **your own account**: avatar, details, public page and password. The second is the **official store**. The third is **site authentication**, where you give AMMDS your login details for another site. The fourth is the built-in **AI assistant**. Each part stands alone, so read only what you need.
 
 ## 1. Your profile
 
@@ -133,6 +133,25 @@ The request runs in the background, so you do not have to stay on the page. The 
 | Not authenticated | Never authenticated, failed, or the validity window has passed |
 
 A successful authentication is valid for **6 hours**. After that it flips back to not authenticated, but the last attempt time and failure reason are kept to help diagnose problems. A built-in scheduled job re-authenticates from time to time, so normally you do not need to renew by hand. On success, the system records the username and email the site returned and sends a "site authentication succeeded" notification.
+
+## 4. AI assistant
+
+A built-in chat page where you use plain language to let AI **troubleshoot runtime issues, run routine config and query system data**. It is reached from the full-screen button in the sidebar (not the avatar menu).
+
+It runs on the same [MCP](/open-api/mcp/overview) capability as the open platform, so two prerequisites apply:
+
+- **MCP enabled**: turn on the master switch under "System Config → MCP" (the assistant only exposes the read/normal-write tier, see below).
+- **MCP key initialised**: if there is none, the page prompts you to create one.
+
+| Area | Purpose |
+| --- | --- |
+| History (left rail) | Lists past conversations; select or delete; "Clear all sessions" at the bottom |
+| Chat area | Title and message count on top; "New chat" starts another; "Clear conversation" empties the current one |
+| Status tag (top) | Shows the current capability tier; prompts if status or key isn't ready |
+
+:::warning[There is a ceiling; it won't delete for you]
+The AI assistant only calls tools up to **R0 / R1** (view and normal write). **Core modify and delete are not open at this entry**, and it won't bypass your approval. To let AI do R2 / R3, use an external MCP client with manual approval — see [MCP overview](/open-api/mcp/overview).
+:::
 
 ## If something goes wrong
 

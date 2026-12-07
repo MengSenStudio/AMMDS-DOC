@@ -1,0 +1,8 @@
+{
+  "label": "AI 接入（MCP）",
+  "position": 5,
+  "link": {
+    "type": "generated-index",
+    "description": "把 AMMDS 接到支持 MCP 的 AI 助手 / 智能体：开关与密钥、工具分级与人工审批、调用审计。"
+  }
+}

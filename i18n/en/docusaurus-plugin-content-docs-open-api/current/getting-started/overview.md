@@ -1,7 +1,7 @@
 ---
 title: What the open platform can do
 sidebar_label: Platform Overview
-description: Plain-language overview of the three ways AMMDS opens your data to other programs - the open API, the comic reader protocol, and backup packages - and who needs each one.
+description: Plain-language overview of the four ways AMMDS opens your data to other programs - the open API, the comic reader protocol, backup packages, and MCP - and who needs each one.
 sidebar_position: 1
 ---
 
@@ -30,18 +30,20 @@ This page only covers what the options are and who each one suits. Getting a key
 | Browse your film library from a phone client | Open API |
 | Read the comics stored in AMMDS in a reader app | Comic reader |
 | Back your data up to a file on a schedule | Backup package |
+| Let an MCP-capable AI assistant query data and run tasks | MCP |
 | Write a small tool that counts how many titles you have | Open API |
 | Move data between two AMMDS installs | Backup package |
 
 If you only want to watch and organise files, the Admin Features section is enough. Skip this part for now.
 
-## The three options
+## The four options
 
 | Option | Address | How you get in | Best for |
 | --- | --- | --- | --- |
 | Open API | `/api/v1/**` | Header `x-api-key` | Scripts, automation tools, third-party apps reading film data and calling translation |
 | Comic reader | `/api/mihon/**` | Header `Authorization: Bearer <authorisation code>` | Reader apps such as Mihon and Tachiyomi |
 | Backup package | No network address - just a file | No network needed | Exporting data to an archive and importing it somewhere else |
+| MCP | Fixed path `/mcp` (Streamable HTTP) | An MCP key from Key management | Letting an MCP-capable AI assistant safely query data, run jobs and change config (high-risk actions go through manual approval); see [MCP overview](../mcp/overview.md) |
 
 Two more things connect AMMDS to outside systems, but they are set up in the interface rather than here:
 

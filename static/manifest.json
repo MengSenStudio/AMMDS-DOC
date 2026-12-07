@@ -2,7 +2,7 @@
   "id": "/?source=pwa",
   "name": "AMMDS Documentation",
   "short_name": "AMMDS Docs",
-  "description": "AMMDS 官方文档中心 —— 媒体元数据抓取与管理工具，支持 Emby、Jellyfin、Plex。",
+  "description": "AMMDS 官方文档中心 —— 媒体元数据抓取与管理工具，支持 Emby、Jellyfin。",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",

@@ -109,12 +109,12 @@ The middle of the chapter page has three import entries:
 
 1. **Images**: click or drag to upload; JPG, PNG, BMP, GIF. You can drag in a whole folder at once; the app sorts by name automatically.
 2. **PDF / EPUB**: click or drag to upload; PDF and EPUB are supported, uploaded one by one with progress shown.
-3. **CBZ / Metadata**: the CBZ entry lets you pick a `.cbz` file. This version, however, says 「暂未支持 CBZ 文件上传（CBZ upload not supported yet）」; it only checks format and size, then skips the file. The metadata entry accepts only `ComicInfo.xml`, which writes chapter metadata.
+3. **CBZ**: pick a `.cbz` file and the system **automatically unpacks it and registers each page as a chapter image**; a single file is capped at 4 GB and non-CBZ files are rejected. On finish it reports "imported X/Y files, added N pages", with reasons for failures. (An earlier single-file upload of `ComicInfo.xml` to write chapter metadata has been **retired** — organising a comic now generates `ComicInfo.xml` automatically.)
 
 There is also 漫画导入（Comic import）, which reads a server folder. Pick a folder containing comic images in the dialog. The app imports in natural filename order and moves images recognised as front or back cover to the start and end.
 
-:::warning[Archives on import]
-On the upload side, only PDF / EPUB are actually stored; CBZ is a placeholder entry. Archive features live on the **output side**: 手动整理（Manual organise）can turn a chapter into CBZ, CBR or CB7.
+:::note[Archives on both sides]
+On the import side, CBZ now really comes in (auto-unpacked into chapter pages). On the output side, 手动整理（Manual organise）can turn a chapter into CBZ, CB7, or the CBR that needs an extra tool (see below).
 :::
 
 ### Novels: EPUB and book sources
@@ -214,8 +214,7 @@ The chapter page only maintains content — **reading progress is not shown here
 | Status (novels) | Completed / Ongoing / Draft / To be continued / Writing | Just a label at the card's top right |
 | Chapter dropdown | Select a chapter before importing | With none selected, Comic import is disabled |
 | Image upload | JPG, PNG, BMP, GIF; a whole folder can be dragged in | Sorted by name automatically; wrong order needs manual move forward / back |
-| `ComicInfo.xml` | The metadata entry accepts only this filename | Other filenames won't write chapter metadata |
-| CBZ upload | Pick a `.cbz` file | This version says 「暂未支持 CBZ 文件上传（CBZ upload not supported yet）」 and skips after checks; only PDF / EPUB are stored on upload |
+| CBZ upload | Pick a `.cbz` file (single file ≤ 4 GB) | Auto-unpacked into chapter images; non-CBZ or over-limit files are rejected; finishes with "imported X/Y files, added N pages" |
 | Save text | Click 保存正文（Save text）after editing | Without it, changes stay in the browser and are lost on close |
 | Target folder (manual organise) | Comics: required, from the server folder tree; novels: blank uses 小说整理配置（Novel arrange settings） | Comics can't be submitted without it |
 | Folder format / naming rule | Tags like `${title}` `${author}` `${chapter}` `${index}` | Blank uses the task settings; a wrong tag produces a wrong folder name |
@@ -226,7 +225,7 @@ The chapter page only maintains content — **reading progress is not shown here
 ## Troubleshooting
 
 - **Chapters came in out of order**: images are sorted by filename, and Comic import also moves front/back cover images to the ends; if still wrong, use move forward / back on each image — the first can't move forward, the last can't move back.
-- **CBZ won't upload**: this version doesn't support `.cbz` on the upload side; it's skipped after format and size checks with 「暂未支持 CBZ 文件上传（CBZ upload not supported yet）」. For archives, use Manual organise to export chapters as CBZ / CBR / CB7.
+- **CBZ import rejected**: only `.cbz` is accepted (auto-unpacked into chapter pages), single file ≤ 4 GB; non-CBZ, corrupt or over-limit files fail with a reason. For other archives, use Manual organise to export chapters as CBZ / CBR / CB7.
 - **CBR won't generate**: CBR needs the `rar` tool on the server, or `AMMDS_RAR_TOOL` pointing to its executable; without it, use CBZ or CB7.
 - **Novel text edits not saved**: text needs 保存正文（Save text）to be stored; book-source chapters fetch text on open, with a loading overlay during the fetch — wait for it before editing.
 - **Download all is stuck or failed**: progress comes from the task log; click 查看任务日志（View task log）to see which stage it stopped at. Only book-source books have Download all.

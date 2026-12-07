@@ -97,7 +97,7 @@ const config: Config = {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         name: "AMMDS",
-        operatingSystem: "Linux, Windows, macOS",
+        operatingSystem: "Linux, Windows",
         applicationCategory: "MultimediaApplication",
         offers: {
           "@type": "Offer",
@@ -105,7 +105,7 @@ const config: Config = {
           priceCurrency: "USD",
         },
         description:
-          "AMMDS 是一个媒体元数据抓取与管理工具，支持 Emby、Jellyfin、Plex。",
+          "AMMDS 是一个媒体元数据抓取与管理工具，支持 Emby、Jellyfin。",
         url: "https://ammds.lifebus.top",
       }),
     },
@@ -234,12 +234,12 @@ const config: Config = {
       {
         name: "description",
         content:
-          "高效的媒体元数据刮削与整理工具，支持电影/视频自动刮削、海报下载、演员与标签管理，兼容 Emby、Jellyfin、Plex 等服务，助你构建专业媒体库。",
+          "高效的媒体元数据刮削与整理工具，支持电影/视频自动刮削、海报下载、演员与标签管理，兼容 Emby、Jellyfin 等服务，助你构建专业媒体库。",
       },
       {
         name: "keywords",
         content:
-          "AMMDS, 媒体刮削, Movie metadata scraper, 元数据抓取工具, Emby, Jellyfin, Plex, 媒体库整理, 海报下载, 演员管理, NSFW 内容管理, 自动整理, 影视元数据",
+          "AMMDS, 媒体刮削, Movie metadata scraper, 元数据抓取工具, Emby, Jellyfin, 媒体库整理, 海报下载, 演员管理, NSFW 内容管理, 自动整理, 影视元数据",
       },
       { name: "author", content: "新疆萌森软件开发工作室" },
       { name: "robots", content: "index, follow" },

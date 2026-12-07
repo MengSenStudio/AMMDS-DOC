@@ -25,15 +25,15 @@ AMMDS는 작품 정보를 스스로 만들어 내지 않고, 파일을 대신 �
 
 | 분류 | 담당 | 들어 있는 것 |
 | --- | --- | --- |
-| 메타데이터 | 작품·드라마·배우의 표지, 줄거리, 출연진 | MetaTube, TMDB, TheTVDB, Bangumi, ThePornDB, TheJavDB, R18.dev, FANZA DMM, Madou |
-| 사이트 자료 | 어느 사이트에서 자료를 찾을지 | M-Team, NexusPHP, Rousi, FSM, Prowlarr, BitMagnet |
-| 다운로더 | 찾은 자료를 무엇이 받을지 | qBittorrent, Transmission, IYUU |
+| 메타데이터 | 작품·드라마·배우의 표지, 줄거리, 출연진 | MetaTube, TMDB, TheTVDB, Bangumi, Douban, ThePornDB, TheJavDB, R18.dev, JavBus, FANZA DMM, Madou, Book Source |
+| 사이트 자료 | 어느 사이트에서 자료를 찾을지 | M-Team, NexusPHP, Rousi, FSM, Prowlarr, BitMagnet, TrackerHub |
+| 다운로더 | 찾은 자료를 무엇이 받을지 | qBittorrent, Transmission |
 | 미디어 서버 | 정리한 정보를 어떤 플레이어에 넘길지 | Jellyfin, Emby |
-| 알림 | 일이 끝나면 누구에게 알릴지 | Bark, Telegram, Webhook |
-| 보조 도구 | 판별을 돕는 작은 도구 | FFmpeg, 번역, DeepSeek, VibeVoice, MeiliSearch, FlareSolverr, Amap, 클라우드 저장소 |
+| 알림 | 일이 끝나면 누구에게 알릴지 | IYUU, Bark, Telegram, Webhook, Ntfy, Gotify |
+| 보조 도구 | 판별을 돕는 작은 도구 | FFmpeg, WinRAR, 번역, DeepSeek, VibeVoice, MeiliSearch, FlareSolverr, Amap, Traccar, 클라우드 저장소 |
 
-:::note[분류가 하나 더]
-사이드바에는 '클라우드 동기화' 분류도 있습니다. 설정을 네트워크 저장소에 백업하는 용도이며, 작품 정보를 채우는 흐름에는 참여하지 않습니다.
+:::note[분류가 하나 더: 클라우드 동기화]
+사이드바에는 '클라우드 동기화'(WebDAV, S3, Radicale, 115) 분류도 있습니다. 설정을 원격으로 암호화 백업하고, 이미지를 오브젝트 스토리지에 두고, 폰과 캘린더/연락처를 양방향 동기화하는 용도입니다. 작품 정보를 채우는 흐름엔 참여하지 않습니다. 상세는 [클라우드 동기화](./cloud-sync.md).
 :::
 
 ## 꼭 필요한 것과 미뤄도 되는 것
@@ -126,3 +126,4 @@ AMMDS는 작품 정보를 스스로 만들어 내지 않고, 파일을 대신 �
 - [TV에서 보도록 동기화하기](./media-server.md)
 - [휴대전화로 알림 보내기](./notification.md)
 - [판별을 돕는 작은 도구](./auxiliary.md)
+- [클라우드 동기화: 설정 백업과 캘린더/연락처 동기화](./cloud-sync.md)

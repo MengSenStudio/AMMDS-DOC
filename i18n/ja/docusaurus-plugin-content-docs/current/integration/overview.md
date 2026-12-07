@@ -25,15 +25,15 @@ AMMDS は作品の情報を自分で作り出すわけではありませんし�
 
 | 分類 | 担当 | 含まれるもの |
 | --- | --- | --- |
-| メタデータ | 作品・ドラマ・出演者の表紙、あらすじ、出演者一覧 | MetaTube、TMDB、TheTVDB、Bangumi、ThePornDB、TheJavDB、R18.dev、FANZA DMM、麻豆 |
-| サイト資源 | どのサイトで資源を探すか | M-Team、NexusPHP、Rousi、FSM、Prowlarr、BitMagnet |
-| ダウンローダー | 見つけた資源を何がダウンロードするか | qBittorrent、Transmission、IYUU |
+| メタデータ | 作品・ドラマ・出演者の表紙、あらすじ、出演者一覧 | MetaTube、TMDB、TheTVDB、Bangumi、豆瓣、ThePornDB、TheJavDB、R18.dev、JavBus、FANZA DMM、麻豆、書源 |
+| サイト資源 | どのサイトで資源を探すか | M-Team、NexusPHP、Rousi、FSM、Prowlarr、BitMagnet、TrackerHub |
+| ダウンローダー | 見つけた資源を何がダウンロードするか | qBittorrent、Transmission |
 | メディアサーバー | 整理した情報をどのプレイヤーに渡すか | Jellyfin、Emby |
-| 通知 | 処理が終わったら誰に知らせるか | Bark、Telegram、Webhook |
-| 補助ツール | 判別を助ける小さな道具 | FFmpeg、翻訳、DeepSeek、VibeVoice、MeiliSearch、FlareSolverr、高徳地図、クラウドストレージ |
+| 通知 | 処理が終わったら誰に知らせるか | IYUU、Bark、Telegram、Webhook、Ntfy、Gotify |
+| 補助ツール | 判別を助ける小さな道具 | FFmpeg、WinRAR、翻訳、DeepSeek、VibeVoice、MeiliSearch、FlareSolverr、高徳地図、Traccar、クラウドストレージ |
 
-:::note[もう一つの分類]
-サイドバーには「クラウド同期」という分類もあります。設定をネットワークストレージへバックアップするためのもので、作品情報の取得には関わりません。
+:::note[もう一つの分類：クラウド同期]
+サイドバーには「クラウド同期」（WebDAV、S3、Radicale、115）もあります。設定をリモートへ暗号化バックアップし、画像をオブジェクトストレージに置き、スマホとカレンダー/連絡先を双方向同期するものです。作品情報の取得には関わりません。詳細は[クラウド同期](./cloud-sync.md)。
 :::
 
 ## 必須のものと後回しにできるもの
@@ -126,3 +126,4 @@ AMMDS は作品の情報を自分で作り出すわけではありませんし�
 - [テレビで見られるように同期する](./media-server.md)
 - [スマートフォンに通知を送る](./notification.md)
 - [判別を助ける小さな道具](./auxiliary.md)
+- [クラウド同期：設定バックアップとカレンダー/連絡先同期](./cloud-sync.md)

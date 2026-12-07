@@ -1,7 +1,7 @@
 ---
 title: 去哪里找资源
 sidebar_label: 站点资源
-description: 汇总 AMMDS 的站点资源接入：M-Team、NexusPHP（含 KamePT）、Rousi、FSM、Prowlarr、BitMagnet 各自是什么、要不要账号、配置项怎么填。
+description: 汇总 AMMDS 的站点资源接入：M-Team、NexusPHP（含 KamePT）、Rousi、FSM、Prowlarr、BitMagnet、TrackerHub 各自是什么、要不要账号、配置项怎么填。
 sidebar_position: 3
 ---
 
@@ -35,6 +35,7 @@ sidebar_position: 3
 | FSM | 自研框架的站点 | 要：PassKey + API TOKEN | 订阅检索与下载 |
 | Prowlarr | 你自己搭建的索引聚合服务 | 要：Prowlarr 的鉴权密钥 | 一次请求覆盖它背后的多个索引器 |
 | BitMagnet | 你自己搭建的种子搜索服务 | 不需要站点账号，但要自建服务 | 磁力检索、文件列表与目录树 |
+| TrackerHub（种子市场） | AMMDS **内置**的种子发现引擎（DHT + 公共 Tracker） | 不需要站点账号，开箱即用，默认关闭 | 靠 DHT / 公共 Tracker 采集种子元数据、建可检索的本地种子市场；只采元数据，不下载不做种 |
 
 ---
 
@@ -272,6 +273,37 @@ Docker 部署时 `127.0.0.1` 指向容器自身。请改填宿主地址或容器
 
 :::note[不参与订阅排序]
 BitMagnet 不在订阅配置的搜索顺序里，订阅自动下载不会走它。它服务的是磁力检索页面，适合按关键词找冷门资源。
+:::
+
+---
+
+## TrackerHub（种子市场）
+
+TrackerHub 和前面几个不一样：它**不是外部 PT 站，也不要求你自建服务**，而是 AMMDS **内置**的一套种子发现引擎，靠 DHT、公共 Tracker 和 libtorrent4j 去发现种子、抓元数据，建一个**可检索的本地种子市场**。
+
+:::important[只采元数据，不下载不做种]
+TrackerHub 全程**只处理种子的元数据**（文件名、大小、做种数、Tracker 健康等），**不下载文件、不做种**。真正下载是把这里发现的资源推给 qBittorrent / Transmission 去干。默认关闭，开启后会自动连接 DHT 并开始采集。
+:::
+
+| 项目 | 说明 |
+| --- | --- |
+| 入口 | 集成应用 → 站点资源 → TrackerHub（配置）；日常操作在**工具箱 → 种子市场** |
+| 部署形态 | 内置引擎，无需外部服务；DHT 端口、引导节点等由引擎自动管理 |
+| 怎么用起来 | 这里开开关、调采集与评分策略；发现、资源库、Tracker 管理、任务队列都在工具箱那侧操作 |
+
+### 配置项（分几组）
+
+| 组 | 主要配置项 |
+| --- | --- |
+| 配置信息 | 启用状态、DHT 采集、自动抓取元数据、公共 Tracker 列表（多个用逗号分隔） |
+| 发现与采集 | 元数据并发、元数据超时（ms）、元数据上限（KB） |
+| Tracker 探测 | 探测间隔（分钟）、探测超时（ms） |
+| 质量与评分 | 最少做种数、最小资源大小（MB）、活跃判定天数；以及做种 / Tracker 健康 / 内容质量 / 新鲜度 / 元数据五项**评分权重**（决定资源库里的「评分」怎么算） |
+
+「运行状态与测试」卡片能看到引擎、DHT 节点、任务队列（等待 / 执行）、今日发现、今日元数据、探测成功率，也能「重启引擎」。可以填一个 Tracker 地址（`https://.../announce` 或 `udp://.../announce`）点「测试 Tracker」验证可达性。
+
+:::tip[和工具箱怎么分工]
+这一页只管**开不开、怎么采、怎么评分**；具体「发现一个 Magnet / 查资源库 / 管理 Tracker / 看采集任务」都在[工具箱 → 种子市场](../backend/toolbox/cloud-and-tracker.md) 那侧完成。
 :::
 
 ## 出问题了怎么办

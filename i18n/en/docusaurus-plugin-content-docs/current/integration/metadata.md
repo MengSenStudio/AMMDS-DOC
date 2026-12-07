@@ -33,6 +33,9 @@ Ten sources does not mean ten must be on. Pick one you can actually reach, get i
 | FANZA DMM | Film search and rankings (today's new releases, coming soon) | No account and no key | Off |
 | Madou | Bulk sync of films and actors | Service address; a notice on the page says the service has stopped | Off |
 | M-Team DMM | Film data through M-Team's DMM interface, importable directly | An M-Team access token (shared with the site resource page) | Off |
+| Douban | Chinese title, original title, year, type, community rating and count, synopsis, poster, directors/actors; book entries | No key needed (server-side credentials), rate-limited by IP | Off |
+| JavBus | Parses the detail page by ID: title, release date, duration, maker, genres, cast, cover, samples | Needs the `ammds.feature.javbus` entitlement; the official site always wins, mirrors configurable | Off |
+| Book Source | Novel title, author, genre, latest chapter, and imports a whole book (Legado-style rules) | Import or subscribe sources; only sources with a search rule can be searched | Off |
 
 ## The same three steps
 
@@ -346,6 +349,63 @@ The search test offers four types: DMM data (ID or title keyword, importable), a
 
 :::tip[When the import button appears]
 The inline "Import" only shows when the type is DMM data and the row has an ID number. For other types, open the details and import by ID number from the torrent list.
+:::
+
+---
+
+## Douban
+
+Douban is a popular Chinese film/TV and book community whose strength is **Chinese data**: Chinese title, original title, year, type, community rating and count, synopsis, poster, directors/actors. AMMDS treats it as a **Chinese supplement** to a primary source like TMDB.
+
+| Item | Notes |
+| --- | --- |
+| Entry | Integration → Metadata → Douban |
+| Provides | Film/TV and book entries with Chinese data, community rating; photos/trailers/reviews/celebrities (loaded on demand) |
+| What you need | No key to apply for yourself; data goes through Douban's mobile interface with server-side credentials (overridable via env var) |
+| Boundaries | Douban **has no per-episode interface**, so it only searches and imports film/TV entries — it does **not** participate in episode-level show scraping |
+
+:::warning[IP rate-limited; not for high concurrency]
+Douban throttles by **egress IP** and its data interface has no version guarantee, so it's off by default and meant only as a supplement. On hitting a limit the plugin trips and waits (main channel 3 min, backup 15 min) without retrying. Use it with a request interval and cache; don't lean on it as a high-frequency main source.
+:::
+
+The health card shows whether it's ready (not enabled / no usable credential loaded / all credentials cooling / N main + M backup channels available). Search tests split into "Film/TV" and "Book"; enter a keyword (e.g. "Three-Body") to see hits. The entry detail can then load photos, trailers, reviews and celebrities on demand — **each load uses access quota**.
+
+---
+
+## JavBus
+
+JavBus takes an ID number as its entry point, fetches the detail-page HTML and parses it into data. It's a **license-gated** metadata source.
+
+| Item | Notes |
+| --- | --- |
+| Entry | Integration → Metadata → JavBus |
+| Provides | ID, title, release date, duration, director, maker, label, series, genres, cast, cover, samples |
+| What you need | The `ammds.feature.javbus` entitlement; without it the admin entry and service are unavailable |
+
+- **The official site always wins**: mirror sites are configured separately, defaulting to the three unblocking addresses the official site lists, comma-separated; mirrors fall back in order and never rotate, and if left blank only the official site is used.
+- **A partial hit isn't a total failure**: fields it can't parse are marked "missing fields", with completeness recorded as "partial" or "complete" rather than failing the whole fetch.
+- The health check only reads the local license and config, sends no site requests, and shows authorization, switches, film search, availability, crawl hosts, request interval, per-source budget, and timeout.
+- "Detail search" takes an ID (e.g. `SSIS-001`) to verify parsing and mirror fallback; it can't search without authorization.
+
+---
+
+## Book Source
+
+Book Source is a metadata source for the **novel library**, compatible with "Legado / 阅读" rules, used to search novels, check validity, and import a whole book.
+
+| Item | Notes |
+| --- | --- |
+| Entry | Integration → Metadata → Book Source |
+| Provides | Novel title, author, genre, latest chapter; imports whole books into the novel library (fetching chapter text) |
+| What you need | Import or subscribe sources; only sources **with a search rule** (`searchUrl` + `ruleSearch.bookList`) take part in searching |
+
+- **Two sources**: **online subscribe** (paste a book-source share link; supports links without `https://` and links returning JSON or a `.json` file) and **local import** (drag a `.json` file, or paste the book-source JSON directly).
+- **Capabilities can be recomputed**: the "Recompute" button re-decides each source as "searchable" vs "no search rule"; the latter can only be used for discovery/subscribe, not search.
+- List fields include source, check status (normal/failed/unchecked), enabled, searchable, group, site, priority (**higher is preferred**), last check. Delete supports batch, and cross-page or out-of-filter selections are included — not recoverable.
+- "Search test" lets you pick sources (all searchable by default), enter a title/author, and run a **deep search** (including previously failed sources); concurrent results stream in live, sources without a search rule are skipped, and failure reasons are shown. A hit can be "Imported to novel library", fetching chapter text and reporting how many chapters were imported and fetched.
+
+:::note[Can't search? Check the rule]
+"No usable book sources — import sources and confirm they include a search rule" means the sources lack `searchUrl` / `ruleSearch.bookList`; edit the source to add the rule or switch sources — it's not a network issue.
 :::
 
 ---

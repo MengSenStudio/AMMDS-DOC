@@ -36,7 +36,7 @@ const sidebars: SidebarsConfig = {
         type: 'generated-index',
         title: '后台管理',
         slug: '/backend',
-        description: '与登录后后台左侧菜单对应：仪表盘、任务管理、媒体管理、订阅检索、信息管理、生活档案、工具箱、账号、系统管理。',
+        description: '与登录后后台左侧菜单对应：仪表盘、任务管理、媒体管理、订阅检索、信息管理、数字空间、工具箱、账号、系统管理。',
       },
       items: [
         {
@@ -100,7 +100,22 @@ const sidebars: SidebarsConfig = {
           },
           items: ['backend/information/center'],
         },
-        'backend/life-archive',
+        {
+          type: 'category',
+          label: '数字空间',
+          link: {
+            type: 'generated-index',
+            title: '数字空间',
+            slug: '/backend/digital-space',
+            description: '后台「数字空间」一级菜单：生活档案、日程管理、人脉关系、数字资产，四组只对自己可见的记录与资料。',
+          },
+          items: [
+            'backend/life-archive',
+            'backend/digital-space/schedule',
+            'backend/digital-space/contacts',
+            'backend/digital-space/assets',
+          ],
+        },
         {
           type: 'category',
           label: '工具箱',
@@ -108,9 +123,9 @@ const sidebars: SidebarsConfig = {
             type: 'generated-index',
             title: '工具箱',
             slug: '/backend/toolbox',
-            description: '批量处理文件、图片、字幕与转码的工具集合。',
+            description: '批量处理文件、图片、字幕与转码的工具集合，另含 115 云盘、种子市场与趣味测试。',
           },
-          items: ['backend/toolbox/overview', 'backend/toolbox/media-server'],
+          items: ['backend/toolbox/overview', 'backend/toolbox/media-server', 'backend/toolbox/cloud-and-tracker'],
         },
         {
           type: 'category',
@@ -157,6 +172,7 @@ const sidebars: SidebarsConfig = {
         'integration/media-server',
         'integration/notification',
         'integration/auxiliary',
+        'integration/cloud-sync',
         'integration/telegram-commands',
       ],
     },

@@ -1,13 +1,13 @@
 ---
 title: "Toolbox: batch-processing files"
 sidebar_label: Toolbox
-description: "Eight toolbox tools in one line each: managing downloads, subtitling and converting video, cropping posters, organising files on the server, syncing data to your player."
+description: "Toolbox tools in one line each: managing downloads, subtitling and converting video, cropping posters, organising files on the server, syncing data to your player — plus 115 Cloud Drive, Tracker Hub and Fun Test as separate groups."
 sidebar_position: 1
 ---
 
 # Toolbox: batch-processing files
 
-The toolbox is a shelf of small tools for batch jobs. They are grouped below by purpose, and each has one line on what it does. Pick by the job in front of you.
+The toolbox is a shelf of small tools for batch jobs. They are grouped below by purpose, and each has one line on what it does. Pick by the job in front of you. Beyond these, three more independent blocks — **115 Cloud Drive, Tracker Hub, and Fun Test (Color Bottle)** — are covered on [Cloud Drive, Tracker Hub, and Fun Test](./cloud-and-tracker.md).
 
 ## First, the words
 
