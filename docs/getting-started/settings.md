@@ -199,7 +199,9 @@ Docker 镜像内置的网页转发（nginx）另有自己的大小上限（约 1
 | `AMMDS_RESOURCE_SAMPLING_RETENTION_DAYS` | `7` | 占用记录保留天数 | 要 |
 | `AMMDS_MENU_RESET_ON_BOOT` | `false` | 启动时是否重置被隐藏的菜单；仅 `true` / `1` / `yes` / `on` 触发 | 要 |
 | `AMMDS_DEVELOP_DEBUG` | 空（关闭） | 开发调试用，会跳过休眠和部分检查 | 要 |
-| `AMMDS_AMAP_BUILTIN_API_KEY` | 内置值 | 高德地图的备用 Key；通常不用填，程序有内置额度 | 要 |
+| `AMMDS_AMAP_BUILTIN_API_WEB_KEY` | 内置值 | 高德 Web 服务 Key（后端 REST：逆地理、天气、IP 定位）；插件未开启或未配置时使用 | 要 |
+| `AMMDS_AMAP_BUILTIN_API_JS_KEY` | 内置值 | 高德 Web 端（JS API）Key，后台物流地图路线使用；插件配置优先，插件项为空时启动用该环境变量回写 | 否 |
+| `AMMDS_AMAP_BUILTIN_API_JS_SECRET` | 内置值 | 高德 Web 端安全密钥（`securityJsCode`），与 JS API Key 成对使用；插件项为空时启动用该环境变量回写 | 否 |
 | `AMMDS_INTEROP_ALLOWED_HOSTS` | 空 | 实例互通的主机白名单，防止访问内网地址；逗号分隔 | 要 |
 | `AMMDS_DOUBAN_WX_KEYS` | 内置值 | 豆瓣微信通道凭据，多个用逗号分隔 | 要 |
 | `AMMDS_DOUBAN_ANDROID_KEYS` | 内置值 | 豆瓣 Android 通道凭据 | 要 |
