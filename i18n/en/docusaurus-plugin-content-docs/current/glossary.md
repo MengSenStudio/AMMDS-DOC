@@ -86,6 +86,8 @@ Press `Ctrl` + `F` to search this page. If a word isn't here, try [Common questi
 | Webhook | A URL that AMMDS posts a message to when something happens, used for phone push services. **Wrong value**: messages simply go nowhere, with no error on screen. | Notification config |
 | Share link | A link to one film that you can send to someone else. | Share page, public site |
 | Access code | The passcode needed to open a share link. **Wrong value**: the link won't open. | Share settings, visitor page |
+| Comments area | The block below a film, series, actor, comic, novel or post detail page on the public site. You can post, reply, like, edit, delete and report once signed in. | Public detail pages |
+| Federated comments | The ability for multiple AMMDS sites to share comments on the same object. The comment feature itself does not depend on it; the backend "Federated Comments" switch only decides whether this instance acts as an extra mirror node. | Public detail pages, System config → Basic |
 
 ## Look it up by what you're doing
 

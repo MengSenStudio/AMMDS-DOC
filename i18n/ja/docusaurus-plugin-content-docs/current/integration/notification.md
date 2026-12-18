@@ -104,6 +104,16 @@ Telegram は主力の通知経路であり、逆方向の操作に対応する�
 
 使える指令：`/start`、`/stop`、`/help`、`/version`、`/movie`、`/actor`、`/resource`、`/magnet`、`/search`、`/deepseek`、`/system`、`/subscribe`、`/unsubscribe`、`/favorite`、`/unfavorite`、`/scan`、`/scrape`、`/media_sync`、`/restart`。
 
+### この Telegram ページ内の Telegraph 欄
+
+Telegram ページの下の方に **Telegraph 設定** の欄がもう一つあります。これは通知とは無関係で、「デジタルスペース → 博文日記」の**公開投稿を Telegraph へ出す**ためのものです。公開リンクが得られます。
+
+- **有効状態 / 自動公開** の二つのスイッチと、**サービス住所 / 認可コード / 口座名 / 作者名 / 作者住所**。
+- アカウントが無ければ**ガイド設定**で既存の認可コードを紐付けるか新規作成します。
+- 公開済みの **Telegraph 記事一覧**（取得 / 公開）や**アカウント検証 / リンクテスト**もあります。
+
+詳しい使い方（相互サイトとの同期を含む）は[博文日記](../../backend/digital-space/blog.md)にあります。
+
 :::warning[Webhook には外から届く必要がある]
 Webhook の登録前に、システム設定でドメインの紐づけを済ませてください。無いと口が直接拒否します。家庭内のネットワークでは登録せず、既定の受け方で指令を受けるのがおすすめです。
 :::

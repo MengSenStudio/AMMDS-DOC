@@ -46,12 +46,34 @@ Puts the current city and weather on the dashboard's weather card. It works out 
 | Service address | Default `https://restapi.amap.com`; change it when using a proxy or mirror | Wrong means weather fails to load |
 | API key | Apply at the AMap open platform; **choose "Web service" as the platform type** | Empty falls back to the built-in quota — weather still shows, but accuracy and quota depend on it |
 | City code | A numeric city code, e.g. Beijing `110000`, Shanghai `310000` | Empty means locate by network; must be 3–6 digits or it counts as unset |
+| Web (JS API) key | Create **another** key in the AMap console, this time of type "Web (JS API)"; the "Store → Logistics" route map renders with it | Without it the logistics map shows a prompt and can't draw routes |
+| Web security secret | The `securityJsCode` that pairs with the JS API key above | Missing it also leaves the logistics map unusable |
+
+:::note[Weather and the logistics map use two different keys]
+The dashboard weather card only uses the "Web service" key. The "Store → Logistics" map only uses the "Web (JS API)" key plus its security secret. They are different service types in the AMap console and aren't interchangeable — to use the logistics map you must also fill the Web-side pair.
+:::
 
 :::tip[Pinning a city is steadier]
 Behind a proxy, a VPN or a NAT, network location may land on the data centre. Enter a city code and the weather always matches the city you care about.
 :::
 
 "Test connection" runs one health check against the address; it doesn't validate the key and doesn't return weather data.
+
+---
+
+## SF Express
+
+It powers the shipment-route lookup for "Store → Logistics". It talks to the SF Open Platform (Fengqiao interface) and queries tracking by "waybill number + last 4 digits of the phone"; the full phone number is needed for estimated delivery. Full usage is in [Logistics](../backend/account/logistics.md).
+
+| Setting | What to fill | If left off / wrong |
+| --- | --- | --- |
+| Enable | Turn it on before querying | When off, logistics queries report "not enabled" |
+| Customer code | The SF Open Platform customer code (partnerID) | Empty means no connection |
+| Check word | The signing check word, admin-readable only | Empty fails verification |
+| Gateway URL | Default `https://bspgw.sf-express.com/std/service` | Sandbox vs production differs only in this field |
+| Poll interval (min) | Default 30, range 5–1440 | Decides how often it really queries |
+
+This plugin page only offers **connection test** (just probes gateway reachability, not a successful query) and **shipment query** (waybill number + full phone number, returns nodes, status and estimated delivery). There's no account-info lookup.
 
 ---
 

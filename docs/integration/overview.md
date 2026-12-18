@@ -30,7 +30,7 @@ AMMDS 自己不生产影片资料，也不替你下载文件。想让它自动�
 | 下载器 | `/admin/integration/torrentDownloader` | 找到的资源交给谁下载 | qBittorrent、Transmission |
 | 媒体服务器 | `/admin/integration/mediaServer` | 整理好的资料同步到哪个播放器 | Jellyfin、Emby |
 | 推送通知 | `/admin/integration/pushNotification` | 事情办完了通知谁（IYUU 在此组，兼顾站点消息与辅种） | IYUU、Bark、Telegram、Webhook、Ntfy、Gotify |
-| 辅助工具 | `/admin/integration/auxiliaryTools` | 让识别更准、跑得更顺的小工具 | FFmpeg、WinRAR、翻译、DeepSeek、VibeVoice、MeiliSearch、FlareSolverr、高德地图、Traccar、云存储 |
+| 辅助工具 | `/admin/integration/auxiliaryTools` | 让识别更准、跑得更顺的小工具 | FFmpeg、WinRAR、翻译、DeepSeek、VibeVoice、MeiliSearch、FlareSolverr、高德地图、Traccar、云存储、顺丰速运 |
 
 ## 这些服务是怎么串起来的
 

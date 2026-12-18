@@ -36,6 +36,7 @@ Both share the same accounts and data, but the entrances and jobs differ.
 | Comics | Comic list and reader | List yes, details need sign-in |
 | Novels | Novel list and reader | List yes, details need sign-in |
 | News | Items fetched by your subscriptions | List yes, details need sign-in |
+| Blog | Timeline-style short posts; public ones can go to Telegraph and sync to peer sites | Guests see the latest 10; posting needs sign-in |
 | Store | The official store | Only appears once enabled in the admin area |
 
 :::note[Where the home address goes]
@@ -86,6 +87,7 @@ Once signed in, the button becomes an avatar menu with **Profile**, **Admin area
 | Open detail pages | Blocked — sent to sign-in, then returned to the page | Yes |
 | Film / actor list size | Max 30 per page, page chosen at random by the server | Normal paging |
 | Favourite / subscribe / share | Sign in first | Yes |
+| Comment / reply / like / report | Sign in first (detail pages already need sign-in) | Yes — see [Comments](./comments.md) |
 | Continue reading comics and novels | The reader requires sign-in | Saved per account, resumable |
 
 :::note[What visitors see changes]
@@ -181,4 +183,5 @@ If the app fails to determine the run mode it doesn't block navigation — the p
 ## Next
 
 - [Browse films, shows, actors, comics and novels](./browse.md)
+- [Comments: leaving notes on films, series, actors and posts](./comments.md)
 - [Sharing, the store and profile pages](./share.md)

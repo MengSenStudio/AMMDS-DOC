@@ -75,6 +75,30 @@ This group lets the desktop client find AMMDS automatically on the same network.
 The web server in the container only forwards TCP. For auto-discovery you must map both UDP ports separately, or clients won't find the service.
 :::
 
+## Database
+
+By default AMMDS uses embedded **H2**, stored in the `./db/ammds` file and backed up together with your `db/` folder. For single-machine self-hosting you can just use it with **no configuration at all**.
+
+AMMDS also supports an external **PostgreSQL 16** server: set the three variables below to switch over as a whole. The app picks the driver automatically from the `jdbc:` prefix, with no code change and no explicit driver class.
+
+| Setting | What it controls | If you leave it out | Restart needed |
+| --- | --- | --- | --- |
+| Database URL (`AMMDS_DB_URL`) | The connection address. An H2 file URL uses the embedded DB; a `jdbc:postgresql://host:5432/dbname` URL switches to PostgreSQL | Embedded H2 is used | Yes |
+| Database user (`AMMDS_DB_USERNAME`) | The user used to connect | Built-in default; set your own PostgreSQL account when switching | Yes |
+| Database password (`AMMDS_DB_PASSWORD`) | The password used to connect | Same as above | Yes |
+
+Example `environment` block for switching to PostgreSQL:
+
+```yaml
+- AMMDS_DB_URL=jdbc:postgresql://postgres:5432/ammds
+- AMMDS_DB_USERNAME=your-pg-user
+- AMMDS_DB_PASSWORD=your-pg-password
+```
+
+:::warning[Changing the database engine does not move your data]
+Pointing `AMMDS_DB_URL` from embedded H2 at a brand-new PostgreSQL database makes the app create an empty schema there and initialize from scratch. It does **not** automatically migrate your films, tasks and settings from the old H2 file. Migrate the data yourself first, or treat it as a fresh deployment. For everyday single-machine self-hosting the default H2 is enough — an external database is not required.
+:::
+
 ## Admin account
 
 | Setting | What it controls | If you leave it out | Restart needed |

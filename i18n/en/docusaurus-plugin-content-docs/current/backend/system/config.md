@@ -15,7 +15,7 @@ Open **System Management → System Config**. Ten tabs sit across the top, and o
 
 | Tab | What it controls |
 | --- | --- |
-| Basic | Domain binding, interop, open API, system mode, disk monitoring, ads |
+| Basic | Domain binding, interop, federated comments, open API, system mode, disk monitoring, ads |
 | Appearance | Landing page, theme, background and colours, mourning mode |
 | Notifications | Master switch, message types, do-not-disturb at night |
 | Email | SMTP sending, system-email switch, email-login switch, send test |
@@ -54,6 +54,7 @@ Before binding, open AMMDS using the domain you're about to bind. The page compa
 | --- | --- | --- | --- |
 | Domain binding | Which domain people use; follow the three steps above | No, written as soon as it verifies | You can only use `IP:port`; features that need a domain (passwordless sign-in, interop) can't be enabled |
 | Interop | Whether to share data with other AMMDS sites. Requires a bound domain plus nickname, email and phone | No | Off by default. If a condition is missing the switch springs back and says why |
+| Federated comments | Whether this site also acts as a federated-comment **mirror node**: when on, it serves copies of its comments to other AMMDS sites and accepts verified inbound comment events. See [Comments](../../site/comments.md) | No | Off by default. **Note:** even while off you can still comment, fetch comments from the federated network and report this site's comments — this switch only decides whether to store and receive an extra copy for the network |
 | Open API | Whether the API is open to the outside; when off, third-party programs are refused even with a key | No | Off by default |
 | System mode | Three options: full (public site plus admin), admin only, API only | **Restart required** | Full mode by default |
 | Service address | The address published for this instance, used by docs and discovery; it's overwritten with the current address on sign-in | No | The built-in address is used |

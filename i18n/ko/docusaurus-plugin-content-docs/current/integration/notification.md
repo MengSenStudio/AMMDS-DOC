@@ -104,6 +104,16 @@ Telegram은 주력 알림 경로이며, 되돌려 조작하는 것에 대응하�
 
 쓸 수 있는 명령: `/start`, `/stop`, `/help`, `/version`, `/movie`, `/actor`, `/resource`, `/magnet`, `/search`, `/deepseek`, `/system`, `/subscribe`, `/unsubscribe`, `/favorite`, `/unfavorite`, `/scan`, `/scrape`, `/media_sync`, `/restart`.
 
+### 이 Telegram 페이지의 Telegraph 덩어리
+
+Telegram 페이지 아래쪽에 **Telegraph 설정** 덩어리가 하나 더 있습니다. 이건 알림과 무관하고, '디지털 공간 → 블로그 일기'의 **공개 글을 Telegraph로 내는** 용도입니다. 공개 링크가 생깁니다.
+
+- **활성 상태 / 자동 게시** 두 스위치와 **서비스 주소 / 인가 코드 / 계정이름 / 지은이름 / 주소**.
+- 계정이 없으면 **가이드 설정**으로 기존 인가 코드를 묶거나 새로 만듭니다.
+- 게시된 **Telegraph 기사 목록**(가져오기 / 게시)과 **계정 확인 / 링크 시험**도 있습니다.
+
+자세한 사용법(우호 사이트 동기화 포함)은 [블로그 일기](../../backend/digital-space/blog.md)에 있습니다.
+
 :::warning[Webhook은 밖에서 닿아야 합니다]
 Webhook 등록 전에 시스템 설정에서 도메인 연결을 끝내세요. 없으면 창구가 바로 거부합니다. 집 안 네트워크라면 등록하지 말고 기본 수신 방식으로 명령을 받는 것이 좋습니다.
 :::

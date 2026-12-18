@@ -30,7 +30,7 @@ AMMDS は作品の情報を自分で作り出すわけではありませんし�
 | ダウンローダー | 見つけた資源を何がダウンロードするか | qBittorrent、Transmission |
 | メディアサーバー | 整理した情報をどのプレイヤーに渡すか | Jellyfin、Emby |
 | 通知 | 処理が終わったら誰に知らせるか | IYUU、Bark、Telegram、Webhook、Ntfy、Gotify |
-| 補助ツール | 判別を助ける小さな道具 | FFmpeg、WinRAR、翻訳、DeepSeek、VibeVoice、MeiliSearch、FlareSolverr、高徳地図、Traccar、クラウドストレージ |
+| 補助ツール | 判別を助ける小さな道具 | FFmpeg、WinRAR、翻訳、DeepSeek、VibeVoice、MeiliSearch、FlareSolverr、高徳地図、Traccar、クラウドストレージ、順豊速運 |
 
 :::note[もう一つの分類：クラウド同期]
 サイドバーには「クラウド同期」（WebDAV、S3、Radicale、115）もあります。設定をリモートへ暗号化バックアップし、画像をオブジェクトストレージに置き、スマホとカレンダー/連絡先を双方向同期するものです。作品情報の取得には関わりません。詳細は[クラウド同期](./cloud-sync.md)。
