@@ -401,6 +401,20 @@ With `metatube`, requests go to MetaTube using the engine and keys maintained on
 
 Supported codes: `auto` (source only, auto-detect), `zh`, `cht`, `en`, `ja`, `ko`, `ru`, `cs`. Languages a provider doesn't support are skipped.
 
+### The standalone "Baidu Translate" plugin
+
+Beyond the "Baidu" card in the machine-translation providers above, AMMDS also ships Baidu Translate as its **own integration plugin** (Integration → Baidu Translate). Its **configuration is independent of the machine-translation providers**, and once enabled it mainly serves two things: the **default translation method**, and the **Tool Navigator's image translation (Baidu mode)**.
+
+| Block | What it does |
+| --- | --- |
+| Config | Fill Baidu Open Platform credentials; save / refresh. Separate from the machine-provider card |
+| Text translation test | Pick source / target, enter text, "Start translation", see the result |
+| Image translation test | Pick an image (**≤ 4 MB**), source / target and a **pasting** mode (none / whole-image / region), get a downloadable translated image |
+
+:::note[Not the same as the Baidu in "Translation service"]
+The Baidu card under "Translation service" is one of the built-in providers for **text machine translation** of scraped content; this standalone plugin is for the **default translation method** and **image translation**. The two configurations are independent — enable as needed.
+:::
+
 ---
 
 ## VibeVoice
