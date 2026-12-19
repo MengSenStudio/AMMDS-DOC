@@ -1,7 +1,7 @@
 ---
 title: Docker でインストールする
 sidebar_label: Docker インストール
-description: 公式イメージで AMMDS を導入します。イメージの選び方、ポートの対応付け、ディレクトリのマウント、起動の確認、今後の更新までを説明します。
+description: 公式イメージで AMMDS を導入します。イメージの選び方、ポートの対応付け、ディレクトリのマウント、単一コンテナや AMMDS + PostgreSQL など複数の Compose 例、よくある組み合わせ、起動の確認と今後の更新までを説明します。
 sidebar_position: 2
 ---
 
@@ -84,6 +84,83 @@ docker compose up -d
 :::note[二つの UDP ポートは必要ですか]
 画面のサービスは TCP しか中継しません。スマホやクライアントに自動で見つけてほしくなければ、この二行を消して構いません。クライアントには住所を手入力します。
 :::
+
+## Compose でデータベースを PostgreSQL に切り替える（任意）
+
+既定は単一コンテナに内蔵 H2 です。大半はこちらで足り、この手順は不要です。データベースを別建ての PostgreSQL に載せたい場合（データ量が大きい、`pg_dump` 標準バックアップが欲しい等）だけ、次の二つサービス構成を使います。アプリは接続 URL の頭文字から PostgreSQL ドライバを自動選択し、**コードもイメージも変更不要**です。
+
+```yaml title="docker-compose.postgres.yml"
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: AMMDS-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: ammds
+      POSTGRES_USER: ammds
+      POSTGRES_PASSWORD: ${AMMDS_DB_PASSWORD:-ammds}
+      TZ: Asia/Shanghai
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ammds -d ammds"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  ammds:
+    image: qyg2297248353/ammds:latest
+    container_name: AMMDS
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    volumes:
+      - ./data:/ammds/data
+      - ./backup:/ammds/backup      # 注意：ここには ./db を付けない。DB は postgres サービス側
+      - ./download:/ammds/download
+      - /mnt/media:/mnt/media
+    environment:
+      TZ: Asia/Shanghai
+      AMMDS_DB_URL: jdbc:postgresql://postgres:5432/ammds
+      AMMDS_DB_USERNAME: ammds
+      AMMDS_DB_PASSWORD: ${AMMDS_DB_PASSWORD:-ammds}
+```
+
+起動（パスワードは環境変数で渡し、コミットするファイルに平文で書かない）：
+
+```bash
+AMMDS_DB_PASSWORD=自分の強いパスワード docker compose -f docker-compose.postgres.yml up -d
+```
+
+- **初回起動時にテーブルを自動作成**します。
+- **`./db` はマウントしない**：DB は postgres サービスに乗り、永続化先は `./pgdata`。
+- **バックアップ方法が違う**：H2 のオンラインスナップショットは PostgreSQL では使えず、全体バックアップは `data` だけ固めます。DB は `pg_dump` で個別に：
+  ```bash
+  docker exec AMMDS-postgres pg_dump -U ammds ammds | gzip > backup/ammds-$(date +%Y%m%d).sql.gz
+  ```
+- PostgreSQL への変更は**新しいライブラリを起動する**もので、古い H2 の資料は自動では移りません。
+
+:::tip[PostgreSQL は本当に必要？]
+1 台の自前運用なら内蔵 H2 で十分、サービスが一つ減ります。独立 DB が要る場合だけ切り替えてください。
+:::
+
+## よくある組み合わせ
+
+上の構成に足し算で調整します。
+
+| 目的 | 追加の仕方 |
+| --- | --- |
+| クライアント自動検出 | `47823/udp` と `47824/udp` の対応付けを残す（Web だけなら削除可） |
+| アクセスポートを変える | `ports` のコロン左のホスト側を例 `"8090:80"` に。コンテナ内は常に 80 |
+| メモリを抑える | `AMMDS_MAX_HEAP: "1024m"` を追加（未設定ならコンテナ上限から自動） |
+| 版を固定する | `latest` ではなく `qyg2297248353/ammds:版番号` を使う |
+| 古い機械で起動しない | 変体 `qyg2297248353/ammds:latest-ol8` に |
+| 大きなアップロードが弾かれる | `AMMDS_MAX_FILE_SIZE` と `AMMDS_MAX_REQUEST_SIZE` を一緒に上げる（後者は前者以上）。手前にリバースプロキシがあればそれも |
+
+他の起動設定（タイムゾーン・プロキシ・アップロード上限・管理者の事前作成など）は[環境変数](./settings.md)へ。
 
 ## ポートの中身
 

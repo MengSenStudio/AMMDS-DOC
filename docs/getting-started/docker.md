@@ -1,7 +1,7 @@
 ---
 title: 用 Docker 安装
 sidebar_label: Docker 安装
-description: 用官方镜像安装 AMMDS：镜像怎么选、端口怎么映射、目录怎么挂载、怎么确认启动成功、以后怎么升级。
+description: 用官方镜像安装 AMMDS：镜像怎么选、端口怎么映射、目录怎么挂载；给出单纯启动、AMMDS + PostgreSQL 编排等多种 Compose 组合示例，以及确认启动成功、以后怎么升级。
 sidebar_position: 2
 ---
 
@@ -63,10 +63,11 @@ services:
       - "47823:47823/udp"  # 局域网发现（可选）
       - "47824:47824/udp"  # 局域网广播（可选）
     volumes:
-      - ./data:/ammds/data
-      - ./db:/ammds/db
-      - ./download:/ammds/download
-      - /mnt/media:/mnt/media
+      - ./data:/ammds/data       # 图片、缓存、字幕、日志、恢复密钥、依赖程序
+      - ./db:/ammds/db           # 内嵌 H2 数据库文件（换 PostgreSQL 时不需要）
+      - ./backup:/ammds/backup   # 全局备份包与备份设置
+      - ./download:/ammds/download  # 下载目录（可选）
+      - /mnt/media:/mnt/media    # 你的影片目录（主机与容器路径保持一致）
     environment:
       TZ: Asia/Shanghai
       PUID: "1000"
@@ -74,6 +75,14 @@ services:
       UMASK: "022"
     restart: always
 ```
+
+:::note[为什么是 `restart: always`]
+「全局备份恢复」时应用会主动退出进程，靠 Docker 的重启策略自动拉起，并在启动前完成 `data` / `db` 目录替换。所以这里用 `always`，不要用 `no`。
+:::
+
+:::tip[全局备份要三个目录一起挂]
+「系统管理 → 备份恢复」的全局备份依赖 `data`、`db`、`backup` 三个目录都持久化到宿主机。少挂一个，备份或恢复就不完整。
+:::
 
 然后执行：
 
@@ -84,6 +93,85 @@ docker compose up -d
 :::note[两个 UDP 端口要不要留]
 网页服务只转发 TCP。如果不需要手机或客户端自动找到服务，可以删掉这两行 UDP 映射，改为在客户端里手动填服务地址。
 :::
+
+## 用 Compose 把数据库换成 PostgreSQL（可选）
+
+默认用内嵌 H2，单容器就够，绝大多数人不需要这一步。只有当你想让数据库由独立的 PostgreSQL 服务承载（数据量大、想要 `pg_dump` 这类标准库备份）时，才用下面这份两服务编排。应用会按连接串前缀自动选 PostgreSQL 驱动，**不用改代码或镜像**。
+
+```yaml title="docker-compose.postgres.yml"
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: AMMDS-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: ammds
+      POSTGRES_USER: ammds
+      POSTGRES_PASSWORD: ${AMMDS_DB_PASSWORD:-ammds}
+      TZ: Asia/Shanghai
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ammds -d ammds"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  ammds:
+    image: qyg2297248353/ammds:latest
+    container_name: AMMDS
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy          # 等数据库就绪再起应用
+    ports:
+      - "8080:80"
+    volumes:
+      - ./data:/ammds/data
+      - ./backup:/ammds/backup              # 注意：这里不再挂 ./db，数据库在 postgres 服务里
+      - ./download:/ammds/download
+      - /mnt/media:/mnt/media
+    environment:
+      TZ: Asia/Shanghai
+      AMMDS_DB_URL: jdbc:postgresql://postgres:5432/ammds
+      AMMDS_DB_USERNAME: ammds
+      AMMDS_DB_PASSWORD: ${AMMDS_DB_PASSWORD:-ammds}
+```
+
+启动（密码通过环境变量注入，别把明文写进文件提交）：
+
+```bash
+AMMDS_DB_PASSWORD=换成你的强密码 docker compose -f docker-compose.postgres.yml up -d
+```
+
+要点：
+
+- **首次启动自动建表**，不用你手工建库建表。
+- **不再挂载 `./db`**：数据库落在 `postgres` 服务里，持久化目录换成 `./pgdata`。
+- **备份方式和 H2 不同**：H2 的在线快照在 PostgreSQL 下不可用，全局备份只打包 `data`；数据库本身用 `pg_dump` 单独备：
+  ```bash
+  docker exec AMMDS-postgres pg_dump -U ammds ammds | gzip > backup/ammds-$(date +%Y%m%d).sql.gz
+  ```
+- 换到 PostgreSQL 是**起一套新库**，不会自动把原来 H2 里的资料搬过来。
+
+:::tip[要不要上 PostgreSQL？]
+单机自用、库不算特别大，默认的内嵌 H2 就够了，少维护一个服务。除非你明确需要独立数据库做运维，否则不必切 PG。
+:::
+
+## 几种常见组合配置
+
+在上面的编排基础上按需增减：
+
+| 想要的效果 | 怎么加 |
+| --- | --- |
+| 客户端自动发现 | 保留 `47823/udp`、`47824/udp` 两个端口映射（只走网页不需要可删） |
+| 换访问端口 | 改 `ports` 冒号左边的主机端口，如 `"8090:80"`；容器内始终是 80 |
+| 限制内存占用 | 加 `AMMDS_MAX_HEAP: "1024m"`（不填按容器内存限额自动算） |
+| 固定版本、不想自动升级 | 镜像标签写成 `qyg2297248353/ammds:版本号`，别用 `latest` |
+| 老机器标准镜像起不来 | 改用 `qyg2297248353/ammds:latest-ol8` 变体 |
+| 传大文件被拒 | 同时调大 `AMMDS_MAX_FILE_SIZE` 与 `AMMDS_MAX_REQUEST_SIZE`（后者不小于前者）；前面还有反向代理时一起调 |
+
+更多启动设置（时区、代理、上传上限、管理员预建等）见[环境变量](./settings.md)。
 
 ## 端口都是干什么的
 
@@ -99,7 +187,8 @@ docker compose up -d
 | 容器里的路径 | 装的是什么 | 建议 |
 | --- | --- | --- |
 | `/ammds/data` | 图片、缓存、字幕、日志、依赖程序、恢复密钥 | 必须挂出来持久保存 |
-| `/ammds/db` | 数据库文件 | 必须挂出来，并纳入备份 |
+| `/ammds/db` | 内嵌 H2 数据库文件 | 必须挂出来并纳入备份；**换 PostgreSQL 时这个目录不用挂** |
+| `/ammds/backup` | 全局备份包与备份设置 | 建议挂出来；全局备份依赖 `data` / `db` / `backup` 三者都在宿主机 |
 | `/ammds/download` | 预留的下载目录，通常和下载器共用 | 建议挂出来 |
 | 你的媒体目录 | 要扫描和整理的影片文件 | 主机路径和容器内路径保持一致 |
 

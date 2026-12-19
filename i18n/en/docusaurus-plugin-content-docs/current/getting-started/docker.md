@@ -1,7 +1,7 @@
 ---
 title: Install with Docker
 sidebar_label: Docker Install
-description: Install AMMDS from the official image — choosing an image, mapping ports, mounting directories, confirming startup and upgrading later.
+description: Install AMMDS from the official image — choosing an image, mapping ports, mounting directories; several Compose examples (single container, AMMDS + PostgreSQL) and common combinations, plus confirming startup and upgrading.
 sidebar_position: 2
 ---
 
@@ -84,6 +84,83 @@ docker compose up -d
 :::note[Do you need the two UDP ports?]
 The web server only forwards TCP. If you don't need phones or clients to find the service automatically, delete those two lines and type the address manually in the client.
 :::
+
+## Switch the database to PostgreSQL with Compose (optional)
+
+By default AMMDS uses embedded H2 in a single container — most people never need this. Only when you want the database served by a separate PostgreSQL (large data, standard `pg_dump` backups) do you use this two-service setup. The app picks the PostgreSQL driver from the connection URL, **no code or image change**.
+
+```yaml title="docker-compose.postgres.yml"
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: AMMDS-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: ammds
+      POSTGRES_USER: ammds
+      POSTGRES_PASSWORD: ${AMMDS_DB_PASSWORD:-ammds}
+      TZ: Asia/Shanghai
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ammds -d ammds"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  ammds:
+    image: qyg2297248353/ammds:latest
+    container_name: AMMDS
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    volumes:
+      - ./data:/ammds/data
+      - ./backup:/ammds/backup      # note: no ./db here; the database lives in the postgres service
+      - ./download:/ammds/download
+      - /mnt/media:/mnt/media
+    environment:
+      TZ: Asia/Shanghai
+      AMMDS_DB_URL: jdbc:postgresql://postgres:5432/ammds
+      AMMDS_DB_USERNAME: ammds
+      AMMDS_DB_PASSWORD: ${AMMDS_DB_PASSWORD:-ammds}
+```
+
+Start it (pass the password via env, don't hardcode it in a committed file):
+
+```bash
+AMMDS_DB_PASSWORD=your-strong-password docker compose -f docker-compose.postgres.yml up -d
+```
+
+- Tables are **created automatically on first start**.
+- **No `./db` mount** — data lives in the postgres service; its volume is `./pgdata`.
+- **Backups differ**: H2's online snapshot isn't available under PostgreSQL; global backup packs only `data`. Dump the DB separately:
+  ```bash
+  docker exec AMMDS-postgres pg_dump -U ammds ammds | gzip > backup/ammds-$(date +%Y%m%d).sql.gz
+  ```
+- Switching to PostgreSQL **starts a fresh database**; it won't auto-move data from an old H2 file.
+
+:::tip[Do you even need PostgreSQL?]
+For single-machine self-hosting, embedded H2 is enough — one less service to run. Only switch when you actually need a standalone database.
+:::
+
+## Common combinations
+
+Adjust the setups above as needed:
+
+| Goal | How |
+| --- | --- |
+| Client auto-discovery | Keep the `47823/udp` and `47824/udp` mappings (drop them if web-only) |
+| Change the access port | Edit the host side of `ports`, e.g. `"8090:80"`; inside the container it stays 80 |
+| Cap memory | Add `AMMDS_MAX_HEAP: "1024m"` (otherwise derived from the container limit) |
+| Pin a version | Use `qyg2297248353/ammds:version` instead of `latest` |
+| Old machine fails to start | Use the `qyg2297248353/ammds:latest-ol8` variant |
+| Large uploads rejected | Raise both `AMMDS_MAX_FILE_SIZE` and `AMMDS_MAX_REQUEST_SIZE` (the latter ≥ the former); also raise any reverse proxy in front |
+
+More startup settings (time zone, proxy, upload limits, pre-created admin, …) are in [Environment variables](./settings.md).
 
 ## What each port does
 
