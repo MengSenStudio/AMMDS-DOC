@@ -69,7 +69,7 @@ MetaTube gathers many film and actor sites behind one address, so one setup cove
 | --- | --- | --- |
 | Enabled | Turn on | Off means it never takes part in scraping |
 | Prefer built-in service | On by default; turn off to use a remote service | If the local process isn't running it falls back to the remote address, which may be a different instance |
-| Remote service address | Default `https://metatube.lifebus.fun`; must start with `http(s)://` and must not end with `/` | Wrong format fails the connection test |
+| Remote service address | Points to the official MetaTube service by default; you can switch to your own. Custom addresses must start with `http(s)://` and must not end with `/` | Wrong format fails the connection test |
 | Enable authentication | Only if the remote service has a TOKEN | On without a token means the remote service rejects requests |
 | Token | Must match the remote service's TOKEN | Wrong token: connects fine, returns nothing |
 | Priority | Order of data sources, earliest wins. Default: `Caribbeancom,AVBASE,Pcolle,DUGA,MYWIFE,1Pondo,JAV321,FC2,TOKYO-HOT,JavBus,Getchu,fc2hub,Gcolle,HeyDouga,FALENO,FANZA,H0930,DAHLIA,H4610,HEYZO,SOD,10musume,KIN8,ThePornDBScene,C0930,AVE,PACOPACOMAMA,MGS,ThePornDBMovie,JAVFREE,CaribbeancomPR,MURAMURA`, separated by commas | A site too far down the list may never be reached |
@@ -280,7 +280,7 @@ FANZA (DMM) provides film search and rankings. No account, no key.
 | --- | --- |
 | Where | Integrations → Metadata → FANZA DMM |
 | What it gives | Keyword / ID search, date search, aggregated online search, rankings (today's new releases and the next 3 days' coming soon) |
-| What you need | Nothing. The address is fixed inside AMMDS (default `https://api.video.dmm.co.jp/graphql`) and cannot be changed on the page |
+| What you need | Nothing; the query address is fixed inside AMMDS and can't be changed on the page |
 
 ### Settings
 
@@ -294,7 +294,7 @@ FANZA (DMM) provides film search and rankings. No account, no key.
 The master switch decides whether the plugin is used at all; ranking collection is the ranking task; film search is keyword / ID search and scraping.
 :::
 
-Rankings run once per calendar day: a day already collected is not requested again, and "coming soon" only fills in missing dates. "Test connection" only checks whether `https://api.video.dmm.co.jp` is reachable — it validates nothing and doesn't prove the data endpoint works.
+Rankings run once per calendar day: a day already collected is not requested again, and "coming soon" only fills in missing dates. "Test connection" only checks whether DMM's interface is reachable — it validates nothing and doesn't prove the data endpoint works.
 
 ---
 

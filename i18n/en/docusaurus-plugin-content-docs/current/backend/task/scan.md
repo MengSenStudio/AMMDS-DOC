@@ -95,17 +95,17 @@ The duplicate rule decides which copy survives when the target already has a fil
 
 ### 4. Choose which files count
 
-Scanning reads the global rules in 任务配置 → 扫描配置（Task config → Scan config）. Films and series each have their own scan config group, but series tasks read the keys with a `tv` prefix:
+Scanning reads the global rules in 任务配置 → 扫描配置（Task config → Scan config）. Films and series each have their own scan config group. Normally you just fill the labels shown on the page; here's which rules films and series share:
 
-| Rule | Film | Series |
-| --- | --- | --- |
-| Video format limit | `scanning_video_format` | Same key reused |
-| Ignore folders | `scanning_ignore_dir` | `scanning_tv_ignore_dir` |
-| Ignore files | `scanning_ignore_file` | `scanning_tv_ignore_file` |
-| Minimum video size (MB) | `scanning_min_size` | `scanning_tv_min_size` |
-| Segmentation markers | `scanning_video_segmentation` | Not used |
-| Subtitle formats | `scanning_subtitle_format` | Same key reused |
-| Read local NFO | `scanning_read_nfo` | `scanning_tv_read_nfo` |
+| Rule | Film & series |
+| --- | --- |
+| Video format limit | Shared |
+| Ignore folders | Separate |
+| Ignore files | Separate |
+| Minimum video size (MB) | Separate |
+| Segmentation markers | Film only |
+| Subtitle formats | Shared |
+| Read local NFO | Separate |
 
 Series has three extra rules that parse filenames into seasons and episodes. They are 特别篇关键词（special-episode keywords）, 集号缺失默认季（default season when the episode number is missing）and 绝对编号识别（absolute numbering）. **Changing rules only affects later scans; already-filed records are not rewritten.**
 
@@ -202,6 +202,17 @@ CID conversion depends on a correct ID. If the result looks wrong, use 识别测
 
 ID rules and CID conversion rules can both be drag-sorted — **higher up means higher priority** — and, like ID completion rules, support add, edit, delete, enable / disable.
 
+### Unified NFO configuration
+
+The **NFO config** tab centralizes the NFO and image **organize outputs** — note it **only changes what gets written out, not the scrape result itself**. It's split into Film NFO and Series NFO; the series side further has separate **single-season** and **single-episode** tabs.
+
+- **What to generate**: series side has "Generate tvshow.nfo" and "Generate single-episode NFO" toggles, plus the **multi-episode NFO form** — one file per episode (separate) or merged into one (stacked).
+- **Each row**: the content item is the NFO tag (e.g. `<title>`) — **the tag name is fixed**, disabling it stops writing it; the field variable picks which source field the tag reads (defined by the backend, no hand-written templates); the default value is used when the field is empty; the "write default" toggle decides whether an empty field writes the default or skips the tag.
+- **Locked required items**: things like the series title and `tvshow` `uniqueid` are required by media servers and **always written**; you can only adjust their variable and default.
+- **Artwork**: grouped by Film / Show-level / Season-level / Episode-level, with Primary poster (2:3 vertical), Fanart backdrop (16:9 horizontal), Banner, Logo, and Thumb. Hard rules: vertical is only for the poster, everything else is horizontal; higher-resolution candidates win; season numbers are zero-padded two digits, specials use `season-specials-*`; episode art sits beside the video with the same base name; the series NFO file **must be named `tvshow.nfo`** in the series root.
+
+Apply it with "Save config", like the other rule panels.
+
 ### Subscription, comic and novel rules
 
 These three aren't mixed with film scan tasks; each has its own tab:
@@ -238,13 +249,13 @@ Rules are global: changes affect tasks created or run afterwards and don't rewri
 
 | Setting | What to enter | If you leave it out or get it wrong |
 | --- | --- | --- |
-| Video format limit `scanning_video_format` | Which video extensions are allowed | Formats not on the list aren't scanned; folder watch also only accepts new files on the list |
-| Ignore folders `scanning_ignore_dir` / `scanning_tv_ignore_dir` | Whole folders to skip | A match skips the entire subtree |
-| Ignore files `scanning_ignore_file` / `scanning_tv_ignore_file` | Filename keywords to skip | Too broad a keyword skips real films too |
-| Minimum video size `scanning_min_size` / `scanning_tv_min_size` (MB) | Files smaller than this aren't treated as video | Only full scans filter it; single-file scans from folder watch don't |
-| Segmentation markers `scanning_video_segmentation` | Multi-part markers such as `cd1`, `part2` | Series doesn't use it; wrong values split one film into parts |
-| Subtitle formats `scanning_subtitle_format` | Which extensions in the same folder count as subtitles | Films and series share this key |
-| Read local NFO `scanning_read_nfo` / `scanning_tv_read_nfo` | Whether to read the NFO beside the file | Only when on can metadata and the ID be restored from an NFO |
+| Video format limit | Which video extensions are allowed | Formats not on the list aren't scanned; folder watch also only accepts new files on the list |
+| Ignore folders | Whole folders to skip | A match skips the entire subtree |
+| Ignore files | Filename keywords to skip | Too broad a keyword skips real films too |
+| Minimum video size (MB) | Files smaller than this aren't treated as video | Only full scans filter it; single-file scans from folder watch don't |
+| Segmentation markers | Multi-part markers such as `cd1`, `part2` | Series doesn't use it; wrong values split one film into parts |
+| Subtitle formats | Which extensions in the same folder count as subtitles | Films and series share this one |
+| Read local NFO | Whether to read the NFO beside the file | Only when on can metadata and the ID be restored from an NFO |
 | 特别篇关键词 / 集号缺失默认季 / 绝对编号识别（Special keywords / default season / absolute numbering） | Series-only, parsing filenames into seasons and episodes | Only series tasks read them; empty falls back to default parsing |
 
 ### ID completion, ID rules and others

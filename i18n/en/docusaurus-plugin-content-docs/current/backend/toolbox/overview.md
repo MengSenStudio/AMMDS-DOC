@@ -9,6 +9,10 @@ sidebar_position: 1
 
 The toolbox is a shelf of small tools for batch jobs. They are grouped below by purpose, and each has one line on what it does. Pick by the job in front of you. Beyond these, three more independent blocks — **115 Cloud Drive, Tracker Hub, and Fun Test (Color Bottle)** — are covered on [Cloud Drive, Tracker Hub, and Fun Test](./cloud-and-tracker.md).
 
+:::note[There's also a "Tool Navigator"]
+The same menu also has [Tool Navigator](./quick-tools.md) (`/tools`) — a set of **lightweight tools** (text / image translation, SVG conversion, date & time, hash, encode/decode, QR code, random password, document recognition, etc.), most running in the browser. This page covers the **batch** tools that submit background tasks.
+:::
+
 ## First, the words
 
 > **Async task**: you click, it's submitted, and the work runs in the background. Close the page and come back later to see the result in the task list.

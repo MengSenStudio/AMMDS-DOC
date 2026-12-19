@@ -200,13 +200,13 @@ The tag library is the single source of the candidates you can pick in the edit 
 
 The five system default categories:
 
-| Card title | Media type | Tag type |
-| --- | --- | --- |
-| 影视标签（Film tags） | Film | `tag_movie` |
-| 剧集标签（Series tags） | Series | `tag_tv` |
-| 演员标签（Actor tags） | Actor | `tag_actor` |
-| 漫画标签（Comic tags） | Comic | `tag_comic` |
-| 小说标签（Novel tags） | Novel | `tag_novel` |
+| Card title | Media type |
+| --- | --- |
+| 影视标签（Film tags） | Film |
+| 剧集标签（Series tags） | Series |
+| 演员标签（Actor tags） | Actor |
+| 漫画标签（Comic tags） | Comic |
+| 小说标签（Novel tags） | Novel |
 
 User-created categories must sit under a media type, so they share the same media-type filter as system categories.
 

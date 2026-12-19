@@ -74,12 +74,12 @@ Clicking a row opens a right-side drawer with four tabs; its action bar is fixed
 
 ## Notifications
 
-You get one notification when tracking is added/changed or the status advances (no notification on the first import). The type is "subscribe", and exceptions use a warning level. Whether it's actually delivered is decided centrally by **System config → Notification → message types** including `subscribe`; the shipment itself no longer has its own switch.
+You get one notification when tracking is added/changed or the status advances (no notification on the first import). It's a "subscription"-type notification, and exceptions use a warning level. Whether it's actually delivered is decided centrally by **System config → Notification → message types** with "subscribe" ticked; the shipment itself no longer has its own switch.
 
 ## The two integration plugins it relies on
 
-- **SF Express** (Integration → SF Express): queries shipment routes through the SF Open Platform's Fengqiao interface. Settings: enable (off by default), customer code, check word, gateway URL, poll interval. When disabled or credentials are incomplete, queries report "not enabled". This plugin page offers only **connection test** and **shipment query** (waybill number + full phone number) — there's no account-info lookup.
-- **AMap** (Integration → AMap): the logistics map uses the **Web (JS API) key and its security secret**, which are different from the **Web-service key** used by the dashboard weather card. See [AMap and other tools](../integration/auxiliary.md).
+- **SF Express** (Integration → SF Express): queries shipment routes through the SF Open Platform. Settings: enable (off by default), customer code, check word, gateway URL, poll interval. When disabled or credentials are incomplete, queries report "not enabled". This plugin page offers only **connection test** and **shipment query** (waybill number + full phone number) — there's no account-info lookup.
+- **AMap** (Integration → AMap): the logistics map uses the **Web (JS API) key and its security secret**, which are different from the **Web-service key** used by the dashboard weather card. See [AMap and other tools](../../integration/auxiliary.md).
 
 ## If something goes wrong
 
@@ -87,7 +87,7 @@ You get one notification when tracking is added/changed or the status advances (
 - **"Verified" flips to "Unverified"**: usually the last query failed — read the "Last query failed" reason.
 - **Estimated delivery always empty**: no full phone number, or the shipment is already terminal.
 - **Map blank / missing-key prompt**: add the Web (JS API) key and secret under "Integration → AMap"; nodes without any address can't be plotted.
-- **No logistics notifications**: confirm the notification master switch is on and message types include `subscribe`.
+- **No logistics notifications**: confirm the notification master switch is on and the "subscribe" message type is ticked.
 
 ## Next
 

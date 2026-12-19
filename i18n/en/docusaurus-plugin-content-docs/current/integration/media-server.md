@@ -39,6 +39,10 @@ Don't reuse the key your admin account uses day to day. A separate one can be re
 
 ---
 
+:::tip[Guided setup]
+Both the Emby and Jellyfin config pages have a **Guided Setup** button: the dialog walks you through **Enable → Service URL → API key → Bind user** one step at a time and saves each step as you go, so nothing you've already saved is lost if you stop midway. If you'd rather not remember the order, following the wizard is steadier than filling the whole form at once.
+:::
+
 ## Jellyfin
 
 ### Settings

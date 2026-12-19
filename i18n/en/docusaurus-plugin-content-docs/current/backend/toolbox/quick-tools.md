@@ -19,7 +19,7 @@ The "Toolbox" menu holds both batch tools (downloader, video transcode, subtitle
 
 | Tool | What it does | Where it runs | Needs setup |
 | --- | --- | --- | --- |
-| Text translation | Auto-detects source, picks among engines (machine / AI / auto) | Server-side | Needs [Translation service](../integration/auxiliary.md) |
+| Text translation | Auto-detects source, picks among engines (machine / AI / auto) | Server-side | Needs [Translation service](../../integration/auxiliary.md) |
 | Image translation | OCR the text in an image, then translate, can output a translated image | Server-side | See "Image translation modes" |
 | SVG convert | Convert SVG ↔ PNG/JPEG/WebP, set size and background | **In browser** | No |
 | Date & time | Convert across time zones, date/time, and seconds/milliseconds timestamps, with reverse lookup | **In browser** | No |
@@ -39,14 +39,14 @@ The "Toolbox" menu holds both batch tools (downloader, video transcode, subtitle
 
 ### Text translation
 
-Type text, choose a target language; source is "auto-detect" by default. You can **swap languages** and pick the **translator** (machine / AI / auto). If the list fails to load, "auto" still works. It uses the system translation service, so configure [Translation service](../integration/auxiliary.md) first.
+Type text, choose a target language; source is "auto-detect" by default. You can **swap languages** and pick the **translator** (machine / AI / auto). If the list fails to load, "auto" still works. It uses the system translation service, so configure [Translation service](../../integration/auxiliary.md) first.
 
 ### Image translation (two modes)
 
 Upload an image, it OCRs then translates, giving editable recognized text and a translated image. **Mode** has two options:
 
 - **AMMDS OCR + translate**: AMMDS recognizes the text, then a translation engine.
-- **Baidu image translation**: calls the [Baidu Translate](../integration/auxiliary.md) plugin directly, with a **pasting** option — none / whole-image / region (pastes the translation back in place).
+- **Baidu image translation**: calls the [Baidu Translate](../../integration/auxiliary.md) plugin directly, with a **pasting** option — none / whole-image / region (pastes the translation back in place).
 
 Using the Baidu mode requires enabling and configuring the Baidu Translate plugin first.
 
@@ -87,4 +87,4 @@ Pick a document type (ID card / business license / driving licence / general) an
 
 - [Toolbox overview (batch processing)](./overview.md)
 - [Push to your phone / Integration](../../integration/overview.md)
-- [Translation service and other tools](../integration/auxiliary.md)
+- [Translation service and other tools](../../integration/auxiliary.md)

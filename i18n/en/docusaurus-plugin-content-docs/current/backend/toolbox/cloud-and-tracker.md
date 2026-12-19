@@ -65,7 +65,7 @@ Some behaviors are normal for 115's upload mechanism:
 Play cloud videos online: enter a file's `pick_code` (or jump from File manager via "Play"), choose resolution, audio track, and subtitles, with resume support (asks "last played to X, continue?").
 
 - Wanting higher resolution than your account allows shows "current account has no permission to play this resolution".
-- Without a ready transcode, "Submit transcode" (members use `vip_push`, otherwise it may use `pay_push`); submit, then refresh later.
+- Without a ready transcode, "Submit transcode" (members and non-members use different transcoding channels); submit, then refresh later.
 - If the play URL is empty / expired, re-fetch it.
 
 ## 2. Tracker Hub

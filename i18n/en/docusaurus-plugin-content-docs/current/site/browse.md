@@ -85,7 +85,7 @@ Below that:
 | Cast | Avatar, name and role, scrolling horizontally |
 | Posters / backdrops / thumbs / stills | Image walls, HD first, clickable for fullscreen |
 | Resource sharing | Magnet list: name, size, share date and actions |
-| Comments | A front-end placeholder — see the note at the end |
+| Comments | Federated comments — sign in to post, reply, like and report; see [Comments](./comments.md) |
 
 :::warning[There's no player on the detail page]
 Film details only show data, images and resources — **no player and no play button**. The "playable" marker on the card is just a record flag; it doesn't mean you can watch here. Use an external player.
@@ -337,7 +337,6 @@ Stated plainly so you don't think it's your fault:
 
 - The **"Same series" card on films** always says "no films in this series" — nothing fills that block yet.
 - **"Same series" on shows** is always empty — there's no show series model yet.
-- **Comments** are a front-end placeholder: one default "AMMDS official / coming soon" entry, submissions only insert into the current page and vanish on refresh, and likes and replies aren't wired to the backend. Don't treat it as a community feature.
 - Film **"Push to download"** and **"Report"** currently just say "coming soon".
 - Film details don't show language, country, rating or series — check those in the admin media library.
 

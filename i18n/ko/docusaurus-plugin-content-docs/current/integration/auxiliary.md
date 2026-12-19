@@ -1,7 +1,7 @@
 ---
 title: 판별을 돕는 작은 도구
 sidebar_label: 보조 도구
-description: AMMDS의 보조 도구인 Amap, 클라우드 저장소, DeepSeek, FFmpeg, WinRAR, FlareSolverr, MeiliSearch, Traccar, 번역, VibeVoice가 각각 무엇을 해결하고 어떻게 설정하는지 설명합니다.
+description: AMMDS의 보조 도구인 Amap, SF 특송(순풍), 클라우드 저장소, DeepSeek, FFmpeg, WinRAR, FlareSolverr, MeiliSearch, Traccar, 번역과 독자적인 바이두 번역 플러그인, VibeVoice가 각각 무엇을 해결하고 어떻게 설정하는지 설명합니다.
 sidebar_position: 7
 ---
 
@@ -63,12 +63,12 @@ sidebar_position: 7
 
 ## SF 특송(순풍)
 
-'상점 → 물류 관리'의 운송장 경로 조회를 뒷받침합니다. SF 개방 플랫폼의 펑차오 인터페이스에 붙어 '운송장 번호 + 전화번호 뒤 네 자리'로 궤적을 끌러오고, 도착 예고에는 완전한 전화번호가 필요합니다. 자세한 쓰기는[물류 관리](../backend/account/logistics.md).
+'상점 → 물류 관리'의 운송장 경로 조회를 뒷받침합니다. SF 개방 플랫폼에 붙어 '운송장 번호 + 전화번호 뒤 네 자리'로 궤적을 끌러오고, 도착 예고에는 완전한 전화번호가 필요합니다. 자세한 쓰기는[물류 관리](../backend/account/logistics.md).
 
 | 설정 | 무엇을 넣나 | 안 넣거나 틀리면 |
 | --- | --- | --- |
 | 활성 상태 | 켜야 조회 | 끄면 물류 조회가 '비활성화'라 한다 |
-| 고객 코드 | SF 개방 플랫폼의 고객 코드(partnerID) | 비면 연결 안 됨 |
+| 고객 코드 | SF 개방 플랫폼의 고객 코드 | 비면 연결 안 됨 |
 | 확인 코드 | 서명용 확인 코드, 관리자만 읽기쓰기 | 비면 검증 실패 |
 | 게이트웨이 주소 | 기본 `https://bspgw.sf-express.com/std/service` | 시험과 실서비스는 이 한 항목만 바꾼다 |
 | 폴링 간격(분) | 기본 30, 5–1440 | 실제로 몇 분마다 조회할지 정함 |

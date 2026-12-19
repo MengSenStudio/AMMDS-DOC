@@ -282,7 +282,7 @@ The mark comes from the most recent check. Moving or renaming a file only turns 
 **Bind a season mapping**: in the 绑定季映射（Bind season mapping）form, enter the local season number, the data source and the source entry ID. That ID is a plain number like `400602`, or you can paste the entry link. For 绑定方式（Binding method）, choose `AUTO` (auto-discover) or `MANUAL` (hand-set). `MANUAL` rows are not overwritten by auto-discovery. 集号偏移（Episode offset）follows **source episode number = local episode number + offset**. Clicking 自动发现（Auto-discover）rediscovers mappings from the data source and reports how many were added or updated.
 
 :::note[Auto-discover returned nothing]
-The hint 自动发现未返回任何季映射（"auto-discover returned no season mappings"）usually means one of two things: the data source doesn't support linked entries, or `tv_season_auto_discover` in task config is off.
+The hint 自动发现未返回任何季映射（"auto-discover returned no season mappings"）usually means one of two things: the data source doesn't support linked entries, or the "season auto-discover" toggle in task config is off.
 :::
 
 This page only maintains **already-filed** series. The "pending series / merge / confirm boundaries" produced during scanning is handled under 刮削入库 → 剧集入库（Scrape & file → Series filing）in the task section.
@@ -326,7 +326,7 @@ Subscribing follows an actor, so subscription tasks can pick up new works later;
 - **Can't find a record**: check you clicked 搜索（Search）after editing filters, whether the 来源（Source）dropdown filtered it out, and whether the ID spelling is right.
 - **Some films missing from an actor's works**: works link by **name** only, so the actor name on the film must match the actor library exactly; aliases don't count.
 - **Importing a series created a duplicate**: the same site ID normally merges into the existing series; if a duplicate really appears, use merge — and remember merging needs exactly two.
-- **Season auto-discover returns nothing**: the data source doesn't support linked entries, or `tv_season_auto_discover` in task config is off.
+- **Season auto-discover returns nothing**: the data source doesn't support linked entries, or the "season auto-discover" toggle in task config is off.
 - **A series file is marked unavailable**: the file was moved or renamed — run a re-check; unbinding or re-binding also refreshes the state.
 - **Deleted a record by mistake**: deleting spares the video file, but metadata, favourites and subscriptions can't be recovered — you can only re-scrape or re-import, so back up first.
 - **Edited fields didn't save**: both 编辑元数据（Edit metadata）and advanced edit need a save click; advanced edit also shows the 数据共享计划（Data sharing plan）confirm box first — don't miss that step.

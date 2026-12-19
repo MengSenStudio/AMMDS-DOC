@@ -329,7 +329,7 @@ Email, phone, registration time, last-login time, and account status are all opt
 
 #### Profile Themes
 
-Public profiles have 12 themes, each a distinct page structure and layout — not just a recolor:
+Public profiles have 14 themes, each a distinct page structure and layout — not just a recolor:
 
 | Theme | Description |
 | --- | --- |
@@ -339,7 +339,9 @@ Public profiles have 12 themes, each a distinct page structure and layout — no
 | Sunset orange | Narrow-left/wide-right split, film grain and warm gradient border |
 | Midnight neon | Dark base with neon strokes, sticky sidebar + glowing info cards |
 | Paper scroll | Magazine-format layout, drop cap + two-column body + footer colophon |
-| Glassmorphism | Floating glass cards, staggered stacking + soft light spots |
+| Aurora night | Dark sky with cyan-purple-pink aurora bands sweeping horizontally, three drifting light strips |
+| Forest glade | Deep green forest base, golden sunlight shafts at an angle, flecks of leaves and gilding |
+| Peach candy | Macaron pink-orange candy-wrapper stickers, hard candy-coloured shadows and gummy tags |
 | Art frame | Canvas-style asymmetric composition, tilted frames + numbered info plates |
 | Fashion magazine | Large poster cover, full-bleed portrait + overlapping bottom title |
 | Cyber terminal | Terminal-window interaction, typewriter line numbers + scanline monitor panel |
@@ -370,7 +372,7 @@ This block decides what your public profile looks like to others:
 | --- | --- |
 | Homepage background | Upload or remove; "No background set" placeholder when unset |
 | Homepage banner | Upload or remove; "No banner set" placeholder when unset |
-| Public page theme | 12 theme cards with thumbnails and one-line design notes; click to switch and save |
+| Public page theme | 14 theme cards with thumbnails and one-line design notes; click to switch and save |
 
 Background and banner are two independent fields and do not affect the banner in the header identity area.
 

@@ -1,7 +1,7 @@
 ---
 title: Small Tools That Improve Recognition
 sidebar_label: Auxiliary Tools
-description: "AMMDS's auxiliary tools — AMap, Cloud Storage, DeepSeek, FFmpeg, WinRAR, FlareSolverr, MeiliSearch, Traccar, Translation and VibeVoice: what each solves and how to configure it."
+description: "AMMDS's auxiliary tools — AMap, SF Express, Cloud Storage, DeepSeek, FFmpeg, WinRAR, FlareSolverr, MeiliSearch, Traccar, Translation and the standalone Baidu Translate plugin, VibeVoice: what each solves and how to configure it."
 sidebar_position: 7
 ---
 
@@ -63,12 +63,12 @@ Behind a proxy, a VPN or a NAT, network location may land on the data centre. En
 
 ## SF Express
 
-It powers the shipment-route lookup for "Store → Logistics". It talks to the SF Open Platform (Fengqiao interface) and queries tracking by "waybill number + last 4 digits of the phone"; the full phone number is needed for estimated delivery. Full usage is in [Logistics](../backend/account/logistics.md).
+It powers the shipment-route lookup for "Store → Logistics". It talks to the SF Open Platform and queries tracking by "waybill number + last 4 digits of the phone"; the full phone number is needed for estimated delivery. Full usage is in [Logistics](../backend/account/logistics.md).
 
 | Setting | What to fill | If left off / wrong |
 | --- | --- | --- |
 | Enable | Turn it on before querying | When off, logistics queries report "not enabled" |
-| Customer code | The SF Open Platform customer code (partnerID) | Empty means no connection |
+| Customer code | The SF Open Platform customer code | Empty means no connection |
 | Check word | The signing check word, admin-readable only | Empty fails verification |
 | Gateway URL | Default `https://bspgw.sf-express.com/std/service` | Sandbox vs production differs only in this field |
 | Poll interval (min) | Default 30, range 5–1440 | Decides how often it really queries |

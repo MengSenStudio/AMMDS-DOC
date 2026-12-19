@@ -127,6 +127,18 @@ AMMDS maintains the list. When a site is added, it appears here automatically, w
 - If the weather card won't load, check whether it says 天气信息加载失败（Weather failed to load）on the home screen, then run the tests above. See [Your home screen: what you see when you open AMMDS](./overview.md).
 - If a result keeps looking wrong, click 重新测试（Retest）once rather than opening and closing the popup repeatedly.
 
+## Admin navbar: live back-end status
+
+The admin top bar shows a **front–back connection status**, kept by one WebSocket (a single connection per browser tab, shared by the heartbeat and business subscriptions):
+
+- **Status**: connecting / online / offline; when online it also shows the **round-trip time (RTT)**, and only updates when it receives the reply to the current heartbeat, so stale data isn't counted as healthy.
+- **Manual reconnect**: when offline you can reconnect; during the gap it falls back to polling, and instant push resumes once reconnected.
+- **What it carries**: top-bar **notification** changes, and the dashboard **storage** and **media statistics** come through this channel in real time (with about a 60-second fallback refresh covering events missed while disconnected), so these numbers usually feel snappier than plain polling.
+
+:::note[Not the same as "System check"]
+This status means whether the admin UI you're using and the back-end it connects to are live together — not whether some external site is reachable. For a full health check, still use "System admin → System check".
+:::
+
 ## Next
 
 - [Your home screen: what you see when you open AMMDS](./overview.md)

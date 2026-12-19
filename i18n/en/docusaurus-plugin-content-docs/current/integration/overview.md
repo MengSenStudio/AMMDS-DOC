@@ -30,7 +30,7 @@ The sidebar is split into six groups by purpose:
 | Downloaders | What actually downloads | qBittorrent, Transmission |
 | Media servers | Which player to sync to | Jellyfin, Emby |
 | Notifications | Who gets told when something finishes | IYUU, Bark, Telegram, Webhook, Ntfy, Gotify |
-| Auxiliary tools | Small helpers that make recognition better | FFmpeg, WinRAR, Translation, DeepSeek, VibeVoice, MeiliSearch, FlareSolverr, AMap, Traccar, Cloud Storage, SF Express |
+| Auxiliary tools | Small helpers that make recognition better | FFmpeg, WinRAR, Translation, DeepSeek, VibeVoice, MeiliSearch, FlareSolverr, AMap, Traccar, Cloud Storage, SF Express, Baidu Translate |
 
 :::note[One more group: Cloud Sync]
 The sidebar also has a **Cloud Sync** group (WebDAV, S3, Radicale, 115) for backing up config to a remote, storing images in object storage, and two-way calendar/contacts sync with your phone. It doesn't take part in filling in film data — see [Cloud Sync](./cloud-sync.md).

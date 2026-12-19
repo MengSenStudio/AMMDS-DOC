@@ -102,6 +102,10 @@ Telegram is the main channel and the only one with two-way control: besides rece
 
 Registering commands is safe to repeat: when every command in the list already exists nothing is submitted; if even one is missing the whole set is sent again, which overwrites same-named commands you added yourself.
 
+:::tip[Guided setup]
+The Telegram page also has a **Guided Setup** button: the dialog walks you through **Enable → Server URL → Bot Token → Capture Chat ID → Test push** step by step and saves as you go. On first connection it's easier than filling an empty form field by field.
+:::
+
 The full command list, permissions and confirmation rules are in [Controlling AMMDS from Telegram](./telegram-commands).
 
 ### The Telegraph block on this Telegram page
