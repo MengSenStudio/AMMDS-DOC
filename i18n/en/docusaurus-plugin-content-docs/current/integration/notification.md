@@ -116,7 +116,7 @@ Further down the Telegram page there's also a **Telegraph config** block. It isn
 - No account yet? Use **Guided setup** to bind an existing token or create a new account.
 - It also lists published **Telegraph articles** (pull / publish) and offers **verify account / test link**.
 
-Full usage (including syncing with peer sites) is in [Blog Diary](../../backend/digital-space/blog.md).
+Full usage (including syncing with peer sites) is in [Blog Diary](../backend/digital-space/blog.md).
 
 :::warning[Webhook needs public reachability]
 Domain binding must be complete in the system config before registering a webhook, or the request is refused. On a home network, skip the webhook and use the default way of receiving commands.
