@@ -150,7 +150,7 @@ The actor library links profiles to the works they appear in.
 - **Poster**: portrait; "image failed to load" when missing or broken.
 - **Overlay tags**: debut date, height (cm), weight (kg).
 - **Name**: controlled by Chinese-first.
-- **Basic tags**: gender, age, nationality, retired, deceased, cup size and other measurements, shown only when present. The list only tells `female` ("female") apart from everything else ("male").
+- **Basic tags**: gender, age, nationality, retired, deceased, cup size and other measurements are shown when present. Gender is shown only when confidently identified as male, female, or shemale; unknown or ambiguous values are hidden.
 
 ### Detail page
 
